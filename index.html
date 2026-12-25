@@ -2650,12 +2650,29 @@
             applicationServerKey: urlBase64ToUint8Array(serverConfig.vapidPublicKey)
           });
         }
-
-        const saveRes = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscription: sub, lang: state.notifLang })
-        });
+async function getUserLocation() {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      return resolve({ lat: 31.2001, lng: 29.9187, tz });
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({
+        lat: Number(pos.coords.latitude.toFixed(3)),
+        lng: Number(pos.coords.longitude.toFixed(3)),
+        tz,
+      }),
+      () => resolve({ lat: 31.2001, lng: 29.9187, tz }), // fallback if denied
+      { timeout: 8000 }
+    );
+  });
+}
+        const location = await getUserLocation();
+const saveRes = await fetch('/api/subscribe', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ subscription: sub, lang: state.notifLang, location })
+});
 
         if (!saveRes.ok) {
           const err = await saveRes.json().catch(() => ({}));
