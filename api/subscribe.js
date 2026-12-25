@@ -1,5 +1,12 @@
 import { isRedisConfigured, parseBody, saveSubscription } from './_redis.js';
 
+const DEFAULT_LOCATION = {
+  lat: 31.2001,
+  lng: 29.9187,
+  tz: 'Africa/Cairo',
+  isDefault: true
+};
+
 function isValidSubscription(sub) {
   if (!sub || typeof sub !== 'object') return false;
   if (typeof sub.endpoint !== 'string') return false;
@@ -13,6 +20,31 @@ function isValidSubscription(sub) {
     return false;
   }
   return true;
+}
+
+function sanitizeLocation(loc) {
+  if (!loc || typeof loc !== 'object') return DEFAULT_LOCATION;
+  const lat = Number(loc.lat);
+  const lng = Number(loc.lng);
+  if (!Number.isFinite(lat) || lat < -90 || lat > 90) return DEFAULT_LOCATION;
+  if (!Number.isFinite(lng) || lng < -180 || lng > 180) return DEFAULT_LOCATION;
+
+  let tz = DEFAULT_LOCATION.tz;
+  if (typeof loc.tz === 'string' && loc.tz.trim()) {
+    try {
+      Intl.DateTimeFormat(undefined, { timeZone: loc.tz.trim() });
+      tz = loc.tz.trim();
+    } catch {
+      tz = DEFAULT_LOCATION.tz;
+    }
+  }
+
+  return {
+    lat: Number(lat.toFixed(3)),
+    lng: Number(lng.toFixed(3)),
+    tz,
+    isDefault: Boolean(loc.isDefault)
+  };
 }
 
 export default async function handler(req, res) {
@@ -30,6 +62,8 @@ export default async function handler(req, res) {
   const body = parseBody(req);
   const subscription = body.subscription || (body.endpoint ? body : null);
   const lang = body.lang === 'en' ? 'en' : 'ar';
+  const prayerNotifs = Boolean(body.prayerNotifs);
+  const location = sanitizeLocation(body.location);
 
   if (!isValidSubscription(subscription)) {
     return res.status(400).json({ error: 'Invalid PushSubscription payload.' });
@@ -46,9 +80,11 @@ export default async function handler(req, res) {
         }
       },
       lang,
+      prayerNotifs,
+      location,
       updatedAt: new Date().toISOString()
     });
-    return res.status(201).json({ ok: true, lang });
+    return res.status(201).json({ ok: true, lang, prayerNotifs, location });
   } catch (err) {
     console.error('subscribe error:', err);
     return res.status(500).json({ error: 'Failed to save subscription.' });
