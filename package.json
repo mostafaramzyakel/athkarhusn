@@ -1,0 +1,13 @@
+{
+  "name": "hisn-athkar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "حصن (سكينة وسكون) - Morning & Evening Athkar PWA with Web Push notifications on Vercel",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

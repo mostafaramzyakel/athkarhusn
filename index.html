@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>حصن — سكينة وسكون</title>
+
+  <!-- Home Screen / PWA Meta -->
+  <meta name="application-name" content="حصن">
+  <meta name="apple-mobile-web-app-title" content="حصن">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#2F4F42">
+  <meta name="description" content="أذكار الصباح والمساء بتصميم هادئ وإشعارات يومية">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+  <!-- Fonts: Amiri (Arabic Quranic/Dhikr) & Tajawal (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F7F3EB;
+      --cream-deep: #EFE8DA;
+      --card: #FFFDF9;
+      --sage-dark: #21372E;
+      --sage: #2F4F42;
+      --sage-soft: #4F7062;
+      --sage-tint: rgba(47, 79, 66, 0.08);
+      --gold: #C69B46;
+      --gold-light: #E8D5A8;
+      --gold-tint: rgba(198, 155, 70, 0.14);
+      --ink: #1D2823;
+      --muted: #66736C;
+      --border: rgba(47, 79, 66, 0.13);
+      --shadow: 0 12px 34px rgba(31, 52, 43, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #FBF8F2 0%, var(--cream) 55%, var(--cream-deep) 100%);
+      color: var(--ink);
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(31, 52, 43, 0.18);
+    }
+
+    .brand-mark svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--sage-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--sage-tint);
+      border-color: rgba(47, 79, 66, 0.25);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .status-dot {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 1.5px solid var(--card);
+      display: none;
+    }
+
+    .status-dot.active {
+      display: block;
+      background: #2E8B57;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 9px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn .badge {
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: var(--sage-tint);
+      color: var(--sage);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 380px) {
+      .tab-btn {
+        font-size: 0.8rem;
+        gap: 3px;
+        padding: 9px 2px;
+      }
+      .tab-btn .badge {
+        font-size: 0.64rem;
+        padding: 1px 4px;
+      }
+    }
+
+    .tab-btn.active {
+      background: var(--sage);
+      color: #FFFDF9;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(47, 79, 66, 0.22);
+    }
+
+    .tab-btn.active .badge {
+      background: rgba(255, 253, 249, 0.18);
+      color: #FFFDF9;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-meta strong {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(47, 79, 66, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--gold) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Card */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      min-height: 410px;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .card.slide-out-left {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+
+    .card.slide-out-right {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--gold-tint);
+      color: #8E6A20;
+    }
+
+    .pill.period {
+      background: var(--sage-tint);
+      color: var(--sage);
+    }
+
+    .toggle-en {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .toggle-en.active {
+      background: var(--sage-tint);
+      color: var(--sage);
+      border-color: rgba(47, 79, 66, 0.25);
+      font-weight: 700;
+    }
+
+    .dhikr-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      text-align: center;
+    }
+
+    .dhikr-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      font-size: clamp(1.38rem, 4.4vw, 1.82rem);
+      line-height: 2.15;
+      color: var(--ink);
+      text-align: center;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    .arabic-text.compact {
+      font-size: clamp(1.2rem, 3.6vw, 1.48rem);
+      line-height: 2.02;
+    }
+
+    .en-box {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .en-box .translit {
+      font-style: italic;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .virtue {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+      background: rgba(47, 79, 66, 0.045);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 0;
+    }
+
+    /* Counter Circle */
+    .counter-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .counter-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.1s ease;
+    }
+
+    .counter-btn:active {
+      transform: scale(0.92);
+    }
+
+    .counter-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: var(--cream);
+      stroke: rgba(47, 79, 66, 0.12);
+      stroke-width: 6;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--sage);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+    }
+
+    .counter-btn.done .ring-fg {
+      stroke: var(--gold);
+    }
+
+    .counter-btn.done .ring-bg {
+      fill: rgba(212, 175, 98, 0.12);
+    }
+
+    .counter-label {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .counter-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-target {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Footer Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sage-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(31, 52, 43, 0.04);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-btn.primary {
+      background: var(--sage);
+      color: #FFFDF9;
+      border-color: var(--sage);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn:not(:disabled):active {
+      transform: scale(0.97);
+    }
+
+    .nav-index {
+      min-width: 72px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Completion Card */
+    .done-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 18px;
+    }
+
+    .done-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage) 0%, #3F6857 100%);
+      color: #F7F3EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(47, 79, 66, 0.25);
+    }
+
+    .done-screen h2 {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--sage-dark);
+    }
+
+    .done-screen p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .done-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFDF9;
+    }
+
+    .btn-secondary {
+      background: var(--cream-deep);
+      color: var(--sage-dark);
+    }
+
+    .btn-danger {
+      background: rgba(169, 68, 66, 0.1);
+      color: #8F3230;
+    }
+
+    /* Modals / Bottom Sheets */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 32, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .overlay {
+        align-items: center;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 20px 18px 22px;
+      box-shadow: 0 24px 54px rgba(17, 30, 24, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--sage-dark);
+    }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .status-box.ok {
+      background: rgba(46, 139, 87, 0.08);
+      border-color: rgba(46, 139, 87, 0.24);
+      color: #1F5B39;
+    }
+
+    .status-box.warn {
+      background: var(--gold-tint);
+      border-color: rgba(198, 155, 70, 0.34);
+      color: #705212;
+    }
+
+    .preview-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .notif-preview {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notif-preview img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .notif-preview strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--sage-dark);
+    }
+
+    .notif-preview span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .lang-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--cream);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-switch button.active {
+      background: var(--sage);
+      color: #FFFDF9;
+      font-weight: 700;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dhikr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .list-item.current {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .list-item.completed .list-title {
+      color: var(--sage);
+    }
+
+    .list-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--sage-dark);
+      color: #FFFDF9;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Free General-Purpose Counter */
+    .free-card {
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .free-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .free-label-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--sage-dark);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .free-label-input::placeholder {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .free-label-input:focus {
+      border-color: var(--sage);
+      background: #FFFDF9;
+    }
+
+    .free-manage-btn {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--sage);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .free-manage-btn:hover {
+      background: var(--sage-tint);
+      border-color: rgba(47, 79, 66, 0.25);
+    }
+
+    .target-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .target-chip {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .target-chip.active {
+      background: var(--sage);
+      color: #FFFDF9;
+      border-color: var(--sage);
+      font-weight: 700;
+    }
+
+    .custom-target-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: -6px;
+    }
+
+    .custom-target-input {
+      width: 110px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--sage-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 11px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-target-input:focus {
+      border-color: var(--sage);
+      background: #FFFDF9;
+    }
+
+    .free-tap-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .free-tap-btn {
+      position: relative;
+      width: clamp(180px, 50vw, 224px);
+      height: clamp(180px, 50vw, 224px);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .free-tap-btn:active {
+      transform: scale(0.94);
+    }
+
+    .free-tap-btn.pulse {
+      animation: freePulse 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes freePulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .free-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .free-ring-bg {
+      fill: var(--cream);
+      stroke: rgba(47, 79, 66, 0.12);
+      stroke-width: 8;
+      transition: fill 0.25s ease;
+    }
+
+    .free-ring-fg {
+      fill: none;
+      stroke: var(--sage);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.22s ease;
+    }
+
+    .free-tap-btn.goal-hit .free-ring-fg {
+      stroke: var(--gold);
+    }
+
+    .free-tap-btn.goal-hit .free-ring-bg {
+      fill: rgba(212, 175, 98, 0.13);
+    }
+
+    .free-tap-label {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 18px;
+      line-height: 1.05;
+    }
+
+    .free-num {
+      font-size: clamp(2.8rem, 11vw, 3.85rem);
+      font-weight: 700;
+      color: var(--sage-dark);
+      font-variant-numeric: tabular-nums;
+      transition: font-size 0.15s ease;
+    }
+
+    .free-num.medium {
+      font-size: clamp(2.15rem, 8.2vw, 2.9rem);
+    }
+
+    .free-num.small {
+      font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+    }
+
+    .free-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .free-tap-btn.goal-hit .free-sub {
+      color: #8E6A20;
+      font-weight: 700;
+    }
+
+    .free-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .free-ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--sage-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .free-ctrl-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .free-ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .free-ctrl-btn.confirm-reset {
+      background: rgba(169, 68, 66, 0.12);
+      border-color: rgba(169, 68, 66, 0.3);
+      color: #8F3230;
+    }
+
+    .saved-counter-row {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-counter-row.current {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .saved-counter-select {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .saved-counter-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .saved-counter-val {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .saved-counter-del {
+      border: none;
+      background: rgba(169, 68, 66, 0.1);
+      color: #8F3230;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <defs>
+              <radialGradient id="hBg" cx="50%" cy="44%" r="68%">
+                <stop offset="0%" stop-color="#3C6050"/>
+                <stop offset="100%" stop-color="#1F342B"/>
+              </radialGradient>
+              <clipPath id="hAbove">
+                <rect x="0" y="0" width="512" height="340"/>
+              </clipPath>
+              <mask id="hMoon">
+                <rect x="0" y="0" width="512" height="512" fill="white"/>
+                <circle cx="260" cy="161" r="46" fill="black"/>
+              </mask>
+            </defs>
+            <rect width="512" height="512" fill="url(#hBg)"/>
+            <circle cx="256" cy="256" r="196" fill="none" stroke="#D4AF62" stroke-opacity="0.47" stroke-width="5"/>
+            <g stroke="#D4AF62" stroke-width="7" stroke-linecap="round">
+              <line x1="192" y1="314" x2="176" y2="308"/>
+              <line x1="207" y1="291" x2="195" y2="279"/>
+              <line x1="230" y1="276" x2="223" y2="259"/>
+              <line x1="256" y1="271" x2="256" y2="252"/>
+              <line x1="282" y1="276" x2="289" y2="259"/>
+              <line x1="305" y1="291" x2="317" y2="279"/>
+              <line x1="320" y1="314" x2="336" y2="308"/>
+            </g>
+            <circle cx="256" cy="340" r="54" fill="#D4AF62" clip-path="url(#hAbove)"/>
+            <line x1="131" y1="340" x2="381" y2="340" stroke="#F7F3EB" stroke-width="8" stroke-linecap="round"/>
+            <line x1="177" y1="365" x2="335" y2="365" stroke="#F7F3EB" stroke-opacity="0.76" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="238" cy="174" r="54" fill="#F7F3EB" mask="url(#hMoon)"/>
+            <polygon fill="#D4AF62" points="313,137 316,152 329,144 320,156 336,160 320,163 329,176 316,168 313,182 310,168 297,176 306,163 291,160 306,156 297,144 310,152"/>
+            <polygon fill="#F7F3EB" points="272,119 275,126 283,129 275,132 272,139 269,132 262,129 269,126"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>حصن</h1>
+          <span>سكينة وسكون</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openListBtn" title="قائمة الأذكار" aria-label="قائمة الأذكار">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        </button>
+        <button class="icon-btn" id="resetBtn" title="إعادة البدء" aria-label="إعادة البدء">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button class="icon-btn" id="openNotifBtn" title="التنبيهات اليومية" aria-label="التنبيهات اليومية">
+          <span class="status-dot" id="notifDot"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="أقسام الأذكار">
+      <button class="tab-btn" role="tab" data-tab="morning" id="tab-morning">
+        <span>الصباح</span>
+        <span class="badge" id="count-morning">0</span>
+      </button>
+      <button class="tab-btn" role="tab" data-tab="evening" id="tab-evening">
+        <span>المساء</span>
+        <span class="badge" id="count-evening">0</span>
+      </button>
+      <button class="tab-btn" role="tab" data-tab="all" id="tab-all">
+        <span>الكل</span>
+        <span class="badge" id="count-all">29</span>
+      </button>
+      <button class="tab-btn" role="tab" data-tab="counter" id="tab-counter">
+        <span>عداد</span>
+        <span class="badge" id="count-counter">0</span>
+      </button>
+    </nav>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span>التقدم اليوم: <strong id="doneCountText">0 / 0</strong></span>
+        <span id="percentText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <main class="stage">
+      <article class="card" id="dhikrCard">
+        <div class="card-head">
+          <div class="pill-row">
+            <span class="pill period" id="periodBadge">الصباح والمساء</span>
+            <span class="pill" id="repeatBadge">مرة واحدة</span>
+          </div>
+          <button class="toggle-en" id="toggleEnBtn" type="button">EN</button>
+        </div>
+
+        <h2 class="dhikr-title" id="dhikrTitle">آية الكرسي</h2>
+
+        <div class="dhikr-body">
+          <div class="bismillah hidden" id="bismillahText"></div>
+          <p class="arabic-text" id="arabicText"></p>
+          <div class="en-box hidden" id="enBox">
+            <div class="translit" id="translitText"></div>
+            <div id="translationText"></div>
+          </div>
+        </div>
+
+        <p class="virtue" id="virtueText"></p>
+
+        <div class="counter-area">
+          <button class="counter-btn" id="counterBtn" type="button" aria-label="تسجيل قراءة الذكر">
+            <svg class="counter-ring" viewBox="0 0 112 112" aria-hidden="true">
+              <circle class="ring-bg" cx="56" cy="56" r="49"></circle>
+              <circle class="ring-fg" id="ringFg" cx="56" cy="56" r="49"></circle>
+            </svg>
+            <div class="counter-label">
+              <span class="counter-num" id="counterNum">0</span>
+              <span class="counter-target" id="counterTarget">من 1</span>
+            </div>
+          </button>
+          <span class="counter-hint" id="counterHint">اضغط للعد أو استخدم زر المسافة</span>
+        </div>
+      </article>
+
+      <article class="card hidden" id="doneCard">
+        <div class="done-screen">
+          <div class="done-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>تقبّل الله طاعتك</h2>
+          <p id="doneSubtitle">أتممت أذكارك بحمد الله. جعلها الله في ميزان حسناتك وحصناً لقلبك ويومك.</p>
+          <div class="done-actions">
+            <button class="btn btn-primary" id="doneResetBtn" type="button">إعادة الأذكار</button>
+            <button class="btn btn-secondary" id="doneSwitchBtn" type="button">الانتقال إلى أذكار المساء</button>
+          </div>
+        </div>
+      </article>
+      <article class="card free-card hidden" id="counterCard">
+        <div class="free-top">
+          <input type="text" class="free-label-input" id="freeLabelInput" maxlength="40" placeholder="اسم العداد (اختياري)..." aria-label="اسم العداد">
+          <button type="button" class="free-manage-btn" id="openSavedCountersBtn" title="إدارة العدادات المحفوظة">
+            <span>عداداتي</span>
+            <span id="savedCountersCount">1</span>
+          </button>
+        </div>
+
+        <div class="target-row" role="group" aria-label="الهدف">
+          <button type="button" class="target-chip" data-target="none">مفتوح</button>
+          <button type="button" class="target-chip" data-target="33">33</button>
+          <button type="button" class="target-chip" data-target="99">99</button>
+          <button type="button" class="target-chip" data-target="100">100</button>
+          <button type="button" class="target-chip" data-target="custom">مخصص</button>
+        </div>
+
+        <div class="custom-target-wrap hidden" id="customTargetWrap">
+          <label for="customTargetInput" style="font-size:0.8rem;color:var(--muted);">الهدف:</label>
+          <input type="number" min="1" max="1000000" inputmode="numeric" class="custom-target-input" id="customTargetInput" placeholder="مثلاً 50">
+        </div>
+
+        <div class="free-tap-zone">
+          <button type="button" class="free-tap-btn" id="freeTapBtn" aria-label="زيادة العداد بمقدار واحد">
+            <svg class="free-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="free-ring-bg" cx="100" cy="100" r="88"></circle>
+              <circle class="free-ring-fg" id="freeRingFg" cx="100" cy="100" r="88"></circle>
+            </svg>
+            <div class="free-tap-label">
+              <span class="free-num" id="freeNum">0</span>
+              <span class="free-sub" id="freeSub">مفتوح</span>
+            </div>
+          </button>
+          <span class="counter-hint" id="freeHint">اضغط في الدائرة للعد أو استخدم زر المسافة</span>
+        </div>
+
+        <div class="free-controls">
+          <button type="button" class="free-ctrl-btn" id="freeMinusBtn" aria-label="إنقاص واحد">−1</button>
+          <button type="button" class="free-ctrl-btn" id="freeResetBtn" aria-label="تصفير العداد">إعادة</button>
+        </div>
+      </article>
+    </main>
+
+    <footer class="nav-bar" id="navBar">
+      <button class="nav-btn" id="prevBtn" type="button">السابق</button>
+      <div class="nav-index" id="navIndex">1 / 24</div>
+      <button class="nav-btn primary" id="nextBtn" type="button">التالي</button>
+    </footer>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="overlay" id="notifOverlay" role="dialog" aria-modal="true" aria-labelledby="notifHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="notifHeading">إشعارات الصباح والمساء</h3>
+        <button class="icon-btn" id="closeNotifBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="status-box" id="notifStatusBox">جاري فحص حالة الإشعارات...</div>
+
+      <div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px;">لغة نص الإشعار</div>
+        <div class="lang-switch" role="group" aria-label="لغة الإشعار">
+          <button type="button" id="langArBtn" class="active">العربية</button>
+          <button type="button" id="langEnBtn">English</button>
+        </div>
+      </div>
+
+      <div class="preview-grid">
+        <div class="notif-preview">
+          <img src="/icon-192.png" alt="حصن">
+          <div>
+            <strong id="prevMorningTitle">أذكار الصباح</strong>
+            <span id="prevMorningBody">ابدأ يومك بالسكينة — دقائق تحفظ بها قلبك ويومك</span>
+          </div>
+        </div>
+        <div class="notif-preview">
+          <img src="/icon-192.png" alt="حصن">
+          <div>
+            <strong id="prevEveningTitle">أذكار المساء</strong>
+            <span id="prevEveningBody">اختم يومك بطمأنينة — وقت أذكار المساء</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn btn-primary" id="enablePushBtn" type="button">تفعيل إشعارات الصباح والمساء</button>
+        <button class="btn btn-secondary" id="testNotifBtn" type="button">تجربة شكل الإشعار الآن</button>
+        <button class="btn btn-danger hidden" id="disablePushBtn" type="button">إيقاف الإشعارات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jump List Modal -->
+  <div class="overlay" id="listOverlay" role="dialog" aria-modal="true" aria-labelledby="listHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="listHeading">قائمة الأذكار</h3>
+        <button class="icon-btn" id="closeListBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="dhikr-list" id="dhikrList"></div>
+    </div>
+  </div>
+
+  <!-- Saved Counters Modal -->
+  <div class="overlay" id="countersOverlay" role="dialog" aria-modal="true" aria-labelledby="countersHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="countersHeading">العدادات المحفوظة</h3>
+        <button class="icon-btn" id="closeCountersBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="dhikr-list" id="savedCountersList"></div>
+      <button type="button" class="btn btn-primary" id="newCounterBtn">+ عداد جديد</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ADHKAR_DATA = [
+  {
+    "id": 1,
+    "period": "both",
+    "title": "آية الكرسي",
+    "bismillah": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+    "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
+    "transliteration": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta'khudhuhu sinatun wa lā nawm...",
+    "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...",
+    "target": 1,
+    "virtue": "من قرأها حين يصبح أُجير من الجن حتى يمسي، ومن قرأها حين يمسي أُجير منهم حتى يصبح (البقرة: ٢٥٥)."
+  },
+  {
+    "id": 2,
+    "period": "both",
+    "title": "سورة الإخلاص",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+    "transliteration": "Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
+    "translation": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+    "target": 3,
+    "virtue": "من قرأها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء."
+  },
+  {
+    "id": 3,
+    "period": "both",
+    "title": "سورة الفلق",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+    "transliteration": "Qul a'ūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-'uqad, wa min sharri ḥāsidin idhā ḥasad.",
+    "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.",
+    "target": 3,
+    "virtue": "تكفيك من كل سوء بإذن الله عند قراءتها ثلاث مرات صباحاً ومساءً."
+  },
+  {
+    "id": 4,
+    "period": "both",
+    "title": "سورة الناس",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+    "transliteration": "Qul a'ūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
+    "translation": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.",
+    "target": 3,
+    "virtue": "حرز وحماية من الوساوس والشرور صباحاً ومساءً."
+  },
+  {
+    "id": 5,
+    "period": "morning",
+    "title": "أصبحنا وأصبح الملك لله",
+    "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
+    "translation": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone without partner... My Lord, I ask You for the good of this day and the good of what follows it...",
+    "target": 1,
+    "virtue": "رواه مسلم — دعاء الاستفتاح الصباحي وطلب خير اليوم وبركته."
+  },
+  {
+    "id": 6,
+    "period": "evening",
+    "title": "أمسينا وأمسى الملك لله",
+    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Amsaynā wa amsal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
+    "translation": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah... My Lord, I ask You for the good of this night and the good of what follows it...",
+    "target": 1,
+    "virtue": "رواه مسلم — دعاء المساء وطلب خير الليلة والحفظ من شرها."
+  },
+  {
+    "id": 7,
+    "period": "morning",
+    "title": "اللهم بك أصبحنا",
+    "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+    "transliteration": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr.",
+    "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
+    "target": 1,
+    "virtue": "رواه الترمذي — تجديد التوكل على الله في بداية اليوم."
+  },
+  {
+    "id": 8,
+    "period": "evening",
+    "title": "اللهم بك أمسينا",
+    "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+    "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūt, wa ilaykal-maṣīr.",
+    "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
+    "target": 1,
+    "virtue": "رواه الترمذي — تسليم الأمر لله عند دخول المساء."
+  },
+  {
+    "id": 9,
+    "period": "both",
+    "title": "سيد الاستغفار",
+    "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+    "transliteration": "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā 'abduk, wa anā 'alā 'ahdika wa wa'dika mastaṭa't...",
+    "translation": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... Forgive me, for none forgives sins except You.",
+    "target": 1,
+    "virtue": "رواه البخاري — من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة."
+  },
+  {
+    "id": 10,
+    "period": "morning",
+    "title": "اللهم إني أصبحت أشهدك",
+    "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+    "transliteration": "Allāhumma innī aṣbaḥtu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
+    "translation": "O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, and Muhammad is Your servant and Messenger.",
+    "target": 4,
+    "virtue": "من قالها أربع مرات حين يصبح أعتقه الله من النار."
+  },
+  {
+    "id": 11,
+    "period": "evening",
+    "title": "اللهم إني أمسيت أشهدك",
+    "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+    "transliteration": "Allāhumma innī amsaytu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
+    "translation": "O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone, and Muhammad is Your servant and Messenger.",
+    "target": 4,
+    "virtue": "من قالها أربع مرات حين يمسي أعتقه الله من النار."
+  },
+  {
+    "id": 12,
+    "period": "morning",
+    "title": "اللهم ما أصبح بي من نعمة",
+    "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+    "transliteration": "Allāhumma mā aṣbaḥa bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
+    "translation": "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner; so to You is all praise and thanks.",
+    "target": 1,
+    "virtue": "من قالها حين يصبح فقد أدّى شكر يومه."
+  },
+  {
+    "id": 13,
+    "period": "evening",
+    "title": "اللهم ما أمسى بي من نعمة",
+    "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+    "transliteration": "Allāhumma mā amsā bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
+    "translation": "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner; so to You is all praise and thanks.",
+    "target": 1,
+    "virtue": "من قالها حين يمسي فقد أدّى شكر ليلته."
+  },
+  {
+    "id": 14,
+    "period": "both",
+    "title": "اللهم عافني في بدني",
+    "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",
+    "transliteration": "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā ant...",
+    "translation": "O Allah, grant me wellbeing in my body, my hearing, and my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
+    "target": 3,
+    "virtue": "رواه أبو داود — سؤال العافية في البدن والسمع والبصر."
+  },
+  {
+    "id": 15,
+    "period": "both",
+    "title": "حسبي الله لا إله إلا هو",
+    "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+    "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa 'alayhi tawakkaltu wa huwa rabbul-'arshil-'aẓīm.",
+    "translation": "Allah is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.",
+    "target": 7,
+    "virtue": "من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه من أمر الدنيا والآخرة."
+  },
+  {
+    "id": 16,
+    "period": "both",
+    "title": "اللهم إني أسألك العفو والعافية",
+    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+    "transliteration": "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah...",
+    "translation": "O Allah, I ask You for pardon and wellbeing in this world and the Hereafter, in my religion, my worldly affairs, my family, and my wealth. Conceal my faults, calm my fears, and protect me from every direction.",
+    "target": 1,
+    "virtue": "رواه أبو داود وابن ماجه — دعاء الحفظ الشامل من جميع الجهات."
+  },
+  {
+    "id": 17,
+    "period": "both",
+    "title": "اللهم عالم الغيب والشهادة",
+    "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
+    "transliteration": "Allāhumma 'ālimal-ghaybi wash-shahādati fāṭiras-samāwāti wal-arḍ...",
+    "translation": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I seek refuge in You from the evil of my own soul and from the evil and traps of Satan.",
+    "target": 1,
+    "virtue": "رواه الترمذي وأبو داود — استعاذة من شر النفس والشيطان."
+  },
+  {
+    "id": 18,
+    "period": "both",
+    "title": "بسم الله الذي لا يضر مع اسمه شيء",
+    "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+    "transliteration": "Bismillāhilladhī lā yaḍurru ma'asmihi shay'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm.",
+    "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
+    "target": 3,
+    "virtue": "من قالها ثلاث مرات صباحاً ومساءً لم يضره شيء بإذن الله."
+  },
+  {
+    "id": 19,
+    "period": "both",
+    "title": "رضيت بالله رباً",
+    "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+    "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-muḥammadin ṣallallāhu 'alayhi wa sallama nabiyyā.",
+    "translation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
+    "target": 3,
+    "virtue": "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
+  },
+  {
+    "id": 20,
+    "period": "both",
+    "title": "يا حي يا قيوم برحمتك أستغيث",
+    "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ.",
+    "transliteration": "Yā ḥayyu yā qayyūmu biraḥmatika astaghīth, aṣliḥ lī sha'nī kullah, wa lā takilnī ilā nafsī ṭarfata 'ayn.",
+    "translation": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Set right all my affairs and do not leave me to myself even for the blink of an eye.",
+    "target": 1,
+    "virtue": "دعاء جامع للتوفيق وإصلاح الشأن كله."
+  },
+  {
+    "id": 21,
+    "period": "morning",
+    "title": "أصبحنا على فطرة الإسلام",
+    "arabic": "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Aṣbaḥnā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
+    "translation": "We have reached the morning upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
+    "target": 1,
+    "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد صباحاً."
+  },
+  {
+    "id": 22,
+    "period": "evening",
+    "title": "أمسينا على فطرة الإسلام",
+    "arabic": "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Amsaynā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
+    "translation": "We have reached the evening upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
+    "target": 1,
+    "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد مساءً."
+  },
+  {
+    "id": 23,
+    "period": "morning",
+    "title": "سبحان الله وبحمده عدد خلقه",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
+    "transliteration": "Subḥānallāhi wa biḥamdihi, 'adada khalqihi, wa riḍā nafsihi, wa zinata 'arshihi, wa midāda kalimātih.",
+    "translation": "Glory be to Allah and praise be to Him, by the number of His creation, to the extent of His pleasure, by the weight of His Throne, and by the ink of His words.",
+    "target": 3,
+    "virtue": "رواه مسلم — من أعظم الذكر وأثقله أجراً في الصباح."
+  },
+  {
+    "id": 24,
+    "period": "morning",
+    "title": "اللهم إني أسألك علماً نافعاً",
+    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+    "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā.",
+    "translation": "O Allah, I ask You for beneficial knowledge, pure provision, and accepted deeds.",
+    "target": 1,
+    "virtue": "رواه ابن ماجه — يقال صباحاً بعد صلاة الفجر."
+  },
+  {
+    "id": 25,
+    "period": "evening",
+    "title": "أعوذ بكلمات الله التامات",
+    "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+    "transliteration": "A'ūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
+    "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+    "target": 3,
+    "virtue": "رواه مسلم — حصن عظيم عند دخول المساء والليل."
+  },
+  {
+    "id": 26,
+    "period": "both",
+    "title": "سبحان الله وبحمده",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+    "transliteration": "Subḥānallāhi wa biḥamdih.",
+    "translation": "Glory be to Allah and praise be to Him.",
+    "target": 100,
+    "virtue": "رواه مسلم — حُطّت خطاياه وإن كانت مثل زبد البحر، ولم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به."
+  },
+  {
+    "id": 27,
+    "period": "both",
+    "title": "لا إله إلا الله وحده لا شريك له",
+    "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qadīr.",
+    "translation": "None has the right to be worshipped except Allah alone, without partner. To Him belongs all sovereignty and praise, and He is over all things capable.",
+    "target": 10,
+    "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، ومئة مرة في الصباح حرزٌ من الشيطان طوال يومه."
+  },
+  {
+    "id": 28,
+    "period": "both",
+    "title": "الصلاة على النبي ﷺ",
+    "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.",
+    "transliteration": "Allāhumma ṣalli wa sallim 'alā nabiyyinā muḥammad.",
+    "translation": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+    "target": 10,
+    "virtue": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة."
+  },
+  {
+    "id": 29,
+    "period": "both",
+    "title": "أستغفر الله وأتوب إليه",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
+    "transliteration": "Astaghfirullāha wa atūbu ilayh.",
+    "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
+    "target": 100,
+    "virtue": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم مئة مرة."
+  }
+];
+
+    const NOTIF_COPY = {
+      ar: {
+        morningTitle: 'أذكار الصباح',
+        morningBody: 'ابدأ يومك بالسكينة — دقائق تحفظ بها قلبك ويومك',
+        eveningTitle: 'أذكار المساء',
+        eveningBody: 'اختم يومك بطمأنينة — وقت أذكار المساء'
+      },
+      en: {
+        morningTitle: 'Morning Athkar',
+        morningBody: 'Start your day in peace. Take a quiet moment for your athkar.',
+        eveningTitle: 'Evening Athkar',
+        eveningBody: 'Wind down with calm. Your evening athkar are ready.'
+      }
+    };
+
+    const STORAGE_KEY = 'hisn_athkar_state_v1';
+    const FREE_COUNTERS_KEY = 'hisn_free_counters_v1';
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 49;
+    const FREE_RING_CIRCUMFERENCE = 2 * Math.PI * 88;
+
+    function getLocalDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function defaultTabByTime() {
+      const hour = new Date().getHours();
+      return (hour >= 4 && hour < 15) ? 'morning' : 'evening';
+    }
+
+    function getTabFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const mode = (params.get('mode') || '').toLowerCase();
+      if (mode === 'morning' || mode === 'evening' || mode === 'all' || mode === 'counter') return mode;
+      return null;
+    }
+
+    function loadState() {
+      const today = getLocalDateKey();
+      const fallback = {
+        date: today,
+        tab: getTabFromUrl() || defaultTabByTime(),
+        showEn: false,
+        notifLang: 'ar',
+        indexByTab: { morning: 0, evening: 0, all: 0 },
+        counts: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const tabFromUrl = getTabFromUrl();
+        if (parsed.date !== today) {
+          return {
+            ...fallback,
+            showEn: Boolean(parsed.showEn),
+            notifLang: parsed.notifLang === 'en' ? 'en' : 'ar',
+            tab: tabFromUrl || defaultTabByTime()
+          };
+        }
+        return {
+          ...fallback,
+          ...parsed,
+          tab: tabFromUrl || parsed.tab || defaultTabByTime(),
+          indexByTab: { morning: 0, evening: 0, all: 0, ...(parsed.indexByTab || {}) },
+          counts: parsed.counts || {}
+        };
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let advanceTimer = null;
+    let swReg = null;
+    let serverConfig = null;
+    let currentSub = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+    function loadFreeCounters() {
+      const makeDefault = () => ({
+        activeId: 'c1',
+        items: [{ id: 'c1', name: '', count: 0, target: null, customMode: false }]
+      });
+      try {
+        const raw = localStorage.getItem(FREE_COUNTERS_KEY);
+        if (!raw) return makeDefault();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) {
+          return makeDefault();
+        }
+        const sanitized = parsed.items.map((it, idx) => ({
+          id: String(it.id || `c${idx + 1}`),
+          name: typeof it.name === 'string' ? it.name.slice(0, 40) : '',
+          count: Math.max(0, Math.floor(Number(it.count) || 0)),
+          target: (Number(it.target) > 0) ? Math.floor(Number(it.target)) : null,
+          customMode: Boolean(it.customMode)
+        }));
+        const activeExists = sanitized.some((it) => it.id === parsed.activeId);
+        return {
+          activeId: activeExists ? parsed.activeId : sanitized[0].id,
+          items: sanitized
+        };
+      } catch {
+        return makeDefault();
+      }
+    }
+
+    let freeState = loadFreeCounters();
+    let resetConfirmTimer = null;
+    let resetArmed = false;
+
+    function saveFreeCounters() {
+      try {
+        localStorage.setItem(FREE_COUNTERS_KEY, JSON.stringify(freeState));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function getActiveCounter() {
+      return freeState.items.find((it) => it.id === freeState.activeId) || freeState.items[0];
+    }
+
+    function formatTabCounterBadge(n) {
+      if (n >= 1000000) return `${Math.floor(n / 1000000)}m`;
+      if (n >= 1000) return `${Math.floor(n / 1000)}k`;
+      return String(n);
+    }
+
+    function getEntries(tab) {
+      if (tab === 'all') return ADHKAR_DATA;
+      return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
+    }
+
+    function formatRepeatLabel(n) {
+      if (n === 1) return 'مرة واحدة';
+      if (n === 2) return 'مرتان';
+      if (n <= 10) return `${n} مرات`;
+      return `${n} مرة`;
+    }
+
+    function formatPeriodLabel(p) {
+      if (p === 'morning') return 'أذكار الصباح';
+      if (p === 'evening') return 'أذكار المساء';
+      return 'الصباح والمساء';
+    }
+
+    const els = {
+      tabBtns: document.querySelectorAll('.tab-btn'),
+      countMorning: document.getElementById('count-morning'),
+      countEvening: document.getElementById('count-evening'),
+      countAll: document.getElementById('count-all'),
+      doneCountText: document.getElementById('doneCountText'),
+      percentText: document.getElementById('percentText'),
+      progressFill: document.getElementById('progressFill'),
+      dhikrCard: document.getElementById('dhikrCard'),
+      doneCard: document.getElementById('doneCard'),
+      navBar: document.getElementById('navBar'),
+      periodBadge: document.getElementById('periodBadge'),
+      repeatBadge: document.getElementById('repeatBadge'),
+      toggleEnBtn: document.getElementById('toggleEnBtn'),
+      dhikrTitle: document.getElementById('dhikrTitle'),
+      bismillahText: document.getElementById('bismillahText'),
+      arabicText: document.getElementById('arabicText'),
+      enBox: document.getElementById('enBox'),
+      translitText: document.getElementById('translitText'),
+      translationText: document.getElementById('translationText'),
+      virtueText: document.getElementById('virtueText'),
+      counterBtn: document.getElementById('counterBtn'),
+      ringFg: document.getElementById('ringFg'),
+      counterNum: document.getElementById('counterNum'),
+      counterTarget: document.getElementById('counterTarget'),
+      counterHint: document.getElementById('counterHint'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      navIndex: document.getElementById('navIndex'),
+      doneSubtitle: document.getElementById('doneSubtitle'),
+      doneResetBtn: document.getElementById('doneResetBtn'),
+      doneSwitchBtn: document.getElementById('doneSwitchBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      openListBtn: document.getElementById('openListBtn'),
+      closeListBtn: document.getElementById('closeListBtn'),
+      listOverlay: document.getElementById('listOverlay'),
+      dhikrList: document.getElementById('dhikrList'),
+      openNotifBtn: document.getElementById('openNotifBtn'),
+      closeNotifBtn: document.getElementById('closeNotifBtn'),
+      notifOverlay: document.getElementById('notifOverlay'),
+      notifDot: document.getElementById('notifDot'),
+      notifStatusBox: document.getElementById('notifStatusBox'),
+      langArBtn: document.getElementById('langArBtn'),
+      langEnBtn: document.getElementById('langEnBtn'),
+      prevMorningTitle: document.getElementById('prevMorningTitle'),
+      prevMorningBody: document.getElementById('prevMorningBody'),
+      prevEveningTitle: document.getElementById('prevEveningTitle'),
+      prevEveningBody: document.getElementById('prevEveningBody'),
+      enablePushBtn: document.getElementById('enablePushBtn'),
+      testNotifBtn: document.getElementById('testNotifBtn'),
+      disablePushBtn: document.getElementById('disablePushBtn'),
+      progressWrap: document.getElementById('progressWrap'),
+      countCounter: document.getElementById('count-counter'),
+      counterCard: document.getElementById('counterCard'),
+      freeLabelInput: document.getElementById('freeLabelInput'),
+      openSavedCountersBtn: document.getElementById('openSavedCountersBtn'),
+      savedCountersCount: document.getElementById('savedCountersCount'),
+      targetChips: document.querySelectorAll('.target-chip'),
+      customTargetWrap: document.getElementById('customTargetWrap'),
+      customTargetInput: document.getElementById('customTargetInput'),
+      freeTapBtn: document.getElementById('freeTapBtn'),
+      freeRingFg: document.getElementById('freeRingFg'),
+      freeNum: document.getElementById('freeNum'),
+      freeSub: document.getElementById('freeSub'),
+      freeHint: document.getElementById('freeHint'),
+      freeMinusBtn: document.getElementById('freeMinusBtn'),
+      freeResetBtn: document.getElementById('freeResetBtn'),
+      countersOverlay: document.getElementById('countersOverlay'),
+      closeCountersBtn: document.getElementById('closeCountersBtn'),
+      savedCountersList: document.getElementById('savedCountersList'),
+      newCounterBtn: document.getElementById('newCounterBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    els.ringFg.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+    els.freeRingFg.style.strokeDasharray = `${FREE_RING_CIRCUMFERENCE}`;
+    els.countMorning.textContent = getEntries('morning').length;
+    els.countEvening.textContent = getEntries('evening').length;
+    els.countAll.textContent = getEntries('all').length;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+    }
+
+    function getCount(tab, id) {
+      return Number(state.counts[`${tab}:${id}`] || 0);
+    }
+
+    function setCount(tab, id, val) {
+      state.counts[`${tab}:${id}`] = val;
+      saveState();
+    }
+
+    function isTabComplete(tab) {
+      const entries = getEntries(tab);
+      return entries.every((item) => getCount(tab, item.id) >= item.target);
+    }
+
+    function disarmFreeReset() {
+      resetArmed = false;
+      clearTimeout(resetConfirmTimer);
+      els.freeResetBtn.classList.remove('confirm-reset');
+      els.freeResetBtn.textContent = 'إعادة';
+    }
+
+    function renderFreeCounter() {
+      const c = getActiveCounter();
+      els.countCounter.textContent = formatTabCounterBadge(c.count);
+      els.savedCountersCount.textContent = String(freeState.items.length);
+
+      if (document.activeElement !== els.freeLabelInput) {
+        els.freeLabelInput.value = c.name;
+      }
+
+      const presetTargets = [33, 99, 100];
+      const activeMode = c.customMode
+        ? 'custom'
+        : c.target === null
+          ? 'none'
+          : presetTargets.includes(c.target)
+            ? String(c.target)
+            : 'custom';
+
+      els.targetChips.forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.target === activeMode);
+      });
+
+      els.customTargetWrap.classList.toggle('hidden', activeMode !== 'custom');
+      if (activeMode === 'custom' && document.activeElement !== els.customTargetInput) {
+        els.customTargetInput.value = c.target ? String(c.target) : '';
+      }
+
+      const digits = String(c.count).length;
+      els.freeNum.textContent = String(c.count);
+      els.freeNum.classList.toggle('medium', digits >= 4 && digits <= 5);
+      els.freeNum.classList.toggle('small', digits >= 6);
+
+      if (c.target && c.target > 0) {
+        const ratio = Math.min(1, c.count / c.target);
+        els.freeRingFg.style.strokeDashoffset = `${FREE_RING_CIRCUMFERENCE * (1 - ratio)}`;
+        const hit = c.count >= c.target;
+        els.freeTapBtn.classList.toggle('goal-hit', hit);
+        if (c.count > c.target) {
+          els.freeSub.textContent = `مكتمل (+${c.count - c.target})`;
+          els.freeHint.textContent = 'تجاوزت الهدف — يمكنك المتابعة أو التصفير';
+        } else if (c.count === c.target) {
+          els.freeSub.textContent = 'اكتمل الهدف ✓';
+          els.freeHint.textContent = 'أحسنت — اضغط للمتابعة أو اختر إعادة';
+        } else {
+          els.freeSub.textContent = `من ${c.target}`;
+          els.freeHint.textContent = 'اضغط في الدائرة للعد أو استخدم زر المسافة';
+        }
+      } else {
+        const cycle = Math.floor(c.count / 100);
+        const mod = c.count % 100;
+        const ratio = (c.count > 0 && mod === 0) ? 1 : mod / 100;
+        els.freeRingFg.style.strokeDashoffset = `${FREE_RING_CIRCUMFERENCE * (1 - ratio)}`;
+        els.freeTapBtn.classList.remove('goal-hit');
+        els.freeSub.textContent = cycle >= 1 ? `دورة ${cycle + (mod > 0 ? 1 : 0)}` : 'مفتوح';
+        els.freeHint.textContent = 'اضغط في الدائرة للعد أو استخدم زر المسافة';
+      }
+
+      els.freeMinusBtn.disabled = c.count === 0;
+      els.freeResetBtn.disabled = c.count === 0;
+      if (c.count === 0 && resetArmed) disarmFreeReset();
+    }
+
+    function pulseFreeCircle() {
+      els.freeTapBtn.classList.remove('pulse');
+      void els.freeTapBtn.offsetWidth;
+      els.freeTapBtn.classList.add('pulse');
+    }
+
+    function handleFreeTap() {
+      disarmFreeReset();
+      const c = getActiveCounter();
+      c.count += 1;
+      saveFreeCounters();
+      renderFreeCounter();
+      pulseFreeCircle();
+
+      if (c.target && c.count === c.target) {
+        if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+        showToast(`اكتمل الهدف (${c.target}) ✓`);
+      } else {
+        if (navigator.vibrate) navigator.vibrate(10);
+      }
+    }
+
+    function handleFreeMinus() {
+      disarmFreeReset();
+      const c = getActiveCounter();
+      if (c.count <= 0) return;
+      c.count -= 1;
+      saveFreeCounters();
+      renderFreeCounter();
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
+
+    function handleFreeReset() {
+      const c = getActiveCounter();
+      if (c.count === 0) return;
+      if (!resetArmed) {
+        resetArmed = true;
+        els.freeResetBtn.classList.add('confirm-reset');
+        els.freeResetBtn.textContent = 'اضغط للتأكيد';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(disarmFreeReset, 3000);
+        showToast('اضغط «إعادة» مرة أخرى لتأكيد التصفير.');
+        return;
+      }
+      c.count = 0;
+      saveFreeCounters();
+      disarmFreeReset();
+      renderFreeCounter();
+      showToast('تم تصفير العداد.');
+    }
+
+    function renderSavedCountersList() {
+      els.savedCountersList.innerHTML = '';
+      freeState.items.forEach((it, i) => {
+        const row = document.createElement('div');
+        row.className = `saved-counter-row${it.id === freeState.activeId ? ' current' : ''}`;
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.className = 'saved-counter-select';
+        const displayName = it.name.trim() || `عداد ${i + 1}`;
+        const valText = it.target ? `${it.count} / ${it.target}` : String(it.count);
+        selectBtn.innerHTML = `
+          <span class="saved-counter-name"></span>
+          <span class="saved-counter-val"></span>
+        `;
+        selectBtn.querySelector('.saved-counter-name').textContent = displayName;
+        selectBtn.querySelector('.saved-counter-val').textContent = valText;
+        selectBtn.addEventListener('click', () => {
+          freeState.activeId = it.id;
+          saveFreeCounters();
+          disarmFreeReset();
+          els.countersOverlay.classList.remove('open');
+          renderFreeCounter();
+        });
+        row.appendChild(selectBtn);
+
+        if (freeState.items.length > 1) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'saved-counter-del';
+          delBtn.title = 'حذف العداد';
+          delBtn.setAttribute('aria-label', 'حذف العداد');
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            freeState.items = freeState.items.filter((x) => x.id !== it.id);
+            if (freeState.activeId === it.id) {
+              freeState.activeId = freeState.items[0].id;
+            }
+            saveFreeCounters();
+            renderFreeCounter();
+            renderSavedCountersList();
+          });
+          row.appendChild(delBtn);
+        }
+
+        els.savedCountersList.appendChild(row);
+      });
+    }
+
+    function render(animateDir = null) {
+      clearTimeout(advanceTimer);
+      const tab = state.tab;
+
+      els.tabBtns.forEach((b) => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      // Keep counter badge updated on every tab
+      els.countCounter.textContent = formatTabCounterBadge(getActiveCounter().count);
+
+      if (tab === 'counter') {
+        els.progressWrap.classList.add('hidden');
+        els.dhikrCard.classList.add('hidden');
+        els.doneCard.classList.add('hidden');
+        els.navBar.classList.add('hidden');
+        els.counterCard.classList.remove('hidden');
+        els.openListBtn.title = 'العدادات المحفوظة';
+        els.openListBtn.setAttribute('aria-label', 'العدادات المحفوظة');
+        renderFreeCounter();
+        return;
+      }
+
+      els.progressWrap.classList.remove('hidden');
+      els.counterCard.classList.add('hidden');
+      els.openListBtn.title = 'قائمة الأذكار';
+      els.openListBtn.setAttribute('aria-label', 'قائمة الأذكار');
+
+      const entries = getEntries(tab);
+      const doneEntries = entries.filter((item) => getCount(tab, item.id) >= item.target).length;
+      const pct = entries.length ? Math.round((doneEntries / entries.length) * 100) : 0;
+
+      els.doneCountText.textContent = `${doneEntries} / ${entries.length}`;
+      els.percentText.textContent = `${pct}%`;
+      els.progressFill.style.width = `${pct}%`;
+
+      const idx = Math.max(0, Math.min(entries.length - 1, state.indexByTab[tab] || 0));
+      state.indexByTab[tab] = idx;
+
+      if (doneEntries === entries.length && entries.length > 0 && state.showDoneForTab === tab) {
+        els.dhikrCard.classList.add('hidden');
+        els.navBar.classList.add('hidden');
+        els.doneCard.classList.remove('hidden');
+
+        if (tab === 'morning') {
+          els.doneSubtitle.textContent = 'أتممت أذكار الصباح بحمد الله. جعل الله يومك مباركاً مطمئناً.';
+          els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار المساء';
+          els.doneSwitchBtn.dataset.next = 'evening';
+          els.doneSwitchBtn.classList.remove('hidden');
+        } else if (tab === 'evening') {
+          els.doneSubtitle.textContent = 'أتممت أذكار المساء بحمد الله. جعل الله ليلتك هادئة آمنة.';
+          els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار الصباح';
+          els.doneSwitchBtn.dataset.next = 'morning';
+          els.doneSwitchBtn.classList.remove('hidden');
+        } else {
+          els.doneSubtitle.textContent = 'أتممت جميع الأذكار (٢٩ ذكراً) بحمد الله. تقبّل الله منك.';
+          els.doneSwitchBtn.classList.add('hidden');
+        }
+        return;
+      }
+
+      els.doneCard.classList.add('hidden');
+      els.dhikrCard.classList.remove('hidden');
+      els.navBar.classList.remove('hidden');
+
+      const updateCardContent = () => {
+        const item = entries[idx];
+        const count = getCount(tab, item.id);
+        const isDone = count >= item.target;
+
+        els.periodBadge.textContent = formatPeriodLabel(item.period);
+        els.repeatBadge.textContent = formatRepeatLabel(item.target);
+        els.dhikrTitle.textContent = item.title;
+
+        if (item.bismillah) {
+          els.bismillahText.textContent = item.bismillah;
+          els.bismillahText.classList.remove('hidden');
+        } else {
+          els.bismillahText.classList.add('hidden');
+        }
+
+        els.arabicText.textContent = item.arabic;
+        els.arabicText.classList.toggle('compact', item.arabic.length > 220);
+
+        els.toggleEnBtn.classList.toggle('active', state.showEn);
+        els.enBox.classList.toggle('hidden', !state.showEn);
+        els.translitText.textContent = item.transliteration || '';
+        els.translationText.textContent = item.translation || '';
+
+        if (item.virtue) {
+          els.virtueText.textContent = item.virtue;
+          els.virtueText.classList.remove('hidden');
+        } else {
+          els.virtueText.classList.add('hidden');
+        }
+
+        const ratio = Math.min(1, count / item.target);
+        els.ringFg.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - ratio)}`;
+        els.counterBtn.classList.toggle('done', isDone);
+        els.counterNum.textContent = isDone ? '✓' : String(count);
+        els.counterTarget.textContent = isDone ? 'اكتمل' : `من ${item.target}`;
+        els.counterHint.textContent = isDone
+          ? 'تم هذا الذكر — اضغط «التالي» أو انتظر لحظة'
+          : 'اضغط للعد أو استخدم زر المسافة';
+
+        els.navIndex.textContent = `${idx + 1} / ${entries.length}`;
+        els.prevBtn.disabled = idx === 0;
+        els.nextBtn.textContent = idx === entries.length - 1 ? 'إنهاء' : 'التالي';
+      };
+
+      if (animateDir) {
+        const cls = animateDir === 'next' ? 'slide-out-left' : 'slide-out-right';
+        els.dhikrCard.classList.add(cls);
+        setTimeout(() => {
+          updateCardContent();
+          els.dhikrCard.classList.remove(cls);
+        }, 140);
+      } else {
+        updateCardContent();
+      }
+    }
+
+    function goToIndex(newIdx, dir = null) {
+      const entries = getEntries(state.tab);
+      if (newIdx >= entries.length) {
+        if (isTabComplete(state.tab)) {
+          state.showDoneForTab = state.tab;
+          saveState();
+          render();
+        } else {
+          showToast('تبقى بعض الأذكار لم تكتمل بعد.');
+        }
+        return;
+      }
+      state.showDoneForTab = null;
+      state.indexByTab[state.tab] = Math.max(0, newIdx);
+      saveState();
+      render(dir);
+    }
+
+    function handleCountTap() {
+      const tab = state.tab;
+      const entries = getEntries(tab);
+      const idx = state.indexByTab[tab] || 0;
+      const item = entries[idx];
+      if (!item) return;
+
+      const current = getCount(tab, item.id);
+      if (current >= item.target) {
+        if (idx < entries.length - 1) {
+          goToIndex(idx + 1, 'next');
+        } else if (isTabComplete(tab)) {
+          state.showDoneForTab = tab;
+          saveState();
+          render();
+        }
+        return;
+      }
+
+      const nextVal = current + 1;
+      setCount(tab, item.id, nextVal);
+      if (navigator.vibrate) navigator.vibrate(nextVal >= item.target ? 25 : 10);
+      render();
+
+      if (nextVal >= item.target) {
+        advanceTimer = setTimeout(() => {
+          if (idx < entries.length - 1) {
+            goToIndex(idx + 1, 'next');
+          } else if (isTabComplete(tab)) {
+            state.showDoneForTab = tab;
+            saveState();
+            render();
+          }
+        }, 420);
+      }
+    }
+
+    function resetCurrentTab() {
+      const tab = state.tab;
+      const entries = getEntries(tab);
+      entries.forEach((item) => {
+        delete state.counts[`${tab}:${item.id}`];
+      });
+      state.indexByTab[tab] = 0;
+      state.showDoneForTab = null;
+      saveState();
+      render();
+      showToast('تمت إعادة عداد الأذكار من البداية.');
+    }
+
+    function renderJumpList() {
+      const tab = state.tab;
+      const entries = getEntries(tab);
+      const currentIdx = state.indexByTab[tab] || 0;
+      els.dhikrList.innerHTML = '';
+
+      entries.forEach((item, i) => {
+        const c = getCount(tab, item.id);
+        const done = c >= item.target;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `list-item${i === currentIdx ? ' current' : ''}${done ? ' completed' : ''}`;
+        btn.innerHTML = `
+          <span class="list-title">${i + 1}. ${item.title}</span>
+          <span class="list-meta">${done ? '✓' : `${c}/${item.target}`}</span>
+        `;
+        btn.addEventListener('click', () => {
+          els.listOverlay.classList.remove('open');
+          goToIndex(i);
+        });
+        els.dhikrList.appendChild(btn);
+      });
+    }
+
+    /* Event Listeners */
+    els.tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        state.showDoneForTab = state.tab === 'counter' ? null : (isTabComplete(state.tab) ? state.tab : null);
+        saveState();
+        render();
+      });
+    });
+
+    els.toggleEnBtn.addEventListener('click', () => {
+      state.showEn = !state.showEn;
+      saveState();
+      render();
+    });
+
+    els.counterBtn.addEventListener('click', handleCountTap);
+    els.prevBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'));
+    els.nextBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'));
+    els.resetBtn.addEventListener('click', () => {
+      if (state.tab === 'counter') {
+        handleFreeReset();
+      } else {
+        resetCurrentTab();
+      }
+    });
+    els.doneResetBtn.addEventListener('click', resetCurrentTab);
+    els.doneSwitchBtn.addEventListener('click', () => {
+      const next = els.doneSwitchBtn.dataset.next;
+      if (!next) return;
+      state.tab = next;
+      state.showDoneForTab = null;
+      saveState();
+      render();
+    });
+
+    els.openListBtn.addEventListener('click', () => {
+      if (state.tab === 'counter') {
+        renderSavedCountersList();
+        els.countersOverlay.classList.add('open');
+      } else {
+        renderJumpList();
+        els.listOverlay.classList.add('open');
+      }
+    });
+    els.closeListBtn.addEventListener('click', () => els.listOverlay.classList.remove('open'));
+    els.listOverlay.addEventListener('click', (e) => {
+      if (e.target === els.listOverlay) els.listOverlay.classList.remove('open');
+    });
+    /* Free Counter Event Listeners */
+    els.freeTapBtn.addEventListener('click', handleFreeTap);
+    els.freeMinusBtn.addEventListener('click', handleFreeMinus);
+    els.freeResetBtn.addEventListener('click', handleFreeReset);
+
+    els.freeLabelInput.addEventListener('input', () => {
+      const c = getActiveCounter();
+      c.name = els.freeLabelInput.value.slice(0, 40);
+      saveFreeCounters();
+    });
+
+    els.targetChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const c = getActiveCounter();
+        const t = chip.dataset.target;
+        if (t === 'none') {
+          c.target = null;
+          c.customMode = false;
+        } else if (t === 'custom') {
+          c.customMode = true;
+          if (!c.target || [33, 99, 100].includes(c.target)) {
+            c.target = 50;
+          }
+          els.customTargetInput.value = String(c.target);
+        } else {
+          c.target = Number(t);
+          c.customMode = false;
+        }
+        saveFreeCounters();
+        renderFreeCounter();
+        if (t === 'custom') {
+          els.customTargetInput.focus();
+          els.customTargetInput.select();
+        }
+      });
+    });
+
+    els.customTargetInput.addEventListener('input', () => {
+      const c = getActiveCounter();
+      const val = Math.floor(Number(els.customTargetInput.value));
+      c.target = val > 0 ? Math.min(val, 1000000) : null;
+      c.customMode = true;
+      saveFreeCounters();
+      renderFreeCounter();
+    });
+
+    els.openSavedCountersBtn.addEventListener('click', () => {
+      renderSavedCountersList();
+      els.countersOverlay.classList.add('open');
+    });
+    els.closeCountersBtn.addEventListener('click', () => els.countersOverlay.classList.remove('open'));
+    els.countersOverlay.addEventListener('click', (e) => {
+      if (e.target === els.countersOverlay) els.countersOverlay.classList.remove('open');
+    });
+
+    els.newCounterBtn.addEventListener('click', () => {
+      const newId = `c${Date.now()}`;
+      freeState.items.push({ id: newId, name: '', count: 0, target: null, customMode: false });
+      freeState.activeId = newId;
+      saveFreeCounters();
+      disarmFreeReset();
+      els.countersOverlay.classList.remove('open');
+      renderFreeCounter();
+      els.freeLabelInput.focus();
+    });
+
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        els.notifOverlay.classList.contains('open') ||
+        els.listOverlay.classList.contains('open') ||
+        els.countersOverlay.classList.contains('open')
+      ) {
+        if (e.key === 'Escape') {
+          els.notifOverlay.classList.remove('open');
+          els.listOverlay.classList.remove('open');
+          els.countersOverlay.classList.remove('open');
+        }
+        return;
+      }
+      if (e.target.closest('button, input, textarea, select')) return;
+
+      if (state.tab === 'counter') {
+        if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowUp' || e.key === '+') {
+          e.preventDefault();
+          handleFreeTap();
+        } else if (e.key === 'Backspace' || e.key === 'ArrowDown' || e.key === '-') {
+          e.preventDefault();
+          handleFreeMinus();
+        }
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        handleCountTap();
+      } else if (e.key === 'ArrowLeft') {
+        goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next');
+      } else if (e.key === 'ArrowRight') {
+        goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev');
+      }
+    });
+
+    /* Push Notifications & Service Worker */
+    function isIos() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent);
+    }
+
+    function isStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = atob(base64);
+      return Uint8Array.from([...raw].map((ch) => ch.charCodeAt(0)));
+    }
+
+    function updateNotifPreview() {
+      const copy = NOTIF_COPY[state.notifLang === 'en' ? 'en' : 'ar'];
+      els.langArBtn.classList.toggle('active', state.notifLang !== 'en');
+      els.langEnBtn.classList.toggle('active', state.notifLang === 'en');
+      els.prevMorningTitle.textContent = copy.morningTitle;
+      els.prevMorningBody.textContent = copy.morningBody;
+      els.prevEveningTitle.textContent = copy.eveningTitle;
+      els.prevEveningBody.textContent = copy.eveningBody;
+    }
+
+    async function refreshPushStatus() {
+      updateNotifPreview();
+      const box = els.notifStatusBox;
+      box.className = 'status-box';
+
+      if (isIos() && !isStandalone()) {
+        box.classList.add('warn');
+        box.textContent = 'على iPhone: لتفعيل إشعارات التطبيق، اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»، وافتح تطبيق «حصن» من الشاشة الرئيسية.';
+        els.enablePushBtn.disabled = true;
+        els.testNotifBtn.disabled = true;
+        els.disablePushBtn.classList.add('hidden');
+        els.notifDot.classList.remove('active');
+        return;
+      }
+
+      if (!('serviceWorker' in navigator) || !('Notification' in window)) {
+        box.classList.add('warn');
+        box.textContent = 'هذا المتصفح لا يدعم إشعارات الويب. جرّب فتح التطبيق من الشاشة الرئيسية على iOS 16.4+ أو متصفح Chrome/Edge.';
+        els.enablePushBtn.disabled = true;
+        els.testNotifBtn.disabled = true;
+        return;
+      }
+
+      try {
+        swReg = swReg || await navigator.serviceWorker.ready;
+        currentSub = swReg.pushManager ? await swReg.pushManager.getSubscription() : null;
+      } catch {
+        currentSub = null;
+      }
+
+      if (!serverConfig) {
+        try {
+          const res = await fetch('/api/config', { cache: 'no-store' });
+          if (res.ok) serverConfig = await res.json();
+        } catch {
+          serverConfig = null;
+        }
+      }
+
+      if (currentSub) {
+        box.classList.add('ok');
+        box.textContent = 'إشعارات الصباح والمساء مفعّلة على هذا الجهاز. تصلك التذكيرات يومياً حتى عند إغلاق التطبيق.';
+        els.enablePushBtn.textContent = 'تحديث لغة الإشعار / إعادة المزامنة';
+        els.enablePushBtn.disabled = false;
+        els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.remove('hidden');
+        els.notifDot.classList.add('active');
+      } else if (Notification.permission === 'denied') {
+        box.classList.add('warn');
+        box.textContent = 'تم رفض إذن الإشعارات من إعدادات الجهاز. افتح إعدادات الهاتف ← الإشعارات ← حصن، وفعّل السماح بالإشعارات.';
+        els.enablePushBtn.disabled = true;
+        els.testNotifBtn.disabled = true;
+        els.disablePushBtn.classList.add('hidden');
+        els.notifDot.classList.remove('active');
+      } else if (!serverConfig || !serverConfig.pushConfigured) {
+        box.classList.add('warn');
+        box.textContent = 'ملفات الخادم جاهزة، لكن مفاتيح VAPID أو Upstash Redis لم تُضَف بعد في إعدادات Vercel. يمكنك تجربة شكل الإشعار محلياً بالأسفل.';
+        els.enablePushBtn.textContent = 'تفعيل إشعارات الصباح والمساء';
+        els.enablePushBtn.disabled = false;
+        els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.add('hidden');
+        els.notifDot.classList.remove('active');
+      } else {
+        box.textContent = 'فعّل الإشعارات ليصلك تذكير هادئ كل صباح وكل مساء.';
+        els.enablePushBtn.textContent = 'تفعيل إشعارات الصباح والمساء';
+        els.enablePushBtn.disabled = false;
+        els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.add('hidden');
+        els.notifDot.classList.remove('active');
+      }
+    }
+
+    async function enablePush() {
+      try {
+        if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+          showToast('أضف التطبيق للشاشة الرئيسية أولاً.');
+          return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          showToast('لم يتم منح إذن الإشعارات.');
+          await refreshPushStatus();
+          return;
+        }
+
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        serverConfig = res.ok ? await res.json() : null;
+        if (!serverConfig || !serverConfig.pushConfigured || !serverConfig.vapidPublicKey) {
+          showToast('أضف مفاتيح VAPID وUpstash Redis في Vercel أولاً.');
+          await refreshPushStatus();
+          return;
+        }
+
+        swReg = swReg || await navigator.serviceWorker.ready;
+        let sub = await swReg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await swReg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(serverConfig.vapidPublicKey)
+          });
+        }
+
+        const saveRes = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub, lang: state.notifLang })
+        });
+
+        if (!saveRes.ok) {
+          const err = await saveRes.json().catch(() => ({}));
+          throw new Error(err.error || 'فشل حفظ الاشتراك');
+        }
+
+        currentSub = sub;
+        showToast('تم تفعيل إشعارات الصباح والمساء.');
+        await refreshPushStatus();
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'تعذّر تفعيل الإشعارات.');
+      }
+    }
+
+    async function disablePush() {
+      try {
+        swReg = swReg || await navigator.serviceWorker.ready;
+        const sub = await swReg.pushManager.getSubscription();
+        if (sub) {
+          await fetch('/api/unsubscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ endpoint: sub.endpoint })
+          }).catch(() => {});
+          await sub.unsubscribe();
+        }
+        currentSub = null;
+        showToast('تم إيقاف الإشعارات.');
+        await refreshPushStatus();
+      } catch {
+        showToast('حدث خطأ أثناء إيقاف الإشعارات.');
+      }
+    }
+
+    async function sendLocalTestNotif() {
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          showToast('اسمح بالإشعارات أولاً لتجربة التنبيه.');
+          return;
+        }
+        swReg = swReg || await navigator.serviceWorker.ready;
+        const isMorning = state.tab === 'morning';
+        const copy = NOTIF_COPY[state.notifLang === 'en' ? 'en' : 'ar'];
+        await swReg.showNotification(isMorning ? copy.morningTitle : copy.eveningTitle, {
+          body: isMorning ? copy.morningBody : copy.eveningBody,
+          icon: '/icon-192.png',
+          badge: '/icon-192.png',
+          tag: 'hisn-preview',
+          renotify: true,
+          dir: state.notifLang === 'en' ? 'ltr' : 'rtl',
+          lang: state.notifLang === 'en' ? 'en' : 'ar',
+          data: { url: isMorning ? '/?mode=morning' : '/?mode=evening' }
+        });
+        showToast('تم إرسال إشعار تجريبي.');
+      } catch {
+        showToast('تعذّر عرض الإشعار التجريبي على هذا المتصفح.');
+      }
+    }
+
+    els.openNotifBtn.addEventListener('click', () => {
+      els.notifOverlay.classList.add('open');
+      refreshPushStatus();
+    });
+    els.closeNotifBtn.addEventListener('click', () => els.notifOverlay.classList.remove('open'));
+    els.notifOverlay.addEventListener('click', (e) => {
+      if (e.target === els.notifOverlay) els.notifOverlay.classList.remove('open');
+    });
+
+    els.langArBtn.addEventListener('click', async () => {
+      state.notifLang = 'ar';
+      saveState();
+      updateNotifPreview();
+      if (currentSub) await enablePush();
+    });
+    els.langEnBtn.addEventListener('click', async () => {
+      state.notifLang = 'en';
+      saveState();
+      updateNotifPreview();
+      if (currentSub) await enablePush();
+    });
+
+    els.enablePushBtn.addEventListener('click', enablePush);
+    els.disablePushBtn.addEventListener('click', disablePush);
+    els.testNotifBtn.addEventListener('click', sendLocalTestNotif);
+
+    /* Register Service Worker */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          swReg = await navigator.serviceWorker.register('/sw.js');
+          if (swReg.pushManager) {
+            currentSub = await swReg.pushManager.getSubscription();
+            if (currentSub) els.notifDot.classList.add('active');
+          }
+        } catch (err) {
+          console.warn('SW registration failed:', err);
+        }
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

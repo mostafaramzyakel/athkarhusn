@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#3C6050"/>
+      <stop offset="100%" stop-color="#1F342B"/>
+    </radialGradient>
+    <clipPath id="aboveHorizon">
+      <rect x="0" y="0" width="512" height="340"/>
+    </clipPath>
+    <mask id="crescentMask">
+      <rect x="0" y="0" width="512" height="512" fill="white"/>
+      <circle cx="260" cy="161" r="46" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#D4AF62" stroke-opacity="0.47" stroke-width="4"/>
+  <!-- Sun Rays -->
+  <g stroke="#D4AF62" stroke-width="6" stroke-linecap="round">
+    <line x1="192" y1="314" x2="176" y2="308"/>
+    <line x1="207" y1="291" x2="195" y2="279"/>
+    <line x1="230" y1="276" x2="223" y2="259"/>
+    <line x1="256" y1="271" x2="256" y2="252"/>
+    <line x1="282" y1="276" x2="289" y2="259"/>
+    <line x1="305" y1="291" x2="317" y2="279"/>
+    <line x1="320" y1="314" x2="336" y2="308"/>
+  </g>
+  <!-- Rising Sun -->
+  <circle cx="256" cy="340" r="54" fill="#D4AF62" clip-path="url(#aboveHorizon)"/>
+  <!-- Horizon -->
+  <line x1="131" y1="340" x2="381" y2="340" stroke="#F7F3EB" stroke-width="7" stroke-linecap="round"/>
+  <line x1="177" y1="365" x2="335" y2="365" stroke="#F7F3EB" stroke-opacity="0.76" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Crescent -->
+  <circle cx="238" cy="174" r="54" fill="#F7F3EB" mask="url(#crescentMask)"/>
+  <!-- 8-Point Star -->
+  <polygon fill="#D4AF62" points="313,137 316,152 329,144 320,156 336,160 320,163 329,176 316,168 313,182 310,168 297,176 306,163 291,160 306,156 297,144 310,152"/>
+  <!-- Small 4-Point Star -->
+  <polygon fill="#F7F3EB" points="272,119 275,126 283,129 275,132 272,139 269,132 262,129 269,126"/>
+</svg>
