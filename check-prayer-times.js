@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   const lat = req.query.lat || '31.2001';
   const lng = req.query.lng || '29.9187';
   const tz = req.query.tz || 'Africa/Cairo';
-  const offsetMins = Number(req.query.offset ?? 30); // minutes after prayer
+  const athkarOffsetMins = Number(req.query.offset ?? 30); // minutes after Fajr/Asr for Athkar
 
   // 3. Get current date & time in the target timezone
   const now = new Date();
@@ -52,23 +52,41 @@ export default async function handler(req, res) {
     return h * 60 + m;
   };
 
+  // 5. All targets: 2 Athkar reminders (+offset) + 5 exact Prayer reminders
   const targets = [
-    { type: 'morning', prayer: 'Fajr', targetMins: toMins(data.timings.Fajr) + offsetMins },
-    { type: 'evening', prayer: 'Asr', targetMins: toMins(data.timings.Asr) + offsetMins },
+    // Athkar reminders (Fajr + 30 min, Asr + 30 min)
+    {
+      key: 'morning',
+      type: 'morning',
+      prayer: 'Fajr',
+      targetMins: (toMins(data.timings.Fajr) + athkarOffsetMins) % 1440,
+    },
+    {
+      key: 'evening',
+      type: 'evening',
+      prayer: 'Asr',
+      targetMins: (toMins(data.timings.Asr) + athkarOffsetMins) % 1440,
+    },
+    // Exact 5 daily prayers
+    { key: 'prayer:fajr', type: 'fajr', prayer: 'Fajr', targetMins: toMins(data.timings.Fajr) },
+    { key: 'prayer:dhuhr', type: 'dhuhr', prayer: 'Dhuhr', targetMins: toMins(data.timings.Dhuhr) },
+    { key: 'prayer:asr', type: 'asr', prayer: 'Asr', targetMins: toMins(data.timings.Asr) },
+    { key: 'prayer:maghrib', type: 'maghrib', prayer: 'Maghrib', targetMins: toMins(data.timings.Maghrib) },
+    { key: 'prayer:isha', type: 'isha', prayer: 'Isha', targetMins: toMins(data.timings.Isha) },
   ];
 
-  // 5. Upstash Redis REST config
+  // 6. Upstash Redis REST config
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
   const locTag = `${Number(lat).toFixed(2)}_${Number(lng).toFixed(2)}`;
   const results = [];
 
-  for (const { type, prayer, targetMins } of targets) {
-    const diff = nowMins - targetMins;
-    // Trigger only within 0–14 minutes past target time
-    if (diff < 0 || diff >= 15) continue;
+  for (const { key, type, prayer, targetMins } of targets) {
+    // Handle midnight wrap-around safely (0–14 minutes past target time)
+    const diff = (nowMins - targetMins + 1440) % 1440;
+    if (diff >= 15) continue;
 
-    const sentKey = `athkar:sent:${type}:${locTag}:${dateKey}`;
+    const sentKey = `athkar:sent:${key}:${locTag}:${dateKey}`;
 
     // Atomic check-and-set in Redis so it only fires once per day (24h expiry)
     const setRes = await fetch(
@@ -77,23 +95,23 @@ export default async function handler(req, res) {
     );
     const setJson = await setRes.json();
     if (setJson.result !== 'OK') {
-      results.push({ type, prayer, status: 'already_sent' });
+      results.push({ key, prayer, status: 'already_sent' });
       continue;
     }
 
-    // Trigger your existing push sender
+    // Trigger your push sender
     const sendRes = await fetch(
-      `https://athkarhusn.vercel.app/api/send-athkar?type=${type}`,
+      `https://athkarhusn.vercel.app/api/send-athkar?type=${encodeURIComponent(type)}`,
       { headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` } }
     );
-    results.push({ type, prayer, status: sendRes.status });
+    results.push({ key, prayer, type, status: sendRes.status });
   }
 
   return res.status(200).json({
     date: dateKey,
     timezone: tz,
     location: { lat: Number(lat), lng: Number(lng) },
-    offsetMinutes: offsetMins,
+    athkarOffsetMinutes: athkarOffsetMins,
     now: `${curHour}:${String(curMin).padStart(2, '0')}`,
     timings: {
       Fajr: data.timings.Fajr,
