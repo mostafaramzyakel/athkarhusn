@@ -167,68 +167,6 @@
       background: #2E8B57;
     }
 
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(255, 253, 249, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 500;
-      padding: 9px 4px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .tab-btn .badge {
-      font-size: 0.68rem;
-      padding: 1px 5px;
-      border-radius: 99px;
-      background: var(--sage-tint);
-      color: var(--sage);
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (max-width: 380px) {
-      .tab-btn {
-        font-size: 0.8rem;
-        gap: 3px;
-        padding: 9px 2px;
-      }
-      .tab-btn .badge {
-        font-size: 0.64rem;
-        padding: 1px 4px;
-      }
-    }
-
-    .tab-btn.active {
-      background: var(--sage);
-      color: #FFFDF9;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(47, 79, 66, 0.22);
-    }
-
-    .tab-btn.active .badge {
-      background: rgba(255, 253, 249, 0.18);
-      color: #FFFDF9;
-    }
-
     /* Progress Bar */
     .progress-wrap {
       display: flex;
@@ -816,13 +754,6 @@
       color: var(--sage);
     }
 
-    .list-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
     .toast {
       position: fixed;
       bottom: max(22px, env(safe-area-inset-bottom));
@@ -1170,6 +1101,234 @@
       flex-shrink: 0;
     }
 
+    /* Back bar inside a category */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+    }
+
+    .back-home-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sage-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(31, 52, 43, 0.04);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .back-home-btn:active { transform: scale(0.96); }
+
+    .active-cat-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    /* Main Menu & Per-Zikr Widgets */
+    .menu-view {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+
+    .menu-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .menu-caption strong {
+      color: var(--sage-dark);
+      font-size: 0.92rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .menu-widget {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      box-shadow: 0 6px 18px rgba(31, 52, 43, 0.05);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-widget:hover {
+      border-color: rgba(47, 79, 66, 0.28);
+      box-shadow: 0 10px 24px rgba(31, 52, 43, 0.08);
+    }
+
+    .menu-widget:active {
+      transform: scale(0.97);
+    }
+
+    .menu-widget.is-done {
+      border-color: rgba(198, 155, 70, 0.48);
+      background: linear-gradient(135deg, #FFFDF9 0%, rgba(232, 213, 168, 0.16) 100%);
+    }
+
+    .widget-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .widget-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sage-tint);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-widget.is-done .widget-icon {
+      background: var(--gold-tint);
+      color: #8E6A20;
+    }
+
+    .widget-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .widget-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .widget-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Circular progress widget beside the name */
+    .mini-widget {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-widget.sm {
+      width: 42px;
+      height: 42px;
+    }
+
+    .mini-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .mini-ring-bg {
+      fill: var(--cream);
+      stroke: rgba(47, 79, 66, 0.14);
+      stroke-width: 3.5;
+    }
+
+    .mini-ring-fg {
+      fill: none;
+      stroke: var(--sage);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;
+    }
+
+    .is-done .mini-ring-fg,
+    .completed .mini-ring-fg {
+      stroke: var(--gold);
+    }
+
+    .is-done .mini-ring-bg,
+    .completed .mini-ring-bg {
+      fill: rgba(212, 175, 98, 0.14);
+    }
+
+    .mini-val {
+      position: relative;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .mini-val.long {
+      font-size: 0.56rem;
+    }
+
+    .is-done .mini-val,
+    .completed .mini-val {
+      color: #8E6A20;
+      font-size: 0.85rem;
+    }
+
+    .list-item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .list-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1231,24 +1390,21 @@
       </div>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="أقسام الأذكار">
-      <button class="tab-btn" role="tab" data-tab="morning" id="tab-morning">
-        <span>الصباح</span>
-        <span class="badge" id="count-morning">0</span>
+    <div class="sub-header hidden" id="subHeader">
+      <button type="button" class="back-home-btn" id="backHomeBtn" aria-label="العودة للقائمة الرئيسية">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>الرئيسية</span>
       </button>
-      <button class="tab-btn" role="tab" data-tab="evening" id="tab-evening">
-        <span>المساء</span>
-        <span class="badge" id="count-evening">0</span>
-      </button>
-      <button class="tab-btn" role="tab" data-tab="all" id="tab-all">
-        <span>الكل</span>
-        <span class="badge" id="count-all">29</span>
-      </button>
-      <button class="tab-btn" role="tab" data-tab="counter" id="tab-counter">
-        <span>عداد</span>
-        <span class="badge" id="count-counter">0</span>
-      </button>
-    </nav>
+      <span class="active-cat-title" id="activeCatTitle"></span>
+    </div>
+
+    <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار">
+      <div class="menu-caption">
+        <strong>الأقسام اليومية</strong>
+        <span id="todayOverallText">0 مكتمل</span>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
 
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-meta">
@@ -1311,6 +1467,7 @@
           </div>
         </div>
       </article>
+
       <article class="card free-card hidden" id="counterCard">
         <div class="free-top">
           <input type="text" class="free-label-input" id="freeLabelInput" maxlength="40" placeholder="اسم العداد (اختياري)..." aria-label="اسم العداد">
@@ -1444,301 +1601,301 @@
 
   <script>
     const ADHKAR_DATA = [
-  {
-    "id": 1,
-    "period": "both",
-    "title": "آية الكرسي",
-    "bismillah": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-    "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
-    "transliteration": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta'khudhuhu sinatun wa lā nawm...",
-    "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...",
-    "target": 1,
-    "virtue": "من قرأها حين يصبح أُجير من الجن حتى يمسي، ومن قرأها حين يمسي أُجير منهم حتى يصبح (البقرة: ٢٥٥)."
-  },
-  {
-    "id": 2,
-    "period": "both",
-    "title": "سورة الإخلاص",
-    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
-    "transliteration": "Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
-    "translation": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
-    "target": 3,
-    "virtue": "من قرأها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء."
-  },
-  {
-    "id": 3,
-    "period": "both",
-    "title": "سورة الفلق",
-    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
-    "transliteration": "Qul a'ūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-'uqad, wa min sharri ḥāsidin idhā ḥasad.",
-    "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.",
-    "target": 3,
-    "virtue": "تكفيك من كل سوء بإذن الله عند قراءتها ثلاث مرات صباحاً ومساءً."
-  },
-  {
-    "id": 4,
-    "period": "both",
-    "title": "سورة الناس",
-    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
-    "transliteration": "Qul a'ūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
-    "translation": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.",
-    "target": 3,
-    "virtue": "حرز وحماية من الوساوس والشرور صباحاً ومساءً."
-  },
-  {
-    "id": 5,
-    "period": "morning",
-    "title": "أصبحنا وأصبح الملك لله",
-    "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
-    "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
-    "translation": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone without partner... My Lord, I ask You for the good of this day and the good of what follows it...",
-    "target": 1,
-    "virtue": "رواه مسلم — دعاء الاستفتاح الصباحي وطلب خير اليوم وبركته."
-  },
-  {
-    "id": 6,
-    "period": "evening",
-    "title": "أمسينا وأمسى الملك لله",
-    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
-    "transliteration": "Amsaynā wa amsal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
-    "translation": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah... My Lord, I ask You for the good of this night and the good of what follows it...",
-    "target": 1,
-    "virtue": "رواه مسلم — دعاء المساء وطلب خير الليلة والحفظ من شرها."
-  },
-  {
-    "id": 7,
-    "period": "morning",
-    "title": "اللهم بك أصبحنا",
-    "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
-    "transliteration": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr.",
-    "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
-    "target": 1,
-    "virtue": "رواه الترمذي — تجديد التوكل على الله في بداية اليوم."
-  },
-  {
-    "id": 8,
-    "period": "evening",
-    "title": "اللهم بك أمسينا",
-    "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
-    "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūt, wa ilaykal-maṣīr.",
-    "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
-    "target": 1,
-    "virtue": "رواه الترمذي — تسليم الأمر لله عند دخول المساء."
-  },
-  {
-    "id": 9,
-    "period": "both",
-    "title": "سيد الاستغفار",
-    "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
-    "transliteration": "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā 'abduk, wa anā 'alā 'ahdika wa wa'dika mastaṭa't...",
-    "translation": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... Forgive me, for none forgives sins except You.",
-    "target": 1,
-    "virtue": "رواه البخاري — من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة."
-  },
-  {
-    "id": 10,
-    "period": "morning",
-    "title": "اللهم إني أصبحت أشهدك",
-    "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
-    "transliteration": "Allāhumma innī aṣbaḥtu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
-    "translation": "O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, and Muhammad is Your servant and Messenger.",
-    "target": 4,
-    "virtue": "من قالها أربع مرات حين يصبح أعتقه الله من النار."
-  },
-  {
-    "id": 11,
-    "period": "evening",
-    "title": "اللهم إني أمسيت أشهدك",
-    "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
-    "transliteration": "Allāhumma innī amsaytu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
-    "translation": "O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone, and Muhammad is Your servant and Messenger.",
-    "target": 4,
-    "virtue": "من قالها أربع مرات حين يمسي أعتقه الله من النار."
-  },
-  {
-    "id": 12,
-    "period": "morning",
-    "title": "اللهم ما أصبح بي من نعمة",
-    "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
-    "transliteration": "Allāhumma mā aṣbaḥa bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
-    "translation": "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner; so to You is all praise and thanks.",
-    "target": 1,
-    "virtue": "من قالها حين يصبح فقد أدّى شكر يومه."
-  },
-  {
-    "id": 13,
-    "period": "evening",
-    "title": "اللهم ما أمسى بي من نعمة",
-    "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
-    "transliteration": "Allāhumma mā amsā bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
-    "translation": "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner; so to You is all praise and thanks.",
-    "target": 1,
-    "virtue": "من قالها حين يمسي فقد أدّى شكر ليلته."
-  },
-  {
-    "id": 14,
-    "period": "both",
-    "title": "اللهم عافني في بدني",
-    "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",
-    "transliteration": "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā ant...",
-    "translation": "O Allah, grant me wellbeing in my body, my hearing, and my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
-    "target": 3,
-    "virtue": "رواه أبو داود — سؤال العافية في البدن والسمع والبصر."
-  },
-  {
-    "id": 15,
-    "period": "both",
-    "title": "حسبي الله لا إله إلا هو",
-    "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
-    "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa 'alayhi tawakkaltu wa huwa rabbul-'arshil-'aẓīm.",
-    "translation": "Allah is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.",
-    "target": 7,
-    "virtue": "من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه من أمر الدنيا والآخرة."
-  },
-  {
-    "id": 16,
-    "period": "both",
-    "title": "اللهم إني أسألك العفو والعافية",
-    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
-    "transliteration": "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah...",
-    "translation": "O Allah, I ask You for pardon and wellbeing in this world and the Hereafter, in my religion, my worldly affairs, my family, and my wealth. Conceal my faults, calm my fears, and protect me from every direction.",
-    "target": 1,
-    "virtue": "رواه أبو داود وابن ماجه — دعاء الحفظ الشامل من جميع الجهات."
-  },
-  {
-    "id": 17,
-    "period": "both",
-    "title": "اللهم عالم الغيب والشهادة",
-    "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
-    "transliteration": "Allāhumma 'ālimal-ghaybi wash-shahādati fāṭiras-samāwāti wal-arḍ...",
-    "translation": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I seek refuge in You from the evil of my own soul and from the evil and traps of Satan.",
-    "target": 1,
-    "virtue": "رواه الترمذي وأبو داود — استعاذة من شر النفس والشيطان."
-  },
-  {
-    "id": 18,
-    "period": "both",
-    "title": "بسم الله الذي لا يضر مع اسمه شيء",
-    "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
-    "transliteration": "Bismillāhilladhī lā yaḍurru ma'asmihi shay'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm.",
-    "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
-    "target": 3,
-    "virtue": "من قالها ثلاث مرات صباحاً ومساءً لم يضره شيء بإذن الله."
-  },
-  {
-    "id": 19,
-    "period": "both",
-    "title": "رضيت بالله رباً",
-    "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
-    "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-muḥammadin ṣallallāhu 'alayhi wa sallama nabiyyā.",
-    "translation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
-    "target": 3,
-    "virtue": "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
-  },
-  {
-    "id": 20,
-    "period": "both",
-    "title": "يا حي يا قيوم برحمتك أستغيث",
-    "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ.",
-    "transliteration": "Yā ḥayyu yā qayyūmu biraḥmatika astaghīth, aṣliḥ lī sha'nī kullah, wa lā takilnī ilā nafsī ṭarfata 'ayn.",
-    "translation": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Set right all my affairs and do not leave me to myself even for the blink of an eye.",
-    "target": 1,
-    "virtue": "دعاء جامع للتوفيق وإصلاح الشأن كله."
-  },
-  {
-    "id": 21,
-    "period": "morning",
-    "title": "أصبحنا على فطرة الإسلام",
-    "arabic": "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
-    "transliteration": "Aṣbaḥnā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
-    "translation": "We have reached the morning upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
-    "target": 1,
-    "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد صباحاً."
-  },
-  {
-    "id": 22,
-    "period": "evening",
-    "title": "أمسينا على فطرة الإسلام",
-    "arabic": "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
-    "transliteration": "Amsaynā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
-    "translation": "We have reached the evening upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
-    "target": 1,
-    "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد مساءً."
-  },
-  {
-    "id": 23,
-    "period": "morning",
-    "title": "سبحان الله وبحمده عدد خلقه",
-    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
-    "transliteration": "Subḥānallāhi wa biḥamdihi, 'adada khalqihi, wa riḍā nafsihi, wa zinata 'arshihi, wa midāda kalimātih.",
-    "translation": "Glory be to Allah and praise be to Him, by the number of His creation, to the extent of His pleasure, by the weight of His Throne, and by the ink of His words.",
-    "target": 3,
-    "virtue": "رواه مسلم — من أعظم الذكر وأثقله أجراً في الصباح."
-  },
-  {
-    "id": 24,
-    "period": "morning",
-    "title": "اللهم إني أسألك علماً نافعاً",
-    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
-    "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā.",
-    "translation": "O Allah, I ask You for beneficial knowledge, pure provision, and accepted deeds.",
-    "target": 1,
-    "virtue": "رواه ابن ماجه — يقال صباحاً بعد صلاة الفجر."
-  },
-  {
-    "id": 25,
-    "period": "evening",
-    "title": "أعوذ بكلمات الله التامات",
-    "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
-    "transliteration": "A'ūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
-    "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
-    "target": 3,
-    "virtue": "رواه مسلم — حصن عظيم عند دخول المساء والليل."
-  },
-  {
-    "id": 26,
-    "period": "both",
-    "title": "سبحان الله وبحمده",
-    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
-    "transliteration": "Subḥānallāhi wa biḥamdih.",
-    "translation": "Glory be to Allah and praise be to Him.",
-    "target": 100,
-    "virtue": "رواه مسلم — حُطّت خطاياه وإن كانت مثل زبد البحر، ولم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به."
-  },
-  {
-    "id": 27,
-    "period": "both",
-    "title": "لا إله إلا الله وحده لا شريك له",
-    "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
-    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qadīr.",
-    "translation": "None has the right to be worshipped except Allah alone, without partner. To Him belongs all sovereignty and praise, and He is over all things capable.",
-    "target": 10,
-    "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، ومئة مرة في الصباح حرزٌ من الشيطان طوال يومه."
-  },
-  {
-    "id": 28,
-    "period": "both",
-    "title": "الصلاة على النبي ﷺ",
-    "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.",
-    "transliteration": "Allāhumma ṣalli wa sallim 'alā nabiyyinā muḥammad.",
-    "translation": "O Allah, send peace and blessings upon our Prophet Muhammad.",
-    "target": 10,
-    "virtue": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة."
-  },
-  {
-    "id": 29,
-    "period": "both",
-    "title": "أستغفر الله وأتوب إليه",
-    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
-    "transliteration": "Astaghfirullāha wa atūbu ilayh.",
-    "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
-    "target": 100,
-    "virtue": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم مئة مرة."
-  }
-];
+      {
+        "id": 1,
+        "period": "both",
+        "title": "آية الكرسي",
+        "bismillah": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
+        "transliteration": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta'khudhuhu sinatun wa lā nawm...",
+        "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...",
+        "target": 1,
+        "virtue": "من قرأها حين يصبح أُجير من الجن حتى يمسي، ومن قرأها حين يمسي أُجير منهم حتى يصبح (البقرة: ٢٥٥)."
+      },
+      {
+        "id": 2,
+        "period": "both",
+        "title": "سورة الإخلاص",
+        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+        "transliteration": "Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
+        "translation": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+        "target": 3,
+        "virtue": "من قرأها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء."
+      },
+      {
+        "id": 3,
+        "period": "both",
+        "title": "سورة الفلق",
+        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+        "transliteration": "Qul a'ūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-'uqad, wa min sharri ḥāsidin idhā ḥasad.",
+        "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.",
+        "target": 3,
+        "virtue": "تكفيك من كل سوء بإذن الله عند قراءتها ثلاث مرات صباحاً ومساءً."
+      },
+      {
+        "id": 4,
+        "period": "both",
+        "title": "سورة الناس",
+        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        "transliteration": "Qul a'ūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
+        "translation": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.",
+        "target": 3,
+        "virtue": "حرز وحماية من الوساوس والشرور صباحاً ومساءً."
+      },
+      {
+        "id": 5,
+        "period": "morning",
+        "title": "أصبحنا وأصبح الملك لله",
+        "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+        "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
+        "translation": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone without partner... My Lord, I ask You for the good of this day and the good of what follows it...",
+        "target": 1,
+        "virtue": "رواه مسلم — دعاء الاستفتاح الصباحي وطلب خير اليوم وبركته."
+      },
+      {
+        "id": 6,
+        "period": "evening",
+        "title": "أمسينا وأمسى الملك لله",
+        "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+        "transliteration": "Amsaynā wa amsal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
+        "translation": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah... My Lord, I ask You for the good of this night and the good of what follows it...",
+        "target": 1,
+        "virtue": "رواه مسلم — دعاء المساء وطلب خير الليلة والحفظ من شرها."
+      },
+      {
+        "id": 7,
+        "period": "morning",
+        "title": "اللهم بك أصبحنا",
+        "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+        "transliteration": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr.",
+        "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
+        "target": 1,
+        "virtue": "رواه الترمذي — تجديد التوكل على الله في بداية اليوم."
+      },
+      {
+        "id": 8,
+        "period": "evening",
+        "title": "اللهم بك أمسينا",
+        "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+        "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūt, wa ilaykal-maṣīr.",
+        "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
+        "target": 1,
+        "virtue": "رواه الترمذي — تسليم الأمر لله عند دخول المساء."
+      },
+      {
+        "id": 9,
+        "period": "both",
+        "title": "سيد الاستغفار",
+        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+        "transliteration": "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā 'abduk, wa anā 'alā 'ahdika wa wa'dika mastaṭa't...",
+        "translation": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... Forgive me, for none forgives sins except You.",
+        "target": 1,
+        "virtue": "رواه البخاري — من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة."
+      },
+      {
+        "id": 10,
+        "period": "morning",
+        "title": "اللهم إني أصبحت أشهدك",
+        "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+        "transliteration": "Allāhumma innī aṣbaḥtu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
+        "translation": "O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, and Muhammad is Your servant and Messenger.",
+        "target": 4,
+        "virtue": "من قالها أربع مرات حين يصبح أعتقه الله من النار."
+      },
+      {
+        "id": 11,
+        "period": "evening",
+        "title": "اللهم إني أمسيت أشهدك",
+        "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+        "transliteration": "Allāhumma innī amsaytu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
+        "translation": "O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone, and Muhammad is Your servant and Messenger.",
+        "target": 4,
+        "virtue": "من قالها أربع مرات حين يمسي أعتقه الله من النار."
+      },
+      {
+        "id": 12,
+        "period": "morning",
+        "title": "اللهم ما أصبح بي من نعمة",
+        "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+        "transliteration": "Allāhumma mā aṣbaḥa bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
+        "translation": "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner; so to You is all praise and thanks.",
+        "target": 1,
+        "virtue": "من قالها حين يصبح فقد أدّى شكر يومه."
+      },
+      {
+        "id": 13,
+        "period": "evening",
+        "title": "اللهم ما أمسى بي من نعمة",
+        "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+        "transliteration": "Allāhumma mā amsā bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
+        "translation": "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner; so to You is all praise and thanks.",
+        "target": 1,
+        "virtue": "من قالها حين يمسي فقد أدّى شكر ليلته."
+      },
+      {
+        "id": 14,
+        "period": "both",
+        "title": "اللهم عافني في بدني",
+        "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",
+        "transliteration": "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā ant...",
+        "translation": "O Allah, grant me wellbeing in my body, my hearing, and my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
+        "target": 3,
+        "virtue": "رواه أبو داود — سؤال العافية في البدن والسمع والبصر."
+      },
+      {
+        "id": 15,
+        "period": "both",
+        "title": "حسبي الله لا إله إلا هو",
+        "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+        "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa 'alayhi tawakkaltu wa huwa rabbul-'arshil-'aẓīm.",
+        "translation": "Allah is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.",
+        "target": 7,
+        "virtue": "من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه من أمر الدنيا والآخرة."
+      },
+      {
+        "id": 16,
+        "period": "both",
+        "title": "اللهم إني أسألك العفو والعافية",
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+        "transliteration": "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah...",
+        "translation": "O Allah, I ask You for pardon and wellbeing in this world and the Hereafter, in my religion, my worldly affairs, my family, and my wealth. Conceal my faults, calm my fears, and protect me from every direction.",
+        "target": 1,
+        "virtue": "رواه أبو داود وابن ماجه — دعاء الحفظ الشامل من جميع الجهات."
+      },
+      {
+        "id": 17,
+        "period": "both",
+        "title": "اللهم عالم الغيب والشهادة",
+        "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
+        "transliteration": "Allāhumma 'ālimal-ghaybi wash-shahādati fāṭiras-samāwāti wal-arḍ...",
+        "translation": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I seek refuge in You from the evil of my own soul and from the evil and traps of Satan.",
+        "target": 1,
+        "virtue": "رواه الترمذي وأبو داود — استعاذة من شر النفس والشيطان."
+      },
+      {
+        "id": 18,
+        "period": "both",
+        "title": "بسم الله الذي لا يضر مع اسمه شيء",
+        "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+        "transliteration": "Bismillāhilladhī lā yaḍurru ma'asmihi shay'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm.",
+        "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
+        "target": 3,
+        "virtue": "من قالها ثلاث مرات صباحاً ومساءً لم يضره شيء بإذن الله."
+      },
+      {
+        "id": 19,
+        "period": "both",
+        "title": "رضيت بالله رباً",
+        "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+        "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-muḥammadin ṣallallāhu 'alayhi wa sallama nabiyyā.",
+        "translation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
+        "target": 3,
+        "virtue": "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
+      },
+      {
+        "id": 20,
+        "period": "both",
+        "title": "يا حي يا قيوم برحمتك أستغيث",
+        "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ.",
+        "transliteration": "Yā ḥayyu yā qayyūmu biraḥmatika astaghīth, aṣliḥ lī sha'nī kullah, wa lā takilnī ilā nafsī ṭarfata 'ayn.",
+        "translation": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Set right all my affairs and do not leave me to myself even for the blink of an eye.",
+        "target": 1,
+        "virtue": "دعاء جامع للتوفيق وإصلاح الشأن كله."
+      },
+      {
+        "id": 21,
+        "period": "morning",
+        "title": "أصبحنا على فطرة الإسلام",
+        "arabic": "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+        "transliteration": "Aṣbaḥnā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
+        "translation": "We have reached the morning upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
+        "target": 1,
+        "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد صباحاً."
+      },
+      {
+        "id": 22,
+        "period": "evening",
+        "title": "أمسينا على فطرة الإسلام",
+        "arabic": "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+        "transliteration": "Amsaynā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
+        "translation": "We have reached the evening upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
+        "target": 1,
+        "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد مساءً."
+      },
+      {
+        "id": 23,
+        "period": "morning",
+        "title": "سبحان الله وبحمده عدد خلقه",
+        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
+        "transliteration": "Subḥānallāhi wa biḥamdihi, 'adada khalqihi, wa riḍā nafsihi, wa zinata 'arshihi, wa midāda kalimātih.",
+        "translation": "Glory be to Allah and praise be to Him, by the number of His creation, to the extent of His pleasure, by the weight of His Throne, and by the ink of His words.",
+        "target": 3,
+        "virtue": "رواه مسلم — من أعظم الذكر وأثقله أجراً في الصباح."
+      },
+      {
+        "id": 24,
+        "period": "morning",
+        "title": "اللهم إني أسألك علماً نافعاً",
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+        "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā.",
+        "translation": "O Allah, I ask You for beneficial knowledge, pure provision, and accepted deeds.",
+        "target": 1,
+        "virtue": "رواه ابن ماجه — يقال صباحاً بعد صلاة الفجر."
+      },
+      {
+        "id": 25,
+        "period": "evening",
+        "title": "أعوذ بكلمات الله التامات",
+        "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+        "transliteration": "A'ūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
+        "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+        "target": 3,
+        "virtue": "رواه مسلم — حصن عظيم عند دخول المساء والليل."
+      },
+      {
+        "id": 26,
+        "period": "both",
+        "title": "سبحان الله وبحمده",
+        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+        "transliteration": "Subḥānallāhi wa biḥamdih.",
+        "translation": "Glory be to Allah and praise be to Him.",
+        "target": 100,
+        "virtue": "رواه مسلم — حُطّت خطاياه وإن كانت مثل زبد البحر، ولم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به."
+      },
+      {
+        "id": 27,
+        "period": "both",
+        "title": "لا إله إلا الله وحده لا شريك له",
+        "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
+        "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qadīr.",
+        "translation": "None has the right to be worshipped except Allah alone, without partner. To Him belongs all sovereignty and praise, and He is over all things capable.",
+        "target": 10,
+        "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، ومئة مرة في الصباح حرزٌ من الشيطان طوال يومه."
+      },
+      {
+        "id": 28,
+        "period": "both",
+        "title": "الصلاة على النبي ﷺ",
+        "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.",
+        "transliteration": "Allāhumma ṣalli wa sallim 'alā nabiyyinā muḥammad.",
+        "translation": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+        "target": 10,
+        "virtue": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة."
+      },
+      {
+        "id": 29,
+        "period": "both",
+        "title": "أستغفر الله وأتوب إليه",
+        "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
+        "transliteration": "Astaghfirullāha wa atūbu ilayh.",
+        "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
+        "target": 100,
+        "virtue": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم مئة مرة."
+      }
+    ];
 
     const NOTIF_COPY = {
       ar: {
@@ -1759,6 +1916,224 @@
     const FREE_COUNTERS_KEY = 'hisn_free_counters_v1';
     const RING_CIRCUMFERENCE = 2 * Math.PI * 49;
     const FREE_RING_CIRCUMFERENCE = 2 * Math.PI * 88;
+    const MINI_RING_CIRC = 2 * Math.PI * 18;
+
+    const ICONS = {
+      sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
+      mosque: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/><path d="M12 3v-1"/><path d="M2 21h20"/></svg>',
+      beads: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/><circle cx="5" cy="12" r="1.2"/></svg>',
+      bed: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/><path d="M13 13h6a2 2 0 0 1 2 2v3"/><path d="M2 18h20"/></svg>',
+      rise: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><polyline points="8 6 12 2 16 6"/><line x1="2" y1="18" x2="22" y2="18"/></svg>',
+      door: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/></svg>',
+      drop: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.6 5.6a8 8 0 1 1-11.2 0z"/></svg>',
+      layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      counter: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+    };
+
+    const CATEGORIES = [
+      { id: 'morning', title: 'أذكار الصباح', sub: 'بعد صلاة الفجر', icon: 'sun' },
+      { id: 'evening', title: 'أذكار المساء', sub: 'بعد صلاة العصر', icon: 'moon' },
+      { id: 'masjid', title: 'أذكار المسجد', sub: 'الذهاب والدخول والخروج', icon: 'mosque' },
+      { id: 'after_salah', title: 'بعد الصلاة', sub: 'أذكار دبر الصلوات', icon: 'beads' },
+      { id: 'sleep', title: 'أذكار النوم', sub: 'قبل النوم', icon: 'bed' },
+      { id: 'wake', title: 'الاستيقاظ', sub: 'عند الاستيقاظ من النوم', icon: 'rise' },
+      { id: 'home_io', title: 'أذكار المنزل', sub: 'الخروج والدخول', icon: 'door' },
+      { id: 'wudu', title: 'أذكار الوضوء', sub: 'قبل وبعد الوضوء', icon: 'drop' },
+      { id: 'all', title: 'الصباح والمساء', sub: 'جميع الأذكار معاً', icon: 'layers' },
+      { id: 'counter', title: 'العداد الحر', sub: 'تسبيح وعد مفتوح', icon: 'counter' }
+    ];
+
+    const EXTRA_ADHKAR = {
+      masjid: [
+        {
+          id: 101, period: 'masjid', title: 'دعاء الذهاب إلى المسجد',
+          arabic: 'اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا، وَمِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ شِمَالِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَمِنْ خَلْفِي نُورًا، وَاجْعَلْ فِي نَفْسِي نُورًا.',
+          transliteration: 'Ask Allah to fill heart, speech, senses, and every direction with light.',
+          translation: 'Supplication asking Allah for light in the heart, tongue, hearing, sight, and surrounding directions.',
+          target: 1,
+          virtue: 'ورد في صحيح مسلم ضمن دعاء الخروج إلى الصلاة.'
+        },
+        {
+          id: 102, period: 'masjid', title: 'دخول المسجد',
+          arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.',
+          transliteration: 'Allāhumma iftaḥ lī abwāba raḥmatik.',
+          translation: 'A request for Allah to open the doors of His mercy upon entering.',
+          target: 1,
+          virtue: 'رواه مسلم — يُقال عند دخول المسجد مع تقديم الرجل اليمنى.'
+        },
+        {
+          id: 103, period: 'masjid', title: 'الخروج من المسجد',
+          arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.',
+          transliteration: 'Allāhumma innī as’aluka min faḍlik.',
+          translation: 'A request for Allah’s bounty when stepping out.',
+          target: 1,
+          virtue: 'رواه مسلم — يُقال عند الخروج من المسجد مع تقديم الرجل اليسرى.'
+        }
+      ],
+      after_salah: [
+        {
+          id: 201, period: 'after_salah', title: 'الاستغفار بعد السلام',
+          arabic: 'أَسْتَغْفِرُ اللَّهَ.',
+          transliteration: 'Astaghfirullāh (3 times).',
+          translation: 'Seeking Allah’s forgiveness three times after finishing prayer.',
+          target: 3,
+          virtue: 'رواه مسلم — أول ما كان يقوله النبي ﷺ بعد السلام.'
+        },
+        {
+          id: 202, period: 'after_salah', title: 'اللهم أنت السلام',
+          arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
+          transliteration: 'Allāhumma antas-salām wa minkas-salām...',
+          translation: 'Praising Allah as the source of peace, full of majesty and honor.',
+          target: 1,
+          virtue: 'رواه مسلم — يُقال مباشرة بعد الاستغفار ثلاثاً.'
+        },
+        {
+          id: 203, period: 'after_salah', title: 'التسبيح',
+          arabic: 'سُبْحَانَ اللَّهِ.',
+          transliteration: 'Subḥānallāh.',
+          translation: 'Declaring Allah’s perfection (33 times).',
+          target: 33,
+          virtue: 'رواه مسلم — جزء من التسبيحات بعد الصلاة المكتوبة.'
+        },
+        {
+          id: 204, period: 'after_salah', title: 'التحميد',
+          arabic: 'الْحَمْدُ لِلَّهِ.',
+          transliteration: 'Alḥamdulillāh.',
+          translation: 'Praising Allah (33 times).',
+          target: 33,
+          virtue: 'رواه مسلم — يتبع التسبيح دبر كل صلاة.'
+        },
+        {
+          id: 205, period: 'after_salah', title: 'التكبير',
+          arabic: 'اللَّهُ أَكْبَرُ.',
+          transliteration: 'Allāhu akbar.',
+          translation: 'Declaring Allah’s greatness (33 times).',
+          target: 33,
+          virtue: 'رواه مسلم — تُختم بالتهليل تمام المئة.'
+        },
+        {
+          id: 206, period: 'after_salah', title: 'ختام المئة',
+          arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.',
+          transliteration: 'Lā ilāha illallāhu waḥdahu lā sharīka lah...',
+          translation: 'Affirming Allah’s oneness, dominion, praise, and complete power.',
+          target: 1,
+          virtue: 'رواه مسلم — تُكمّل بها المئة بعد التسبيح والتحميد والتكبير.'
+        },
+        {
+          id: 207, period: 'after_salah', title: 'دعاء العون على الذكر',
+          arabic: 'اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.',
+          transliteration: 'Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik.',
+          translation: 'Asking Allah for help in remembering Him, thanking Him, and worshipping Him well.',
+          target: 1,
+          virtue: 'رواه أبو داود — وصية النبي ﷺ لمعاذ بن جبل.'
+        }
+      ],
+      sleep: [
+        {
+          id: 301, period: 'sleep', title: 'باسمك اللهم أموت وأحيا',
+          arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',
+          transliteration: 'Bismikallāhumma amūtu wa aḥyā.',
+          translation: 'Entrusting sleep and waking to Allah’s name.',
+          target: 1,
+          virtue: 'رواه البخاري — عند أخذ المضجع للنوم.'
+        },
+        {
+          id: 302, period: 'sleep', title: 'اللهم قني عذابك',
+          arabic: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',
+          transliteration: 'Allāhumma qinī ‘adhābaka yawma tab‘athu ‘ibādak.',
+          translation: 'Seeking protection from punishment on the Day of Resurrection.',
+          target: 3,
+          virtue: 'رواه أبو داود — يُقال ثلاث مرات.'
+        },
+        {
+          id: 303, period: 'sleep', title: 'تسبيح النوم',
+          arabic: 'سُبْحَانَ اللَّهِ.',
+          transliteration: 'Subḥānallāh (33 times).',
+          translation: 'Glorifying Allah before sleeping.',
+          target: 33,
+          virtue: 'رواه البخاري ومسلم — ٣٣ تسبيحة.'
+        },
+        {
+          id: 304, period: 'sleep', title: 'تحميد النوم',
+          arabic: 'الْحَمْدُ لِلَّهِ.',
+          transliteration: 'Alḥamdulillāh (33 times).',
+          translation: 'Praising Allah before sleeping.',
+          target: 33,
+          virtue: 'رواه البخاري ومسلم — ٣٣ تحميدة.'
+        },
+        {
+          id: 305, period: 'sleep', title: 'تكبير النوم',
+          arabic: 'اللَّهُ أَكْبَرُ.',
+          transliteration: 'Allāhu akbar (34 times).',
+          translation: 'Magnifying Allah before sleeping.',
+          target: 34,
+          virtue: 'رواه البخاري ومسلم — ٣٤ تكبيرة.'
+        }
+      ],
+      wake: [
+        {
+          id: 401, period: 'wake', title: 'الحمد عند الاستيقاظ',
+          arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.',
+          transliteration: 'Alḥamdulillāhilladhī aḥyānā ba‘da mā amātanā wa ilayhin-nushūr.',
+          translation: 'Thanking Allah for returning life after sleep, remembering the final return.',
+          target: 1,
+          virtue: 'رواه البخاري — أول ما يُقال عند الاستيقاظ.'
+        },
+        {
+          id: 402, period: 'wake', title: 'الحمد لله الذي عافاني في جسدي',
+          arabic: 'الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.',
+          transliteration: 'Praise to Allah for health, returned soul, and permission to remember Him.',
+          translation: 'Gratitude for bodily wellbeing and being able to remember Allah upon waking.',
+          target: 1,
+          virtue: 'رواه الترمذي وحسّنه الألباني.'
+        }
+      ],
+      home_io: [
+        {
+          id: 501, period: 'home_io', title: 'الخروج من المنزل',
+          arabic: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.',
+          transliteration: 'Bismillāh, tawakkaltu ‘alallāh, wa lā ḥawla wa lā quwwata illā billāh.',
+          translation: 'Stepping out with reliance on Allah alone.',
+          target: 1,
+          virtue: 'رواه أبو داود — كُفيت ووُقيت وهُديت وتنحّى عنك الشيطان.'
+        },
+        {
+          id: 502, period: 'home_io', title: 'الاستعاذة عند الخروج',
+          arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.',
+          transliteration: 'Seeking refuge from straying, slipping, wronging, or being wronged.',
+          translation: 'A prayer for guidance and protection from harm or injustice outside the home.',
+          target: 1,
+          virtue: 'رواه أبو داود وصحّحه الألباني.'
+        },
+        {
+          id: 503, period: 'home_io', title: 'دخول المنزل',
+          arabic: 'بِسْمِ اللَّهِ.',
+          transliteration: 'Mention Allah’s name, then greet your household with salam.',
+          translation: 'Say Bismillah upon entering and greet those inside with peace.',
+          target: 1,
+          virtue: 'السنة الثابتة (مسلم): التسمية عند الدخول ثم إلقاء السلام على أهل البيت.'
+        }
+      ],
+      wudu: [
+        {
+          id: 601, period: 'wudu', title: 'التسمية قبل الوضوء',
+          arabic: 'بِسْمِ اللَّهِ.',
+          transliteration: 'Bismillāh.',
+          translation: 'Begin ablution in Allah’s name.',
+          target: 1,
+          virtue: 'يُقال قبل البدء بالوضوء.'
+        },
+        {
+          id: 602, period: 'wudu', title: 'الذكر بعد الوضوء',
+          arabic: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.',
+          transliteration: 'Testimony of faith followed by asking to be among the repentant and purified.',
+          translation: 'Pronouncing the shahadah after wudu and asking Allah for repentance and purity.',
+          target: 1,
+          virtue: 'رواه مسلم والترمذي — تُفتح لمن قالها أبواب الجنة الثمانية.'
+        }
+      ]
+    };
 
     function getLocalDateKey() {
       const d = new Date();
@@ -1773,47 +2148,48 @@
       return (hour >= 4 && hour < 15) ? 'morning' : 'evening';
     }
 
+    const VALID_TABS = new Set(['home', ...CATEGORIES.map((c) => c.id)]);
+
     function getTabFromUrl() {
       const params = new URLSearchParams(window.location.search);
-      const mode = (params.get('mode') || '').toLowerCase();
-      if (mode === 'morning' || mode === 'evening' || mode === 'all' || mode === 'counter') return mode;
-      return null;
+      const val = (params.get('mode') || params.get('view') || '').toLowerCase();
+      return VALID_TABS.has(val) ? val : null;
     }
 
     function loadState() {
       const today = getLocalDateKey();
+      const tabFromUrl = getTabFromUrl();
       const fallback = {
         date: today,
-        tab: getTabFromUrl() || defaultTabByTime(),
+        tab: tabFromUrl || 'home',
         showEn: false,
         notifLang: 'ar',
         prayerNotifs: false,
         location: null,
-        indexByTab: { morning: 0, evening: 0, all: 0 },
+        indexByTab: {},
         counts: {}
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        const tabFromUrl = getTabFromUrl();
         if (parsed.date !== today) {
           return {
             ...fallback,
             showEn: Boolean(parsed.showEn),
             notifLang: parsed.notifLang === 'en' ? 'en' : 'ar',
             prayerNotifs: Boolean(parsed.prayerNotifs),
-            location: parsed.location || null,
-            tab: tabFromUrl || defaultTabByTime()
+            location: parsed.location || null
           };
         }
+        const savedTab = VALID_TABS.has(parsed.tab) ? parsed.tab : 'home';
         return {
           ...fallback,
           ...parsed,
           prayerNotifs: Boolean(parsed.prayerNotifs),
           location: parsed.location || null,
-          tab: tabFromUrl || parsed.tab || defaultTabByTime(),
-          indexByTab: { morning: 0, evening: 0, all: 0, ...(parsed.indexByTab || {}) },
+          tab: tabFromUrl || savedTab,
+          indexByTab: { ...(parsed.indexByTab || {}) },
           counts: parsed.counts || {}
         };
       } catch {
@@ -1834,6 +2210,7 @@
         // ignore storage quota errors
       }
     }
+
     function loadFreeCounters() {
       const makeDefault = () => ({
         activeId: 'c1',
@@ -1887,7 +2264,10 @@
 
     function getEntries(tab) {
       if (tab === 'all') return ADHKAR_DATA;
-      return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
+      if (tab === 'morning' || tab === 'evening') {
+        return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
+      }
+      return EXTRA_ADHKAR[tab] || [];
     }
 
     function formatRepeatLabel(n) {
@@ -1898,16 +2278,27 @@
     }
 
     function formatPeriodLabel(p) {
-      if (p === 'morning') return 'أذكار الصباح';
-      if (p === 'evening') return 'أذكار المساء';
-      return 'الصباح والمساء';
+      const labels = {
+        morning: 'أذكار الصباح',
+        evening: 'أذكار المساء',
+        both: 'الصباح والمساء',
+        masjid: 'أذكار المسجد',
+        after_salah: 'بعد الصلاة',
+        sleep: 'أذكار النوم',
+        wake: 'الاستيقاظ',
+        home_io: 'أذكار المنزل',
+        wudu: 'أذكار الوضوء'
+      };
+      return labels[p] || 'ذكر';
     }
 
     const els = {
-      tabBtns: document.querySelectorAll('.tab-btn'),
-      countMorning: document.getElementById('count-morning'),
-      countEvening: document.getElementById('count-evening'),
-      countAll: document.getElementById('count-all'),
+      homeMenu: document.getElementById('homeMenu'),
+      menuGrid: document.getElementById('menuGrid'),
+      todayOverallText: document.getElementById('todayOverallText'),
+      subHeader: document.getElementById('subHeader'),
+      backHomeBtn: document.getElementById('backHomeBtn'),
+      activeCatTitle: document.getElementById('activeCatTitle'),
       doneCountText: document.getElementById('doneCountText'),
       percentText: document.getElementById('percentText'),
       progressFill: document.getElementById('progressFill'),
@@ -1958,7 +2349,6 @@
       locStatusText: document.getElementById('locStatusText'),
       requestLocBtn: document.getElementById('requestLocBtn'),
       progressWrap: document.getElementById('progressWrap'),
-      countCounter: document.getElementById('count-counter'),
       counterCard: document.getElementById('counterCard'),
       freeLabelInput: document.getElementById('freeLabelInput'),
       openSavedCountersBtn: document.getElementById('openSavedCountersBtn'),
@@ -1982,9 +2372,6 @@
 
     els.ringFg.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
     els.freeRingFg.style.strokeDasharray = `${FREE_RING_CIRCUMFERENCE}`;
-    els.countMorning.textContent = getEntries('morning').length;
-    els.countEvening.textContent = getEntries('evening').length;
-    els.countAll.textContent = getEntries('all').length;
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2017,7 +2404,6 @@
 
     function renderFreeCounter() {
       const c = getActiveCounter();
-      els.countCounter.textContent = formatTabCounterBadge(c.count);
       els.savedCountersCount.textContent = String(freeState.items.length);
 
       if (document.activeElement !== els.freeLabelInput) {
@@ -2177,18 +2563,105 @@
       });
     }
 
+    function buildMiniWidgetHTML(ratio, label, small = false) {
+      const offset = MINI_RING_CIRC * (1 - Math.max(0, Math.min(1, ratio)));
+      const longCls = label !== '✓' && String(label).length >= 5 ? ' long' : '';
+      return `
+        <span class="mini-widget${small ? ' sm' : ''}" aria-hidden="true">
+          <svg class="mini-ring" viewBox="0 0 44 44">
+            <circle class="mini-ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="mini-ring-fg" cx="22" cy="22" r="18"
+              style="stroke-dasharray:${MINI_RING_CIRC};stroke-dashoffset:${offset};"></circle>
+          </svg>
+          <span class="mini-val${longCls}">${label}</span>
+        </span>
+      `;
+    }
+
+    function renderMenu() {
+      els.menuGrid.innerHTML = '';
+      let completedDecks = 0;
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-widget';
+
+        let ratio = 0;
+        let label = '0';
+        let isDone = false;
+        let subText = cat.sub;
+
+        if (cat.id === 'counter') {
+          const c = getActiveCounter();
+          label = formatTabCounterBadge(c.count);
+          if (c.target && c.target > 0) {
+            ratio = Math.min(1, c.count / c.target);
+            isDone = c.count >= c.target;
+            subText = c.name.trim() || `الهدف: ${c.target}`;
+          } else {
+            const mod = c.count % 100;
+            ratio = (c.count > 0 && mod === 0) ? 1 : mod / 100;
+            subText = c.name.trim() || cat.sub;
+          }
+        } else {
+          const entries = getEntries(cat.id);
+          const doneCount = entries.filter((item) => getCount(cat.id, item.id) >= item.target).length;
+          ratio = entries.length ? doneCount / entries.length : 0;
+          isDone = entries.length > 0 && doneCount === entries.length;
+          label = isDone ? '✓' : `${doneCount}/${entries.length}`;
+          if (isDone) completedDecks += 1;
+        }
+
+        if (isDone) btn.classList.add('is-done');
+
+        btn.innerHTML = `
+          <div class="widget-main">
+            <span class="widget-icon">${ICONS[cat.icon] || ICONS.beads}</span>
+            <div class="widget-text">
+              <span class="widget-title">${cat.title}</span>
+              <span class="widget-sub">${subText}</span>
+            </div>
+          </div>
+          ${buildMiniWidgetHTML(ratio, label)}
+        `;
+
+        btn.addEventListener('click', () => {
+          state.tab = cat.id;
+          state.showDoneForTab = cat.id === 'counter' ? null : (isTabComplete(cat.id) ? cat.id : null);
+          saveState();
+          render();
+        });
+
+        els.menuGrid.appendChild(btn);
+      });
+
+      const totalDecks = CATEGORIES.length - 1;
+      els.todayOverallText.textContent = `${completedDecks} / ${totalDecks} مكتمل`;
+    }
+
     function render(animateDir = null) {
       clearTimeout(advanceTimer);
       const tab = state.tab;
+      const isHome = tab === 'home';
+      const catMeta = CATEGORIES.find((c) => c.id === tab);
 
-      els.tabBtns.forEach((b) => {
-        const active = b.dataset.tab === tab;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
+      els.homeMenu.classList.toggle('hidden', !isHome);
+      els.subHeader.classList.toggle('hidden', isHome);
+      els.openListBtn.classList.toggle('hidden', isHome);
+      els.resetBtn.classList.toggle('hidden', isHome);
 
-      // Keep counter badge updated on every tab
-      els.countCounter.textContent = formatTabCounterBadge(getActiveCounter().count);
+      if (isHome) {
+        els.progressWrap.classList.add('hidden');
+        els.dhikrCard.classList.add('hidden');
+        els.doneCard.classList.add('hidden');
+        els.navBar.classList.add('hidden');
+        els.counterCard.classList.add('hidden');
+        renderMenu();
+        return;
+      }
+
+      els.activeCatTitle.textContent = catMeta ? catMeta.title : '';
 
       if (tab === 'counter') {
         els.progressWrap.classList.add('hidden');
@@ -2222,20 +2695,20 @@
         els.dhikrCard.classList.add('hidden');
         els.navBar.classList.add('hidden');
         els.doneCard.classList.remove('hidden');
+        els.doneSwitchBtn.classList.remove('hidden');
 
         if (tab === 'morning') {
           els.doneSubtitle.textContent = 'أتممت أذكار الصباح بحمد الله. جعل الله يومك مباركاً مطمئناً.';
           els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار المساء';
           els.doneSwitchBtn.dataset.next = 'evening';
-          els.doneSwitchBtn.classList.remove('hidden');
         } else if (tab === 'evening') {
           els.doneSubtitle.textContent = 'أتممت أذكار المساء بحمد الله. جعل الله ليلتك هادئة آمنة.';
           els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار الصباح';
           els.doneSwitchBtn.dataset.next = 'morning';
-          els.doneSwitchBtn.classList.remove('hidden');
         } else {
-          els.doneSubtitle.textContent = 'أتممت جميع الأذكار (٢٩ ذكراً) بحمد الله. تقبّل الله منك.';
-          els.doneSwitchBtn.classList.add('hidden');
+          els.doneSubtitle.textContent = `أتممت ${catMeta ? catMeta.title : 'هذا القسم'} بحمد الله.`;
+          els.doneSwitchBtn.textContent = 'العودة للقائمة الرئيسية';
+          els.doneSwitchBtn.dataset.next = 'home';
         }
         return;
       }
@@ -2378,12 +2851,15 @@
       entries.forEach((item, i) => {
         const c = getCount(tab, item.id);
         const done = c >= item.target;
+        const ratio = item.target ? Math.min(1, c / item.target) : 0;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `list-item${i === currentIdx ? ' current' : ''}${done ? ' completed' : ''}`;
         btn.innerHTML = `
-          <span class="list-title">${i + 1}. ${item.title}</span>
-          <span class="list-meta">${done ? '✓' : `${c}/${item.target}`}</span>
+          <span class="list-item-main">
+            ${buildMiniWidgetHTML(ratio, done ? '✓' : `${c}/${item.target}`, true)}
+            <span class="list-title">${i + 1}. ${item.title}</span>
+          </span>
         `;
         btn.addEventListener('click', () => {
           els.listOverlay.classList.remove('open');
@@ -2394,13 +2870,12 @@
     }
 
     /* Event Listeners */
-    els.tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.tab = btn.dataset.tab;
-        state.showDoneForTab = state.tab === 'counter' ? null : (isTabComplete(state.tab) ? state.tab : null);
-        saveState();
-        render();
-      });
+    els.backHomeBtn.addEventListener('click', () => {
+      disarmFreeReset();
+      state.tab = 'home';
+      state.showDoneForTab = null;
+      saveState();
+      render();
     });
 
     els.toggleEnBtn.addEventListener('click', () => {
@@ -2523,6 +2998,7 @@
         return;
       }
       if (e.target.closest('button, input, textarea, select')) return;
+      if (state.tab === 'home') return;
 
       if (state.tab === 'counter') {
         if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowUp' || e.key === '+') {
