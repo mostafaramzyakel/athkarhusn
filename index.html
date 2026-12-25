@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -24,1311 +24,696 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <!-- Apply saved theme & font scale before paint -->
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('hisn_prefs_v1') || '{}');
+        var t = p.theme || 'light';
+        var r = t === 'auto'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : t;
+        if (['light', 'mid', 'dark', 'amoled'].indexOf(r) === -1) r = 'light';
+        document.documentElement.dataset.theme = r;
+        if (typeof p.fontScale === 'number') {
+          document.documentElement.style.setProperty('--dhikr-scale', String(Math.max(0.85, Math.min(1.45, p.fontScale))));
+        }
+        var tc = { light: '#2F4F42', mid: '#28473A', dark: '#111916', amoled: '#000000' };
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && tc[r]) m.setAttribute('content', tc[r]);
+        var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (sb) sb.setAttribute('content', (r === 'dark' || r === 'amoled') ? 'black-translucent' : 'default');
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
-    :root {
+    :root, [data-theme="light"] {
+      --bg-top: #FBF8F2;
       --cream: #F7F3EB;
       --cream-deep: #EFE8DA;
       --card: #FFFDF9;
+      --surface-soft: #F7F3EB;
+      --surface-focus: #FFFDF9;
       --sage-dark: #21372E;
       --sage: #2F4F42;
+      --sage-btn: #2F4F42;
+      --sage-btn-ink: #FFFDF9;
       --sage-soft: #4F7062;
       --sage-tint: rgba(47, 79, 66, 0.08);
       --gold: #C69B46;
+      --gold-text: #8E6A20;
       --gold-light: #E8D5A8;
       --gold-tint: rgba(198, 155, 70, 0.14);
+      --gold-border: rgba(198, 155, 70, 0.44);
       --ink: #1D2823;
       --muted: #66736C;
       --border: rgba(47, 79, 66, 0.13);
+      --border-strong: rgba(47, 79, 66, 0.25);
+      --ring-track: rgba(47, 79, 66, 0.13);
+      --ring-done-fill: rgba(212, 175, 98, 0.13);
+      --virtue-bg: rgba(47, 79, 66, 0.045);
       --shadow: 0 12px 34px rgba(31, 52, 43, 0.08);
+      --shadow-sm: 0 6px 18px rgba(31, 52, 43, 0.05);
+      --btn-sec-bg: #EFE8DA;
+      --btn-sec-ink: #21372E;
+      --ok-bg: rgba(46, 139, 87, 0.08);
+      --ok-border: rgba(46, 139, 87, 0.24);
+      --ok-text: #1F5B39;
+      --warn-bg: rgba(198, 155, 70, 0.14);
+      --warn-border: rgba(198, 155, 70, 0.34);
+      --warn-text: #705212;
+      --danger-bg: rgba(169, 68, 66, 0.10);
+      --danger-border: rgba(169, 68, 66, 0.30);
+      --danger-text: #8F3230;
+      --overlay-bg: rgba(25, 38, 32, 0.42);
+      --toast-bg: #21372E;
+      --toast-ink: #FFFDF9;
       --radius: 24px;
+      --dhikr-scale: 1;
+      --prayer-grad-a: #2F4F42;
+      --prayer-grad-b: #1F352C;
+      --prayer-ink: #FBF8F2;
+      --prayer-muted: rgba(247, 243, 235, 0.78);
+      --prayer-chip-bg: rgba(255, 253, 249, 0.11);
+      --prayer-chip-active: rgba(212, 175, 98, 0.24);
+      --prayer-chip-border: rgba(212, 175, 98, 0.55);
+      --status-ok: #2E8B57;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    [data-theme="mid"] {
+      --bg-top: #E0D9CA;
+      --cream: #D6CEBE;
+      --cream-deep: #C9BFAE;
+      --card: #E6DFD2;
+      --surface-soft: #DCD4C5;
+      --surface-focus: #EDE7DC;
+      --sage-dark: #192A23;
+      --sage: #28473A;
+      --sage-btn: #28473A;
+      --sage-btn-ink: #F7F3EB;
+      --sage-soft: #436355;
+      --sage-tint: rgba(40, 71, 58, 0.10);
+      --gold: #B08532;
+      --gold-text: #6D4F10;
+      --gold-light: #DFCA98;
+      --gold-tint: rgba(176, 133, 50, 0.16);
+      --gold-border: rgba(176, 133, 50, 0.45);
+      --ink: #1C2621;
+      --muted: #4E5B54;
+      --border: rgba(31, 52, 43, 0.16);
+      --border-strong: rgba(31, 52, 43, 0.30);
+      --ring-track: rgba(31, 52, 43, 0.15);
+      --ring-done-fill: rgba(176, 133, 50, 0.16);
+      --virtue-bg: rgba(40, 71, 58, 0.06);
+      --shadow: 0 12px 34px rgba(24, 38, 31, 0.11);
+      --shadow-sm: 0 6px 18px rgba(24, 38, 31, 0.07);
+      --btn-sec-bg: #CEC5B4;
+      --btn-sec-ink: #192A23;
+      --ok-bg: rgba(38, 118, 74, 0.12);
+      --ok-border: rgba(38, 118, 74, 0.28);
+      --ok-text: #1B5233;
+      --warn-bg: rgba(176, 133, 50, 0.17);
+      --warn-border: rgba(176, 133, 50, 0.38);
+      --warn-text: #5E430C;
+      --danger-bg: rgba(154, 58, 56, 0.12);
+      --danger-border: rgba(154, 58, 56, 0.32);
+      --danger-text: #7C2826;
+      --overlay-bg: rgba(18, 28, 23, 0.48);
+      --toast-bg: #1F342B;
+      --toast-ink: #F2ECE0;
+      --prayer-grad-a: #2B483C;
+      --prayer-grad-b: #1D3128;
+      --prayer-ink: #F2ECE0;
+      --prayer-muted: rgba(242, 236, 224, 0.78);
+      --prayer-chip-bg: rgba(242, 236, 224, 0.11);
+      --prayer-chip-active: rgba(212, 175, 98, 0.26);
+      --prayer-chip-border: rgba(212, 175, 98, 0.56);
+      --status-ok: #267B4C;
     }
+
+    [data-theme="dark"] {
+      --bg-top: #18231F;
+      --cream: #111916;
+      --cream-deep: #0D1411;
+      --card: #18231E;
+      --surface-soft: #202E28;
+      --surface-focus: #25362F;
+      --sage-dark: #ECF2EE;
+      --sage: #80B09B;
+      --sage-btn: #35614E;
+      --sage-btn-ink: #F7F5EF;
+      --sage-soft: #9BC2B1;
+      --sage-tint: rgba(128, 176, 155, 0.14);
+      --gold: #D4AF62;
+      --gold-text: #E2C176;
+      --gold-light: #8C7034;
+      --gold-tint: rgba(212, 175, 98, 0.16);
+      --gold-border: rgba(212, 175, 98, 0.40);
+      --ink: #E5ECE8;
+      --muted: #98A9A0;
+      --border: rgba(155, 194, 177, 0.14);
+      --border-strong: rgba(155, 194, 177, 0.28);
+      --ring-track: rgba(155, 194, 177, 0.16);
+      --ring-done-fill: rgba(212, 175, 98, 0.14);
+      --virtue-bg: rgba(128, 176, 155, 0.08);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.24);
+      --btn-sec-bg: #24342D;
+      --btn-sec-ink: #E5ECE8;
+      --ok-bg: rgba(58, 166, 108, 0.14);
+      --ok-border: rgba(58, 166, 108, 0.34);
+      --ok-text: #8AD7AD;
+      --warn-bg: rgba(212, 175, 98, 0.15);
+      --warn-border: rgba(212, 175, 98, 0.34);
+      --warn-text: #EAC97E;
+      --danger-bg: rgba(214, 96, 93, 0.16);
+      --danger-border: rgba(214, 96, 93, 0.36);
+      --danger-text: #F2A6A4;
+      --overlay-bg: rgba(0, 0, 0, 0.62);
+      --toast-bg: #2B4539;
+      --toast-ink: #F5F2EB;
+      --prayer-grad-a: #21372D;
+      --prayer-grad-b: #16241E;
+      --prayer-ink: #F2F6F3;
+      --prayer-muted: rgba(229, 236, 232, 0.72);
+      --prayer-chip-bg: rgba(255, 255, 255, 0.06);
+      --prayer-chip-active: rgba(212, 175, 98, 0.20);
+      --prayer-chip-border: rgba(212, 175, 98, 0.55);
+      --status-ok: #46B378;
+    }
+
+    [data-theme="amoled"] {
+      --bg-top: #070A08;
+      --cream: #000000;
+      --cream-deep: #000000;
+      --card: #0D1210;
+      --surface-soft: #151C19;
+      --surface-focus: #1B2420;
+      --sage-dark: #F2F6F3;
+      --sage: #86B8A2;
+      --sage-btn: #2F5A48;
+      --sage-btn-ink: #F7F5EF;
+      --sage-soft: #9BC2B1;
+      --sage-tint: rgba(134, 184, 162, 0.13);
+      --gold: #D6B265;
+      --gold-text: #E6C77E;
+      --gold-light: #8C7034;
+      --gold-tint: rgba(214, 178, 101, 0.15);
+      --gold-border: rgba(214, 178, 101, 0.42);
+      --ink: #EDF2EF;
+      --muted: #93A49B;
+      --border: rgba(134, 184, 162, 0.16);
+      --border-strong: rgba(134, 184, 162, 0.30);
+      --ring-track: rgba(134, 184, 162, 0.16);
+      --ring-done-fill: rgba(214, 178, 101, 0.14);
+      --virtue-bg: rgba(134, 184, 162, 0.07);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --btn-sec-bg: #1B2420;
+      --btn-sec-ink: #EDF2EF;
+      --ok-bg: rgba(58, 166, 108, 0.14);
+      --ok-border: rgba(58, 166, 108, 0.34);
+      --ok-text: #8AD7AD;
+      --warn-bg: rgba(214, 178, 101, 0.14);
+      --warn-border: rgba(214, 178, 101, 0.34);
+      --warn-text: #EAC97E;
+      --danger-bg: rgba(214, 96, 93, 0.15);
+      --danger-border: rgba(214, 96, 93, 0.35);
+      --danger-text: #F2A6A4;
+      --overlay-bg: rgba(0, 0, 0, 0.78);
+      --toast-bg: #1F352C;
+      --toast-ink: #F5F2EB;
+      --prayer-grad-a: #121D18;
+      --prayer-grad-b: #080C0A;
+      --prayer-ink: #F2F6F3;
+      --prayer-muted: rgba(237, 242, 239, 0.68);
+      --prayer-chip-bg: rgba(255, 255, 255, 0.05);
+      --prayer-chip-active: rgba(214, 178, 101, 0.18);
+      --prayer-chip-border: rgba(214, 178, 101, 0.56);
+      --status-ok: #46B378;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #FBF8F2 0%, var(--cream) 55%, var(--cream-deep) 100%);
+      margin: 0; padding: 0; min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--cream) 55%, var(--cream-deep) 100%);
       color: var(--ink);
       font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
+      display: flex; flex-direction: column; min-height: 100dvh;
       padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
     }
 
-    .app {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 14px;
-    }
+    .app { width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; flex: 1; gap: 14px; }
 
     /* Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 2px;
-    }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 44px; height: 44px; border-radius: 14px; overflow: hidden; flex-shrink: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
+    .brand-text h1 { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.1; color: var(--sage-dark); letter-spacing: 0.01em; }
+    .brand-text span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(31, 52, 43, 0.18);
-    }
-
-    .brand-mark svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 1.38rem;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--sage-dark);
-      letter-spacing: 0.01em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-btn {
-      position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--sage);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: relative; width: 39px; height: 39px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); color: var(--sage);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-
-    .icon-btn:hover {
-      background: var(--sage-tint);
-      border-color: rgba(47, 79, 66, 0.25);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
+    .icon-btn:hover { background: var(--sage-tint); border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(0.94); }
 
     .status-dot {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 1.5px solid var(--card);
-      display: none;
+      position: absolute; top: 7px; left: 7px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); border: 1.5px solid var(--card); display: none;
     }
+    .status-dot.active { display: block; background: var(--status-ok); }
 
-    .status-dot.active {
-      display: block;
-      background: #2E8B57;
+    /* Prayer Countdown & Hijri Card */
+    .prayer-card {
+      background: linear-gradient(145deg, var(--prayer-grad-a) 0%, var(--prayer-grad-b) 100%);
+      color: var(--prayer-ink);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 15px 16px 13px;
+      display: flex; flex-direction: column; gap: 11px;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
     }
+    .prayer-card::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.7;
+    }
+    .prayer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prayer-next-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .prayer-eyebrow { font-size: 0.74rem; color: var(--prayer-muted); }
+    .prayer-next-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .prayer-next-name { font-size: 1.4rem; font-weight: 700; line-height: 1.15; color: var(--prayer-ink); }
+    .prayer-next-time { font-size: 0.88rem; color: #E8D5A8; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .prayer-countdown-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .prayer-countdown {
+      font-size: 1.32rem; font-weight: 700; color: #E8D5A8;
+      font-variant-numeric: tabular-nums; letter-spacing: 0.03em; line-height: 1.1;
+    }
+    .prayer-loc-btn {
+      border: none; background: rgba(255, 255, 255, 0.08); color: var(--prayer-muted);
+      font-family: inherit; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .prayer-loc-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--prayer-ink); }
+    .prayer-dates {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem; color: var(--prayer-muted);
+    }
+    .hijri-date { color: var(--prayer-ink); font-weight: 500; }
+    .prayer-times-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .pt-chip {
+      background: var(--prayer-chip-bg); border: 1px solid transparent; border-radius: 11px;
+      padding: 6px 2px; text-align: center; display: flex; flex-direction: column; gap: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .pt-chip.next { background: var(--prayer-chip-active); border-color: var(--prayer-chip-border); }
+    .pt-name { font-size: 0.68rem; color: var(--prayer-muted); }
+    .pt-chip.next .pt-name { color: #F2DEC0; font-weight: 700; }
+    .pt-time { font-size: 0.72rem; font-weight: 700; color: var(--prayer-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Daily Streak Card */
+    .streak-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .streak-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .streak-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--gold-tint); color: var(--gold-text);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .streak-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .streak-count { font-size: 0.96rem; font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; }
+    .streak-best { font-size: 0.74rem; color: var(--muted); }
+    .streak-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .s-pill {
+      font-size: 0.72rem; font-weight: 500; padding: 4px 9px; border-radius: 99px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .s-pill.done { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
 
     /* Progress Bar */
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 2px;
-    }
-
-    .progress-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .progress-meta strong {
-      color: var(--sage);
-      font-weight: 700;
-    }
-
-    .progress-track {
-      height: 6px;
-      background: rgba(47, 79, 66, 0.1);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--sage) 0%, var(--gold) 100%);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .progress-wrap { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+    .progress-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; color: var(--muted); }
+    .progress-meta strong { color: var(--sage); font-weight: 700; }
+    .progress-track { height: 6px; background: var(--ring-track); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--sage-btn) 0%, var(--gold) 100%); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Main Card */
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
+    .stage { flex: 1; display: flex; flex-direction: column; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
-      flex: 1;
-      min-height: 410px;
-      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 22px 20px 20px;
+      display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden;
+      flex: 1; min-height: 410px;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     }
-
     .card::before {
-      content: '';
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.65;
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.65;
     }
+    .card.slide-out-left { opacity: 0; transform: translateX(-18px); }
+    .card.slide-out-right { opacity: 0; transform: translateX(18px); }
 
-    .card.slide-out-left {
-      opacity: 0;
-      transform: translateX(-18px);
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pill-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-tools { display: flex; align-items: center; gap: 5px; }
+    .pill { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--gold-tint); color: var(--gold-text); }
+    .pill.period { background: var(--sage-tint); color: var(--sage); }
+
+    .toggle-en, .mini-tool-btn {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.75rem; padding: 4px 9px; border-radius: 99px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
+    .mini-tool-btn { font-weight: 700; min-width: 30px; }
+    .mini-tool-btn:active, .toggle-en:active { background: var(--sage-tint); }
+    .toggle-en.active { background: var(--sage-tint); color: var(--sage); border-color: var(--border-strong); font-weight: 700; }
 
-    .card.slide-out-right {
-      opacity: 0;
-      transform: translateX(18px);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: var(--gold-tint);
-      color: #8E6A20;
-    }
-
-    .pill.period {
-      background: var(--sage-tint);
-      color: var(--sage);
-    }
-
-    .toggle-en {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-
-    .toggle-en.active {
-      background: var(--sage-tint);
-      color: var(--sage);
-      border-color: rgba(47, 79, 66, 0.25);
-      font-weight: 700;
-    }
-
-    .dhikr-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--sage-dark);
-      text-align: center;
-    }
-
-    .dhikr-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 0;
-    }
-
-    .bismillah {
-      font-family: 'Amiri', Georgia, serif;
-      font-size: 1.15rem;
-      color: var(--gold);
-      text-align: center;
-      line-height: 1.8;
-    }
-
+    .dhikr-title { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--sage-dark); text-align: center; }
+    .dhikr-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 4px 0; }
+    .bismillah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.15rem * var(--dhikr-scale)); color: var(--gold); text-align: center; line-height: 1.85; }
     .arabic-text {
       font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
-      font-size: clamp(1.38rem, 4.4vw, 1.82rem);
-      line-height: 2.15;
-      color: var(--ink);
-      text-align: center;
-      margin: 0;
-      max-width: 100%;
+      font-size: calc(clamp(1.38rem, 4.4vw, 1.82rem) * var(--dhikr-scale));
+      line-height: 2.18; color: var(--ink); text-align: center; margin: 0; max-width: 100%;
     }
-
-    .arabic-text.compact {
-      font-size: clamp(1.2rem, 3.6vw, 1.48rem);
-      line-height: 2.02;
-    }
+    .arabic-text.compact { font-size: calc(clamp(1.2rem, 3.6vw, 1.48rem) * var(--dhikr-scale)); line-height: 2.06; }
 
     .en-box {
-      width: 100%;
-      margin-top: 8px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      direction: ltr;
-      text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      color: var(--muted);
+      width: 100%; margin-top: 8px; padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      direction: ltr; text-align: left; font-size: 0.85rem; line-height: 1.55; color: var(--muted);
     }
+    .en-box .translit { font-style: italic; color: var(--sage); margin-bottom: 4px; }
 
-    .en-box .translit {
-      font-style: italic;
-      color: var(--sage);
-      margin-bottom: 4px;
-    }
+    .virtue { font-size: 0.82rem; line-height: 1.55; color: var(--muted); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; margin: 0; }
 
-    .virtue {
-      font-size: 0.82rem;
-      line-height: 1.55;
-      color: var(--muted);
-      text-align: center;
-      background: rgba(47, 79, 66, 0.045);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin: 0;
-    }
-
-    /* Counter Circle */
-    .counter-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding-top: 2px;
-    }
-
+    /* Counter Circle + Tap Pulse */
+    .counter-area { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 2px; }
     .counter-btn {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: transform 0.1s ease;
+      position: relative; width: 112px; height: 112px; border: none; background: transparent;
+      cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+      user-select: none; touch-action: manipulation; transition: transform 0.1s ease;
+    }
+    .counter-btn:active { transform: scale(0.92); }
+    .tap-ripple-host::after {
+      content: ''; position: absolute; inset: 4px; border-radius: 50%;
+      border: 2.5px solid var(--sage); opacity: 0; pointer-events: none; transform: scale(0.94);
+    }
+    .tap-ripple-host.tap-pulse::after { animation: tapRingPulse 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tap-ripple-host.tap-pulse-done::after { border-color: var(--gold); animation: tapRingDone 0.56s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes tapRingPulse {
+      0% { opacity: 0.65; transform: scale(0.94); }
+      100% { opacity: 0; transform: scale(1.28); }
+    }
+    @keyframes tapRingDone {
+      0% { opacity: 0.9; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(1.4); }
     }
 
-    .counter-btn:active {
-      transform: scale(0.92);
-    }
+    .counter-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: var(--surface-soft); stroke: var(--ring-track); stroke-width: 6; transition: fill 0.25s ease; }
+    .ring-fg { fill: none; stroke: var(--sage); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.25s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease; }
+    .counter-btn.done .ring-fg { stroke: var(--gold); }
+    .counter-btn.done .ring-bg { fill: var(--ring-done-fill); }
 
-    .counter-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg {
-      fill: var(--cream);
-      stroke: rgba(47, 79, 66, 0.12);
-      stroke-width: 6;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: var(--sage);
-      stroke-width: 6;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.25s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
-    }
-
-    .counter-btn.done .ring-fg {
-      stroke: var(--gold);
-    }
-
-    .counter-btn.done .ring-bg {
-      fill: rgba(212, 175, 98, 0.12);
-    }
-
-    .counter-label {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.1;
-    }
-
-    .counter-num {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--sage-dark);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .counter-target {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .counter-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .counter-label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+    .counter-num { font-size: 1.65rem; font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; }
+    .counter-target { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .counter-hint { font-size: 0.76rem; color: var(--muted); text-align: center; }
 
     /* Footer Navigation */
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 2px 0;
-    }
-
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0; }
     .nav-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--sage-dark);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(31, 52, 43, 0.04);
-      transition: background 0.15s ease, transform 0.12s ease;
+      flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--sage-dark);
+      font-family: inherit; font-size: 0.94rem; font-weight: 700; padding: 12px 14px; border-radius: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: var(--shadow-sm); transition: background 0.15s ease, transform 0.12s ease;
     }
-
-    .nav-btn.primary {
-      background: var(--sage);
-      color: #FFFDF9;
-      border-color: var(--sage);
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .nav-btn:not(:disabled):active {
-      transform: scale(0.97);
-    }
-
-    .nav-index {
-      min-width: 72px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
+    .nav-btn.primary { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn:not(:disabled):active { transform: scale(0.97); }
+    .nav-index { min-width: 72px; text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     /* Completion Card */
-    .done-screen {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 14px;
-      padding: 28px 18px;
-    }
-
+    .done-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 28px 18px; }
     .done-icon {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sage) 0%, #3F6857 100%);
-      color: #F7F3EB;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 26px rgba(47, 79, 66, 0.25);
+      width: 78px; height: 78px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--prayer-grad-a) 0%, var(--prayer-grad-b) 100%);
+      color: #F7F3EB; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
-
-    .done-screen h2 {
-      margin: 0;
-      font-family: 'Amiri', serif;
-      font-size: 1.9rem;
-      color: var(--sage-dark);
-    }
-
-    .done-screen p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.7;
-      max-width: 380px;
-    }
-
-    .done-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 8px;
-    }
+    .done-screen h2 { margin: 0; font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--sage-dark); }
+    .done-screen p { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.7; max-width: 380px; }
+    .done-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 
     .btn {
-      border: none;
-      border-radius: 13px;
-      padding: 11px 18px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      border: none; border-radius: 13px; padding: 11px 18px; font-family: inherit; font-size: 0.92rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--sage);
-      color: #FFFDF9;
-    }
-
-    .btn-secondary {
-      background: var(--cream-deep);
-      color: var(--sage-dark);
-    }
-
-    .btn-danger {
-      background: rgba(169, 68, 66, 0.1);
-      color: #8F3230;
-    }
+    .btn-primary { background: var(--sage-btn); color: var(--sage-btn-ink); }
+    .btn-secondary { background: var(--btn-sec-bg); color: var(--btn-sec-ink); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); }
 
     /* Modals / Bottom Sheets */
     .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 38, 32, 0.42);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 12px;
+      position: fixed; inset: 0; background: var(--overlay-bg); backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50; padding: 12px;
     }
-
-    .overlay.open {
-      display: flex;
-    }
-
-    @media (min-width: 640px) {
-      .overlay {
-        align-items: center;
-      }
-    }
+    .overlay.open { display: flex; }
+    @media (min-width: 640px) { .overlay { align-items: center; } }
 
     .sheet {
-      width: 100%;
-      max-width: 500px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      background: var(--card);
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      padding: 20px 18px 22px;
-      box-shadow: 0 24px 54px rgba(17, 30, 24, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 500px; max-height: 86dvh; overflow-y: auto;
+      background: var(--card); border-radius: 24px; border: 1px solid var(--border);
+      padding: 20px 18px 22px; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sheet-head h3 { margin: 0; font-size: 1.12rem; color: var(--sage-dark); }
+    .setting-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+
+    /* Theme Grid */
+    .theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .theme-chip {
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--muted);
+      border-radius: 13px; padding: 9px 4px; font-family: inherit; font-size: 0.74rem; font-weight: 500;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .theme-chip.active { border-color: var(--gold); background: var(--gold-tint); color: var(--sage-dark); font-weight: 700; }
+    .theme-swatch {
+      width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(128, 128, 128, 0.35); display: block;
+    }
+    .sw-auto { background: linear-gradient(135deg, #F7F3EB 50%, #111916 50%); }
+    .sw-light { background: #F7F3EB; }
+    .sw-mid { background: #CFC6B6; }
+    .sw-dark { background: #18231E; }
+    .sw-amoled { background: #000000; }
+
+    /* Font Controls in Appearance Sheet */
+    .font-ctrl-box {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .font-ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .font-step-group { display: flex; align-items: center; gap: 8px; }
+    .font-step-btn {
+      width: 40px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--sage-dark); font-family: inherit; font-size: 0.92rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .font-step-btn:active { transform: scale(0.94); }
+    .font-scale-val { min-width: 48px; text-align: center; font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    .font-preview {
+      font-family: 'Amiri', Georgia, serif; text-align: center; color: var(--ink);
+      font-size: calc(1.3rem * var(--dhikr-scale)); line-height: 2; padding: 6px 4px 2px;
+      border-top: 1px solid var(--border);
     }
 
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .pref-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface-soft); cursor: pointer;
     }
+    .pref-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--sage-btn); cursor: pointer; flex-shrink: 0; }
+    .pref-title { font-weight: 700; color: var(--sage-dark); font-size: 0.9rem; }
+    .pref-sub { font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
 
-    .sheet-head h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      color: var(--sage-dark);
-    }
+    .status-box { padding: 12px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.6; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); }
+    .status-box.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .status-box.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
 
-    .status-box {
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
+    .preview-grid { display: grid; gap: 8px; }
+    .notif-preview { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+    .notif-preview img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+    .notif-preview strong { display: block; font-size: 0.88rem; color: var(--sage-dark); }
+    .notif-preview span { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
 
-    .status-box.ok {
-      background: rgba(46, 139, 87, 0.08);
-      border-color: rgba(46, 139, 87, 0.24);
-      color: #1F5B39;
-    }
+    .lang-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-soft); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .lang-switch button { border: none; background: transparent; padding: 8px; border-radius: 9px; font-family: inherit; font-size: 0.86rem; font-weight: 500; color: var(--muted); cursor: pointer; }
+    .lang-switch button.active { background: var(--sage-btn); color: var(--sage-btn-ink); font-weight: 700; }
 
-    .status-box.warn {
-      background: var(--gold-tint);
-      border-color: rgba(198, 155, 70, 0.34);
-      color: #705212;
-    }
-
-    .preview-grid {
-      display: grid;
-      gap: 8px;
-    }
-
-    .notif-preview {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .notif-preview img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      flex-shrink: 0;
-    }
-
-    .notif-preview strong {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--sage-dark);
-    }
-
-    .notif-preview span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .lang-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--cream);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .lang-switch button {
-      border: none;
-      background: transparent;
-      padding: 8px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .lang-switch button.active {
-      background: var(--sage);
-      color: #FFFDF9;
-      font-weight: 700;
-    }
-
-    .sheet-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .dhikr-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+    .dhikr-list { display: flex; flex-direction: column; gap: 6px; }
     .list-item {
-      border: 1px solid var(--border);
-      background: var(--cream);
-      border-radius: 13px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: right;
-      color: var(--ink);
+      border: 1px solid var(--border); background: var(--surface-soft); border-radius: 13px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; font-family: inherit; text-align: right; color: var(--ink);
     }
-
-    .list-item.current {
-      border-color: var(--sage);
-      background: var(--sage-tint);
-    }
-
-    .list-item.completed .list-title {
-      color: var(--sage);
-    }
+    .list-item.current { border-color: var(--sage); background: var(--sage-tint); }
+    .list-item.completed .list-title { color: var(--sage); }
 
     .toast {
-      position: fixed;
-      bottom: max(22px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--sage-dark);
-      color: #FFFDF9;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 80;
-      max-width: calc(100vw - 32px);
-      text-align: center;
+      position: fixed; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(20px); background: var(--toast-bg); color: var(--toast-ink);
+      padding: 10px 16px; border-radius: 12px; font-size: 0.86rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 80; max-width: calc(100vw - 32px); text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Free General-Purpose Counter */
-    .free-card {
-      gap: 18px;
-      justify-content: space-between;
-    }
-
-    .free-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .free-card { gap: 18px; justify-content: space-between; }
+    .free-top { display: flex; align-items: center; gap: 8px; }
     .free-label-input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--sage-dark);
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 13px;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--sage-dark); font-family: inherit; font-size: 0.96rem; font-weight: 700;
+      padding: 10px 14px; border-radius: 13px; outline: none; transition: border-color 0.15s ease, background 0.15s ease;
     }
-
-    .free-label-input::placeholder {
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .free-label-input:focus {
-      border-color: var(--sage);
-      background: #FFFDF9;
-    }
+    .free-label-input::placeholder { color: var(--muted); font-weight: 400; }
+    .free-label-input:focus { border-color: var(--sage); background: var(--surface-focus); }
 
     .free-manage-btn {
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--sage);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--sage);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 10px 12px; border-radius: 13px;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
+    .free-manage-btn:hover { background: var(--sage-tint); border-color: var(--border-strong); }
 
-    .free-manage-btn:hover {
-      background: var(--sage-tint);
-      border-color: rgba(47, 79, 66, 0.25);
-    }
-
-    .target-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .target-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
     .target-chip {
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 500; padding: 6px 12px; border-radius: 99px;
+      cursor: pointer; font-variant-numeric: tabular-nums;
     }
+    .target-chip.active { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); font-weight: 700; }
 
-    .target-chip.active {
-      background: var(--sage);
-      color: #FFFDF9;
-      border-color: var(--sage);
-      font-weight: 700;
-    }
-
-    .custom-target-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: -6px;
-    }
-
+    .custom-target-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: -6px; }
     .custom-target-input {
-      width: 110px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--sage-dark);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 6px 10px;
-      border-radius: 11px;
-      outline: none;
-      font-variant-numeric: tabular-nums;
+      width: 110px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--sage-dark);
+      font-family: inherit; font-size: 0.9rem; font-weight: 700; text-align: center; padding: 6px 10px;
+      border-radius: 11px; outline: none; font-variant-numeric: tabular-nums;
     }
+    .custom-target-input:focus { border-color: var(--sage); background: var(--surface-focus); }
 
-    .custom-target-input:focus {
-      border-color: var(--sage);
-      background: #FFFDF9;
-    }
-
-    .free-tap-zone {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 6px 0;
-    }
-
+    .free-tap-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 6px 0; }
     .free-tap-btn {
-      position: relative;
-      width: clamp(180px, 50vw, 224px);
-      height: clamp(180px, 50vw, 224px);
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      touch-action: manipulation;
+      position: relative; width: clamp(180px, 50vw, 224px); height: clamp(180px, 50vw, 224px);
+      border: none; background: transparent; cursor: pointer; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center; user-select: none; touch-action: manipulation;
       transition: transform 0.1s ease;
     }
+    .free-tap-btn:active { transform: scale(0.94); }
+    .free-tap-btn.pulse { animation: freePulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes freePulse { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
 
-    .free-tap-btn:active {
-      transform: scale(0.94);
-    }
+    .free-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .free-ring-bg { fill: var(--surface-soft); stroke: var(--ring-track); stroke-width: 8; transition: fill 0.25s ease; }
+    .free-ring-fg { fill: none; stroke: var(--sage); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.22s ease; }
+    .free-tap-btn.goal-hit .free-ring-fg { stroke: var(--gold); }
+    .free-tap-btn.goal-hit .free-ring-bg { fill: var(--ring-done-fill); }
 
-    .free-tap-btn.pulse {
-      animation: freePulse 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .free-tap-label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 18px; line-height: 1.05; }
+    .free-num { font-size: clamp(2.8rem, 11vw, 3.85rem); font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; transition: font-size 0.15s ease; }
+    .free-num.medium { font-size: clamp(2.15rem, 8.2vw, 2.9rem); }
+    .free-num.small { font-size: clamp(1.65rem, 6.2vw, 2.2rem); }
+    .free-sub { font-size: 0.84rem; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .free-tap-btn.goal-hit .free-sub { color: var(--gold-text); font-weight: 700; }
 
-    @keyframes freePulse {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.04); }
-      100% { transform: scale(1); }
-    }
-
-    .free-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .free-ring-bg {
-      fill: var(--cream);
-      stroke: rgba(47, 79, 66, 0.12);
-      stroke-width: 8;
-      transition: fill 0.25s ease;
-    }
-
-    .free-ring-fg {
-      fill: none;
-      stroke: var(--sage);
-      stroke-width: 8;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.22s ease;
-    }
-
-    .free-tap-btn.goal-hit .free-ring-fg {
-      stroke: var(--gold);
-    }
-
-    .free-tap-btn.goal-hit .free-ring-bg {
-      fill: rgba(212, 175, 98, 0.13);
-    }
-
-    .free-tap-label {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 0 18px;
-      line-height: 1.05;
-    }
-
-    .free-num {
-      font-size: clamp(2.8rem, 11vw, 3.85rem);
-      font-weight: 700;
-      color: var(--sage-dark);
-      font-variant-numeric: tabular-nums;
-      transition: font-size 0.15s ease;
-    }
-
-    .free-num.medium {
-      font-size: clamp(2.15rem, 8.2vw, 2.9rem);
-    }
-
-    .free-num.small {
-      font-size: clamp(1.65rem, 6.2vw, 2.2rem);
-    }
-
-    .free-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .free-tap-btn.goal-hit .free-sub {
-      color: #8E6A20;
-      font-weight: 700;
-    }
-
-    .free-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 2px;
-    }
-
+    .free-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 2px; }
     .free-ctrl-btn {
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--sage-dark);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--sage-dark);
+      font-family: inherit; font-size: 0.94rem; font-weight: 700; padding: 12px 14px; border-radius: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .free-ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+    .free-ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .free-ctrl-btn.confirm-reset { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
 
-    .free-ctrl-btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    .saved-counter-row { border: 1px solid var(--border); background: var(--surface-soft); border-radius: 13px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .saved-counter-row.current { border-color: var(--sage); background: var(--sage-tint); }
+    .saved-counter-select { flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink); font-family: inherit; text-align: right; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .saved-counter-name { font-weight: 700; font-size: 0.94rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .saved-counter-val { font-size: 0.82rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .saved-counter-del { border: none; background: var(--danger-bg); color: var(--danger-text); width: 30px; height: 30px; border-radius: 9px; cursor: pointer; font-size: 0.85rem; flex-shrink: 0; }
 
-    .free-ctrl-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .free-ctrl-btn.confirm-reset {
-      background: rgba(169, 68, 66, 0.12);
-      border-color: rgba(169, 68, 66, 0.3);
-      color: #8F3230;
-    }
-
-    .saved-counter-row {
-      border: 1px solid var(--border);
-      background: var(--cream);
-      border-radius: 13px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .saved-counter-row.current {
-      border-color: var(--sage);
-      background: var(--sage-tint);
-    }
-
-    .saved-counter-select {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      text-align: right;
-      cursor: pointer;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .saved-counter-name {
-      font-weight: 700;
-      font-size: 0.94rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .saved-counter-val {
-      font-size: 0.82rem;
-      color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .saved-counter-del {
-      border: none;
-      background: rgba(169, 68, 66, 0.1);
-      color: #8F3230;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    /* Back bar inside a category */
-    .sub-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 2px 0;
-    }
-
+    /* Sub-header & Home Menu */
+    .sub-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0; }
     .back-home-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--sage-dark);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 10px rgba(31, 52, 43, 0.04);
-      transition: background 0.15s ease, transform 0.12s ease;
+      border: 1px solid var(--border); background: var(--card); color: var(--sage-dark);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 13px; border-radius: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
     }
-
     .back-home-btn:active { transform: scale(0.96); }
+    .active-cat-title { font-size: 1rem; font-weight: 700; color: var(--sage-dark); }
 
-    .active-cat-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--sage-dark);
-    }
-
-    /* Main Menu & Per-Zikr Widgets */
-    .menu-view {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 6px;
-    }
-
-    .menu-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      color: var(--muted);
-      padding: 0 4px;
-    }
-
-    .menu-caption strong {
-      color: var(--sage-dark);
-      font-size: 0.92rem;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .menu-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    .menu-view { display: flex; flex-direction: column; gap: 12px; padding-bottom: 6px; }
+    .menu-caption { display: flex; align-items: center; justify-content: space-between; font-size: 0.84rem; color: var(--muted); padding: 2px 4px 0; }
+    .menu-caption strong { color: var(--sage-dark); font-size: 0.92rem; }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
 
     .menu-widget {
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 18px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: right;
-      box-shadow: 0 6px 18px rgba(31, 52, 43, 0.05);
+      border: 1px solid var(--border); background: var(--card); border-radius: 18px;
+      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; font-family: inherit; text-align: right; box-shadow: var(--shadow-sm);
       transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+    .menu-widget:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .menu-widget:active { transform: scale(0.97); }
+    .menu-widget.is-done { border-color: var(--gold-border); background: linear-gradient(135deg, var(--card) 0%, var(--gold-tint) 100%); }
 
-    .menu-widget:hover {
-      border-color: rgba(47, 79, 66, 0.28);
-      box-shadow: 0 10px 24px rgba(31, 52, 43, 0.08);
-    }
+    .widget-main { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .widget-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--sage-tint); color: var(--sage); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .menu-widget.is-done .widget-icon { background: var(--gold-tint); color: var(--gold-text); }
+    .widget-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .widget-title { font-size: 0.96rem; font-weight: 700; color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .widget-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .menu-widget:active {
-      transform: scale(0.97);
-    }
+    /* Circular Mini Progress Widgets */
+    .mini-widget { position: relative; width: 46px; height: 46px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .mini-widget.sm { width: 42px; height: 42px; }
+    .mini-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .mini-ring-bg { fill: var(--surface-soft); stroke: var(--ring-track); stroke-width: 3.5; }
+    .mini-ring-fg { fill: none; stroke: var(--sage); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease; }
+    .is-done .mini-ring-fg, .completed .mini-ring-fg { stroke: var(--gold); }
+    .is-done .mini-ring-bg, .completed .mini-ring-bg { fill: var(--ring-done-fill); }
+    .mini-val { position: relative; font-size: 0.66rem; font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; line-height: 1; }
+    .mini-val.long { font-size: 0.56rem; }
+    .is-done .mini-val, .completed .mini-val { color: var(--gold-text); font-size: 0.85rem; }
 
-    .menu-widget.is-done {
-      border-color: rgba(198, 155, 70, 0.48);
-      background: linear-gradient(135deg, #FFFDF9 0%, rgba(232, 213, 168, 0.16) 100%);
-    }
-
-    .widget-main {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .widget-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--sage-tint);
-      color: var(--sage);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .menu-widget.is-done .widget-icon {
-      background: var(--gold-tint);
-      color: #8E6A20;
-    }
-
-    .widget-text {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .widget-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--sage-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .widget-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Circular progress widget beside the name */
-    .mini-widget {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mini-widget.sm {
-      width: 42px;
-      height: 42px;
-    }
-
-    .mini-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .mini-ring-bg {
-      fill: var(--cream);
-      stroke: rgba(47, 79, 66, 0.14);
-      stroke-width: 3.5;
-    }
-
-    .mini-ring-fg {
-      fill: none;
-      stroke: var(--sage);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;
-    }
-
-    .is-done .mini-ring-fg,
-    .completed .mini-ring-fg {
-      stroke: var(--gold);
-    }
-
-    .is-done .mini-ring-bg,
-    .completed .mini-ring-bg {
-      fill: rgba(212, 175, 98, 0.14);
-    }
-
-    .mini-val {
-      position: relative;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--sage-dark);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .mini-val.long {
-      font-size: 0.56rem;
-    }
-
-    .is-done .mini-val,
-    .completed .mini-val {
-      color: #8E6A20;
-      font-size: 0.85rem;
-    }
-
-    .list-item-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .list-title {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
+    .list-item-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .list-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1383,6 +768,9 @@
         <button class="icon-btn" id="resetBtn" title="إعادة البدء" aria-label="إعادة البدء">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
+        <button class="icon-btn" id="openAppearanceBtn" title="المظهر والقراءة" aria-label="المظهر والقراءة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
         <button class="icon-btn" id="openNotifBtn" title="التنبيهات اليومية" aria-label="التنبيهات اليومية">
           <span class="status-dot" id="notifDot"></span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -1399,6 +787,46 @@
     </div>
 
     <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار">
+      <div class="prayer-card" id="prayerCard" aria-label="الصلاة القادمة والتاريخ الهجري">
+        <div class="prayer-top">
+          <div class="prayer-next-info">
+            <span class="prayer-eyebrow" id="prayerNextLabel">الصلاة القادمة</span>
+            <div class="prayer-next-row">
+              <strong class="prayer-next-name" id="prayerNextName">—</strong>
+              <span class="prayer-next-time" id="prayerNextTime"></span>
+            </div>
+          </div>
+          <div class="prayer-countdown-wrap">
+            <span class="prayer-countdown" id="prayerCountdown" dir="ltr">--:--:--</span>
+            <button type="button" class="prayer-loc-btn" id="prayerLocBtn" title="تغيير الموقع">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="prayerLocLabel">الإسكندرية</span>
+            </button>
+          </div>
+        </div>
+        <div class="prayer-dates">
+          <span class="hijri-date" id="hijriDateText">جاري تحميل التاريخ...</span>
+          <span id="gregDateText"></span>
+        </div>
+        <div class="prayer-times-strip" id="prayerTimesStrip"></div>
+      </div>
+
+      <div class="streak-card" id="streakCard" aria-label="سلسلة الأيام اليومية">
+        <div class="streak-main">
+          <span class="streak-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-3 5.5-3 9.5a4 4 0 0 0 8 0c0-2-1-3.5-2-5 0 1.5-1 2.5-2 2.5 0-2.5 1-4.5-1-7z"/><path d="M12 22a7 7 0 0 0 7-7c0-2.5-1.5-5-3-7"/></svg>
+          </span>
+          <div class="streak-text">
+            <span class="streak-count" id="streakCountText">0 يوم</span>
+            <span class="streak-best" id="streakBestText">أكمل الصباح أو المساء لبدء سلسلتك</span>
+          </div>
+        </div>
+        <div class="streak-badges">
+          <span class="s-pill" id="streakMorningChip">الصباح</span>
+          <span class="s-pill" id="streakEveningChip">المساء</span>
+        </div>
+      </div>
+
       <div class="menu-caption">
         <strong>الأقسام اليومية</strong>
         <span id="todayOverallText">0 مكتمل</span>
@@ -1423,7 +851,11 @@
             <span class="pill period" id="periodBadge">الصباح والمساء</span>
             <span class="pill" id="repeatBadge">مرة واحدة</span>
           </div>
-          <button class="toggle-en" id="toggleEnBtn" type="button">EN</button>
+          <div class="card-tools">
+            <button class="mini-tool-btn" id="cardFontDecBtn" type="button" title="تصغير الخط" aria-label="تصغير الخط">A−</button>
+            <button class="mini-tool-btn" id="cardFontIncBtn" type="button" title="تكبير الخط" aria-label="تكبير الخط">A+</button>
+            <button class="toggle-en" id="toggleEnBtn" type="button">EN</button>
+          </div>
         </div>
 
         <h2 class="dhikr-title" id="dhikrTitle">آية الكرسي</h2>
@@ -1440,7 +872,7 @@
         <p class="virtue" id="virtueText"></p>
 
         <div class="counter-area">
-          <button class="counter-btn" id="counterBtn" type="button" aria-label="تسجيل قراءة الذكر">
+          <button class="counter-btn tap-ripple-host" id="counterBtn" type="button" aria-label="تسجيل قراءة الذكر">
             <svg class="counter-ring" viewBox="0 0 112 112" aria-hidden="true">
               <circle class="ring-bg" cx="56" cy="56" r="49"></circle>
               <circle class="ring-fg" id="ringFg" cx="56" cy="56" r="49"></circle>
@@ -1491,7 +923,7 @@
         </div>
 
         <div class="free-tap-zone">
-          <button type="button" class="free-tap-btn" id="freeTapBtn" aria-label="زيادة العداد بمقدار واحد">
+          <button type="button" class="free-tap-btn tap-ripple-host" id="freeTapBtn" aria-label="زيادة العداد بمقدار واحد">
             <svg class="free-ring" viewBox="0 0 200 200" aria-hidden="true">
               <circle class="free-ring-bg" cx="100" cy="100" r="88"></circle>
               <circle class="free-ring-fg" id="freeRingFg" cx="100" cy="100" r="88"></circle>
@@ -1516,6 +948,60 @@
       <div class="nav-index" id="navIndex">1 / 24</div>
       <button class="nav-btn primary" id="nextBtn" type="button">التالي</button>
     </footer>
+  </div>
+
+  <!-- Appearance & Reading Modal -->
+  <div class="overlay" id="appearanceOverlay" role="dialog" aria-modal="true" aria-labelledby="appearanceHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="appearanceHeading">المظهر والقراءة</h3>
+        <button class="icon-btn" id="closeAppearanceBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div>
+        <div class="setting-label">المظهر</div>
+        <div class="theme-grid" role="group" aria-label="اختيار المظهر">
+          <button type="button" class="theme-chip" data-theme-choice="auto"><span class="theme-swatch sw-auto"></span>تلقائي</button>
+          <button type="button" class="theme-chip" data-theme-choice="light"><span class="theme-swatch sw-light"></span>فاتح</button>
+          <button type="button" class="theme-chip" data-theme-choice="mid"><span class="theme-swatch sw-mid"></span>وسط</button>
+          <button type="button" class="theme-chip" data-theme-choice="dark"><span class="theme-swatch sw-dark"></span>داكن</button>
+          <button type="button" class="theme-chip" data-theme-choice="amoled"><span class="theme-swatch sw-amoled"></span>أسود</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="setting-label">حجم خط الأذكار</div>
+        <div class="font-ctrl-box">
+          <div class="font-ctrl-row">
+            <div class="font-step-group">
+              <button type="button" class="font-step-btn" id="fontDecBtn" aria-label="تصغير الخط">A−</button>
+              <span class="font-scale-val" id="fontScaleLabel">100%</span>
+              <button type="button" class="font-step-btn" id="fontIncBtn" aria-label="تكبير الخط">A+</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="fontResetBtn" style="padding:7px 12px;font-size:0.8rem;border-radius:10px;">افتراضي</button>
+          </div>
+          <div class="font-preview">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="setting-label" style="margin-bottom:0;">التفاعل عند العد</div>
+        <label class="pref-row">
+          <div style="text-align:right;">
+            <div class="pref-title">نبض بصري عند الضغط</div>
+            <div class="pref-sub">حلقة خفيفة تظهر عند كل ضغطة (يعمل على iPhone)</div>
+          </div>
+          <input type="checkbox" id="tapPulseToggle">
+        </label>
+        <label class="pref-row">
+          <div style="text-align:right;">
+            <div class="pref-title">صوت نقرة خفيف</div>
+            <div class="pref-sub">نقرة هادئة عند العد ونغمة لطيفة عند اكتمال الذكر</div>
+          </div>
+          <input type="checkbox" id="tapSoundToggle">
+        </label>
+      </div>
+    </div>
   </div>
 
   <!-- Notifications Modal -->
@@ -1553,15 +1039,15 @@
         </div>
       </div>
 
-      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--cream);cursor:pointer;">
+      <label class="pref-row">
         <div style="text-align:right;">
-          <div style="font-weight:700;color:var(--sage-dark);font-size:0.9rem;">إشعارات مواقيت الصلاة</div>
-          <div style="font-size:0.78rem;color:var(--muted);line-height:1.45;">تنبيه تلقائي حسب موقعك (الفجر، الظهر، العصر، المغرب، العشاء)</div>
+          <div class="pref-title">إشعارات مواقيت الصلاة</div>
+          <div class="pref-sub">تنبيه تلقائي حسب موقعك (الفجر، الظهر، العصر، المغرب، العشاء)</div>
         </div>
-        <input type="checkbox" id="prayerNotifToggle" style="width:20px;height:20px;accent-color:var(--sage);cursor:pointer;flex-shrink:0;">
+        <input type="checkbox" id="prayerNotifToggle">
       </label>
 
-      <div id="locBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(47,79,66,0.04);font-size:0.8rem;color:var(--muted);">
+      <div id="locBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--virtue-bg);font-size:0.8rem;color:var(--muted);">
         <span id="locStatusText">الموقع: الإسكندرية (افتراضي)</span>
         <button type="button" id="requestLocBtn" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;border-radius:10px;white-space:nowrap;">تحديد موقعي</button>
       </div>
@@ -1601,300 +1087,35 @@
 
   <script>
     const ADHKAR_DATA = [
-      {
-        "id": 1,
-        "period": "both",
-        "title": "آية الكرسي",
-        "bismillah": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
-        "transliteration": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta'khudhuhu sinatun wa lā nawm...",
-        "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...",
-        "target": 1,
-        "virtue": "من قرأها حين يصبح أُجير من الجن حتى يمسي، ومن قرأها حين يمسي أُجير منهم حتى يصبح (البقرة: ٢٥٥)."
-      },
-      {
-        "id": 2,
-        "period": "both",
-        "title": "سورة الإخلاص",
-        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
-        "transliteration": "Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
-        "translation": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
-        "target": 3,
-        "virtue": "من قرأها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء."
-      },
-      {
-        "id": 3,
-        "period": "both",
-        "title": "سورة الفلق",
-        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-        "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
-        "transliteration": "Qul a'ūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-'uqad, wa min sharri ḥāsidin idhā ḥasad.",
-        "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.",
-        "target": 3,
-        "virtue": "تكفيك من كل سوء بإذن الله عند قراءتها ثلاث مرات صباحاً ومساءً."
-      },
-      {
-        "id": 4,
-        "period": "both",
-        "title": "سورة الناس",
-        "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-        "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
-        "transliteration": "Qul a'ūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
-        "translation": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.",
-        "target": 3,
-        "virtue": "حرز وحماية من الوساوس والشرور صباحاً ومساءً."
-      },
-      {
-        "id": 5,
-        "period": "morning",
-        "title": "أصبحنا وأصبح الملك لله",
-        "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
-        "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
-        "translation": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone without partner... My Lord, I ask You for the good of this day and the good of what follows it...",
-        "target": 1,
-        "virtue": "رواه مسلم — دعاء الاستفتاح الصباحي وطلب خير اليوم وبركته."
-      },
-      {
-        "id": 6,
-        "period": "evening",
-        "title": "أمسينا وأمسى الملك لله",
-        "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
-        "transliteration": "Amsaynā wa amsal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...",
-        "translation": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah... My Lord, I ask You for the good of this night and the good of what follows it...",
-        "target": 1,
-        "virtue": "رواه مسلم — دعاء المساء وطلب خير الليلة والحفظ من شرها."
-      },
-      {
-        "id": 7,
-        "period": "morning",
-        "title": "اللهم بك أصبحنا",
-        "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
-        "transliteration": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr.",
-        "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
-        "target": 1,
-        "virtue": "رواه الترمذي — تجديد التوكل على الله في بداية اليوم."
-      },
-      {
-        "id": 8,
-        "period": "evening",
-        "title": "اللهم بك أمسينا",
-        "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
-        "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūt, wa ilaykal-maṣīr.",
-        "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
-        "target": 1,
-        "virtue": "رواه الترمذي — تسليم الأمر لله عند دخول المساء."
-      },
-      {
-        "id": 9,
-        "period": "both",
-        "title": "سيد الاستغفار",
-        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
-        "transliteration": "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā 'abduk, wa anā 'alā 'ahdika wa wa'dika mastaṭa't...",
-        "translation": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... Forgive me, for none forgives sins except You.",
-        "target": 1,
-        "virtue": "رواه البخاري — من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة."
-      },
-      {
-        "id": 10,
-        "period": "morning",
-        "title": "اللهم إني أصبحت أشهدك",
-        "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
-        "transliteration": "Allāhumma innī aṣbaḥtu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
-        "translation": "O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, and Muhammad is Your servant and Messenger.",
-        "target": 4,
-        "virtue": "من قالها أربع مرات حين يصبح أعتقه الله من النار."
-      },
-      {
-        "id": 11,
-        "period": "evening",
-        "title": "اللهم إني أمسيت أشهدك",
-        "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
-        "transliteration": "Allāhumma innī amsaytu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...",
-        "translation": "O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone, and Muhammad is Your servant and Messenger.",
-        "target": 4,
-        "virtue": "من قالها أربع مرات حين يمسي أعتقه الله من النار."
-      },
-      {
-        "id": 12,
-        "period": "morning",
-        "title": "اللهم ما أصبح بي من نعمة",
-        "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
-        "transliteration": "Allāhumma mā aṣbaḥa bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
-        "translation": "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner; so to You is all praise and thanks.",
-        "target": 1,
-        "virtue": "من قالها حين يصبح فقد أدّى شكر يومه."
-      },
-      {
-        "id": 13,
-        "period": "evening",
-        "title": "اللهم ما أمسى بي من نعمة",
-        "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
-        "transliteration": "Allāhumma mā amsā bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
-        "translation": "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner; so to You is all praise and thanks.",
-        "target": 1,
-        "virtue": "من قالها حين يمسي فقد أدّى شكر ليلته."
-      },
-      {
-        "id": 14,
-        "period": "both",
-        "title": "اللهم عافني في بدني",
-        "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.",
-        "transliteration": "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā ant...",
-        "translation": "O Allah, grant me wellbeing in my body, my hearing, and my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
-        "target": 3,
-        "virtue": "رواه أبو داود — سؤال العافية في البدن والسمع والبصر."
-      },
-      {
-        "id": 15,
-        "period": "both",
-        "title": "حسبي الله لا إله إلا هو",
-        "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
-        "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa 'alayhi tawakkaltu wa huwa rabbul-'arshil-'aẓīm.",
-        "translation": "Allah is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.",
-        "target": 7,
-        "virtue": "من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه من أمر الدنيا والآخرة."
-      },
-      {
-        "id": 16,
-        "period": "both",
-        "title": "اللهم إني أسألك العفو والعافية",
-        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
-        "transliteration": "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah...",
-        "translation": "O Allah, I ask You for pardon and wellbeing in this world and the Hereafter, in my religion, my worldly affairs, my family, and my wealth. Conceal my faults, calm my fears, and protect me from every direction.",
-        "target": 1,
-        "virtue": "رواه أبو داود وابن ماجه — دعاء الحفظ الشامل من جميع الجهات."
-      },
-      {
-        "id": 17,
-        "period": "both",
-        "title": "اللهم عالم الغيب والشهادة",
-        "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
-        "transliteration": "Allāhumma 'ālimal-ghaybi wash-shahādati fāṭiras-samāwāti wal-arḍ...",
-        "translation": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I seek refuge in You from the evil of my own soul and from the evil and traps of Satan.",
-        "target": 1,
-        "virtue": "رواه الترمذي وأبو داود — استعاذة من شر النفس والشيطان."
-      },
-      {
-        "id": 18,
-        "period": "both",
-        "title": "بسم الله الذي لا يضر مع اسمه شيء",
-        "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
-        "transliteration": "Bismillāhilladhī lā yaḍurru ma'asmihi shay'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm.",
-        "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
-        "target": 3,
-        "virtue": "من قالها ثلاث مرات صباحاً ومساءً لم يضره شيء بإذن الله."
-      },
-      {
-        "id": 19,
-        "period": "both",
-        "title": "رضيت بالله رباً",
-        "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
-        "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-muḥammadin ṣallallāhu 'alayhi wa sallama nabiyyā.",
-        "translation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
-        "target": 3,
-        "virtue": "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
-      },
-      {
-        "id": 20,
-        "period": "both",
-        "title": "يا حي يا قيوم برحمتك أستغيث",
-        "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ.",
-        "transliteration": "Yā ḥayyu yā qayyūmu biraḥmatika astaghīth, aṣliḥ lī sha'nī kullah, wa lā takilnī ilā nafsī ṭarfata 'ayn.",
-        "translation": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Set right all my affairs and do not leave me to myself even for the blink of an eye.",
-        "target": 1,
-        "virtue": "دعاء جامع للتوفيق وإصلاح الشأن كله."
-      },
-      {
-        "id": 21,
-        "period": "morning",
-        "title": "أصبحنا على فطرة الإسلام",
-        "arabic": "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
-        "transliteration": "Aṣbaḥnā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
-        "translation": "We have reached the morning upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
-        "target": 1,
-        "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد صباحاً."
-      },
-      {
-        "id": 22,
-        "period": "evening",
-        "title": "أمسينا على فطرة الإسلام",
-        "arabic": "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
-        "transliteration": "Amsaynā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...",
-        "translation": "We have reached the evening upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.",
-        "target": 1,
-        "virtue": "رواه أحمد — تجديد العهد مع الفطرة والتوحيد مساءً."
-      },
-      {
-        "id": 23,
-        "period": "morning",
-        "title": "سبحان الله وبحمده عدد خلقه",
-        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
-        "transliteration": "Subḥānallāhi wa biḥamdihi, 'adada khalqihi, wa riḍā nafsihi, wa zinata 'arshihi, wa midāda kalimātih.",
-        "translation": "Glory be to Allah and praise be to Him, by the number of His creation, to the extent of His pleasure, by the weight of His Throne, and by the ink of His words.",
-        "target": 3,
-        "virtue": "رواه مسلم — من أعظم الذكر وأثقله أجراً في الصباح."
-      },
-      {
-        "id": 24,
-        "period": "morning",
-        "title": "اللهم إني أسألك علماً نافعاً",
-        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
-        "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā.",
-        "translation": "O Allah, I ask You for beneficial knowledge, pure provision, and accepted deeds.",
-        "target": 1,
-        "virtue": "رواه ابن ماجه — يقال صباحاً بعد صلاة الفجر."
-      },
-      {
-        "id": 25,
-        "period": "evening",
-        "title": "أعوذ بكلمات الله التامات",
-        "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
-        "transliteration": "A'ūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
-        "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
-        "target": 3,
-        "virtue": "رواه مسلم — حصن عظيم عند دخول المساء والليل."
-      },
-      {
-        "id": 26,
-        "period": "both",
-        "title": "سبحان الله وبحمده",
-        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
-        "transliteration": "Subḥānallāhi wa biḥamdih.",
-        "translation": "Glory be to Allah and praise be to Him.",
-        "target": 100,
-        "virtue": "رواه مسلم — حُطّت خطاياه وإن كانت مثل زبد البحر، ولم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به."
-      },
-      {
-        "id": 27,
-        "period": "both",
-        "title": "لا إله إلا الله وحده لا شريك له",
-        "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
-        "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qadīr.",
-        "translation": "None has the right to be worshipped except Allah alone, without partner. To Him belongs all sovereignty and praise, and He is over all things capable.",
-        "target": 10,
-        "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، ومئة مرة في الصباح حرزٌ من الشيطان طوال يومه."
-      },
-      {
-        "id": 28,
-        "period": "both",
-        "title": "الصلاة على النبي ﷺ",
-        "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.",
-        "transliteration": "Allāhumma ṣalli wa sallim 'alā nabiyyinā muḥammad.",
-        "translation": "O Allah, send peace and blessings upon our Prophet Muhammad.",
-        "target": 10,
-        "virtue": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة."
-      },
-      {
-        "id": 29,
-        "period": "both",
-        "title": "أستغفر الله وأتوب إليه",
-        "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
-        "transliteration": "Astaghfirullāha wa atūbu ilayh.",
-        "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
-        "target": 100,
-        "virtue": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم مئة مرة."
-      }
+      { id: 1, period: "both", title: "آية الكرسي", bismillah: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.", transliteration: "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta'khudhuhu sinatun wa lā nawm...", translation: "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...", target: 1, virtue: "من قرأها حين يصبح أُجير من الجن حتى يمسي، ومن قرأها حين يمسي أُجير منهم حتى يصبح (البقرة: ٢٥٥)." },
+      { id: 2, period: "both", title: "سورة الإخلاص", bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾", transliteration: "Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.", translation: "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.", target: 3, virtue: "من قرأها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء." },
+      { id: 3, period: "both", title: "سورة الفلق", bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", transliteration: "Qul a'ūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-'uqad, wa min sharri ḥāsidin idhā ḥasad.", translation: "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.", target: 3, virtue: "تكفيك من كل سوء بإذن الله عند قراءتها ثلاث مرات صباحاً ومساءً." },
+      { id: 4, period: "both", title: "سورة الناس", bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾", transliteration: "Qul a'ūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.", translation: "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.", target: 3, virtue: "حرز وحماية من الوساوس والشرور صباحاً ومساءً." },
+      { id: 5, period: "morning", title: "أصبحنا وأصبح الملك لله", arabic: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", transliteration: "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...", translation: "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone without partner... My Lord, I ask You for the good of this day and the good of what follows it...", target: 1, virtue: "رواه مسلم — دعاء الاستفتاح الصباحي وطلب خير اليوم وبركته." },
+      { id: 6, period: "evening", title: "أمسينا وأمسى الملك لله", arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", transliteration: "Amsaynā wa amsal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah...", translation: "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah... My Lord, I ask You for the good of this night and the good of what follows it...", target: 1, virtue: "رواه مسلم — دعاء المساء وطلب خير الليلة والحفظ من شرها." },
+      { id: 7, period: "morning", title: "اللهم بك أصبحنا", arabic: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", transliteration: "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr.", translation: "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.", target: 1, virtue: "رواه الترمذي — تجديد التوكل على الله في بداية اليوم." },
+      { id: 8, period: "evening", title: "اللهم بك أمسينا", arabic: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.", transliteration: "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūt, wa ilaykal-maṣīr.", translation: "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.", target: 1, virtue: "رواه الترمذي — تسليم الأمر لله عند دخول المساء." },
+      { id: 9, period: "both", title: "سيد الاستغفار", arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", transliteration: "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā 'abduk, wa anā 'alā 'ahdika wa wa'dika mastaṭa't...", translation: "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant... Forgive me, for none forgives sins except You.", target: 1, virtue: "رواه البخاري — من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة." },
+      { id: 10, period: "morning", title: "اللهم إني أصبحت أشهدك", arabic: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", transliteration: "Allāhumma innī aṣbaḥtu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...", translation: "O Allah, verily I have reached the morning and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, and Muhammad is Your servant and Messenger.", target: 4, virtue: "من قالها أربع مرات حين يصبح أعتقه الله من النار." },
+      { id: 11, period: "evening", title: "اللهم إني أمسيت أشهدك", arabic: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", transliteration: "Allāhumma innī amsaytu ushhiduka wa ushhidu ḥamalata 'arshika wa malā'ikataka wa jamī'a khalqik...", translation: "O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone, and Muhammad is Your servant and Messenger.", target: 4, virtue: "من قالها أربع مرات حين يمسي أعتقه الله من النار." },
+      { id: 12, period: "morning", title: "اللهم ما أصبح بي من نعمة", arabic: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", transliteration: "Allāhumma mā aṣbaḥa bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.", translation: "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner; so to You is all praise and thanks.", target: 1, virtue: "من قالها حين يصبح فقد أدّى شكر يومه." },
+      { id: 13, period: "evening", title: "اللهم ما أمسى بي من نعمة", arabic: "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", transliteration: "Allāhumma mā amsā bī min ni'matin aw bi-aḥadin min khalqika faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.", translation: "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner; so to You is all praise and thanks.", target: 1, virtue: "من قالها حين يمسي فقد أدّى شكر ليلته." },
+      { id: 14, period: "both", title: "اللهم عافني في بدني", arabic: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.", transliteration: "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā ant...", translation: "O Allah, grant me wellbeing in my body, my hearing, and my sight. None has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.", target: 3, virtue: "رواه أبو داود — سؤال العافية في البدن والسمع والبصر." },
+      { id: 15, period: "both", title: "حسبي الله لا إله إلا هو", arabic: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", transliteration: "Ḥasbiyallāhu lā ilāha illā huwa 'alayhi tawakkaltu wa huwa rabbul-'arshil-'aẓīm.", translation: "Allah is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.", target: 7, virtue: "من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه من أمر الدنيا والآخرة." },
+      { id: 16, period: "both", title: "اللهم إني أسألك العفو والعافية", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", transliteration: "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah...", translation: "O Allah, I ask You for pardon and wellbeing in this world and the Hereafter, in my religion, my worldly affairs, my family, and my wealth. Conceal my faults, calm my fears, and protect me from every direction.", target: 1, virtue: "رواه أبو داود وابن ماجه — دعاء الحفظ الشامل من جميع الجهات." },
+      { id: 17, period: "both", title: "اللهم عالم الغيب والشهادة", arabic: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.", transliteration: "Allāhumma 'ālimal-ghaybi wash-shahādati fāṭiras-samāwāti wal-arḍ...", translation: "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I seek refuge in You from the evil of my own soul and from the evil and traps of Satan.", target: 1, virtue: "رواه الترمذي وأبو داود — استعاذة من شر النفس والشيطان." },
+      { id: 18, period: "both", title: "بسم الله الذي لا يضر مع اسمه شيء", arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", transliteration: "Bismillāhilladhī lā yaḍurru ma'asmihi shay'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm.", translation: "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.", target: 3, virtue: "من قالها ثلاث مرات صباحاً ومساءً لم يضره شيء بإذن الله." },
+      { id: 19, period: "both", title: "رضيت بالله رباً", arabic: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", transliteration: "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-muḥammadin ṣallallāhu 'alayhi wa sallama nabiyyā.", translation: "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.", target: 3, virtue: "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة." },
+      { id: 20, period: "both", title: "يا حي يا قيوم برحمتك أستغيث", arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ.", transliteration: "Yā ḥayyu yā qayyūmu biraḥmatika astaghīth, aṣliḥ lī sha'nī kullah, wa lā takilnī ilā nafsī ṭarfata 'ayn.", translation: "O Ever-Living, O Sustainer, in Your mercy I seek relief. Set right all my affairs and do not leave me to myself even for the blink of an eye.", target: 1, virtue: "دعاء جامع للتوفيق وإصلاح الشأن كله." },
+      { id: 21, period: "morning", title: "أصبحنا على فطرة الإسلام", arabic: "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", transliteration: "Aṣbaḥnā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...", translation: "We have reached the morning upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.", target: 1, virtue: "رواه أحمد — تجديد العهد مع الفطرة والتوحيد صباحاً." },
+      { id: 22, period: "evening", title: "أمسينا على فطرة الإسلام", arabic: "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", transliteration: "Amsaynā 'alā fiṭratil-islām, wa 'alā kalimatil-ikhlāṣ, wa 'alā dīni nabiyyinā muḥammadin...", translation: "We have reached the evening upon the natural religion of Islam, upon the word of sincere devotion, upon the religion of our Prophet Muhammad, and upon the creed of our father Ibrahim—upright and Muslim.", target: 1, virtue: "رواه أحمد — تجديد العهد مع الفطرة والتوحيد مساءً." },
+      { id: 23, period: "morning", title: "سبحان الله وبحمده عدد خلقه", arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", transliteration: "Subḥānallāhi wa biḥamdihi, 'adada khalqihi, wa riḍā nafsihi, wa zinata 'arshihi, wa midāda kalimātih.", translation: "Glory be to Allah and praise be to Him, by the number of His creation, to the extent of His pleasure, by the weight of His Throne, and by the ink of His words.", target: 3, virtue: "رواه مسلم — من أعظم الذكر وأثقله أجراً في الصباح." },
+      { id: 24, period: "morning", title: "اللهم إني أسألك علماً نافعاً", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.", transliteration: "Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā.", translation: "O Allah, I ask You for beneficial knowledge, pure provision, and accepted deeds.", target: 1, virtue: "رواه ابن ماجه — يقال صباحاً بعد صلاة الفجر." },
+      { id: 25, period: "evening", title: "أعوذ بكلمات الله التامات", arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", transliteration: "A'ūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.", translation: "I seek refuge in the perfect words of Allah from the evil of what He has created.", target: 3, virtue: "رواه مسلم — حصن عظيم عند دخول المساء والليل." },
+      { id: 26, period: "both", title: "سبحان الله وبحمده", arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", transliteration: "Subḥānallāhi wa biḥamdih.", translation: "Glory be to Allah and praise be to Him.", target: 100, virtue: "رواه مسلم — حُطّت خطاياه وإن كانت مثل زبد البحر، ولم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به." },
+      { id: 27, period: "both", title: "لا إله إلا الله وحده لا شريك له", arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.", transliteration: "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qadīr.", translation: "None has the right to be worshipped except Allah alone, without partner. To Him belongs all sovereignty and praise, and He is over all things capable.", target: 10, virtue: "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، ومئة مرة في الصباح حرزٌ من الشيطان طوال يومه." },
+      { id: 28, period: "both", title: "الصلاة على النبي ﷺ", arabic: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.", transliteration: "Allāhumma ṣalli wa sallim 'alā nabiyyinā muḥammad.", translation: "O Allah, send peace and blessings upon our Prophet Muhammad.", target: 10, virtue: "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة." },
+      { id: 29, period: "both", title: "أستغفر الله وأتوب إليه", arabic: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", transliteration: "Astaghfirullāha wa atūbu ilayh.", translation: "I seek the forgiveness of Allah and turn to Him in repentance.", target: 100, virtue: "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم مئة مرة." }
     ];
 
     const NOTIF_COPY = {
@@ -1914,9 +1135,20 @@
 
     const STORAGE_KEY = 'hisn_athkar_state_v1';
     const FREE_COUNTERS_KEY = 'hisn_free_counters_v1';
+    const PREFS_KEY = 'hisn_prefs_v1';
+    const STREAK_KEY = 'hisn_streak_v1';
+    const PRAYER_CACHE_KEY = 'hisn_prayer_cache_v1';
     const RING_CIRCUMFERENCE = 2 * Math.PI * 49;
     const FREE_RING_CIRCUMFERENCE = 2 * Math.PI * 88;
     const MINI_RING_CIRC = 2 * Math.PI * 18;
+    const THEME_COLORS = { light: '#2F4F42', mid: '#28473A', dark: '#111916', amoled: '#000000' };
+    const PRAYER_LIST = [
+      { key: 'Fajr', ar: 'الفجر' },
+      { key: 'Dhuhr', ar: 'الظهر' },
+      { key: 'Asr', ar: 'العصر' },
+      { key: 'Maghrib', ar: 'المغرب' },
+      { key: 'Isha', ar: 'العشاء' }
+    ];
 
     const ICONS = {
       sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -1946,210 +1178,54 @@
 
     const EXTRA_ADHKAR = {
       masjid: [
-        {
-          id: 101, period: 'masjid', title: 'دعاء الذهاب إلى المسجد',
-          arabic: 'اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا، وَمِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ شِمَالِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَمِنْ خَلْفِي نُورًا، وَاجْعَلْ فِي نَفْسِي نُورًا.',
-          transliteration: 'Ask Allah to fill heart, speech, senses, and every direction with light.',
-          translation: 'Supplication asking Allah for light in the heart, tongue, hearing, sight, and surrounding directions.',
-          target: 1,
-          virtue: 'ورد في صحيح مسلم ضمن دعاء الخروج إلى الصلاة.'
-        },
-        {
-          id: 102, period: 'masjid', title: 'دخول المسجد',
-          arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.',
-          transliteration: 'Allāhumma iftaḥ lī abwāba raḥmatik.',
-          translation: 'A request for Allah to open the doors of His mercy upon entering.',
-          target: 1,
-          virtue: 'رواه مسلم — يُقال عند دخول المسجد مع تقديم الرجل اليمنى.'
-        },
-        {
-          id: 103, period: 'masjid', title: 'الخروج من المسجد',
-          arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.',
-          transliteration: 'Allāhumma innī as’aluka min faḍlik.',
-          translation: 'A request for Allah’s bounty when stepping out.',
-          target: 1,
-          virtue: 'رواه مسلم — يُقال عند الخروج من المسجد مع تقديم الرجل اليسرى.'
-        }
+        { id: 101, period: 'masjid', title: 'دعاء الذهاب إلى المسجد', arabic: 'اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا، وَمِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ شِمَالِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَمِنْ خَلْفِي نُورًا، وَاجْعَلْ فِي نَفْسِي نُورًا.', transliteration: 'Ask Allah to fill heart, speech, senses, and every direction with light.', translation: 'Supplication asking Allah for light in the heart, tongue, hearing, sight, and surrounding directions.', target: 1, virtue: 'ورد في صحيح مسلم ضمن دعاء الخروج إلى الصلاة.' },
+        { id: 102, period: 'masjid', title: 'دخول المسجد', arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.', transliteration: 'Allāhumma iftaḥ lī abwāba raḥmatik.', translation: 'A request for Allah to open the doors of His mercy upon entering.', target: 1, virtue: 'رواه مسلم — يُقال عند دخول المسجد مع تقديم الرجل اليمنى.' },
+        { id: 103, period: 'masjid', title: 'الخروج من المسجد', arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.', transliteration: 'Allāhumma innī as’aluka min faḍlik.', translation: 'A request for Allah’s bounty when stepping out.', target: 1, virtue: 'رواه مسلم — يُقال عند الخروج من المسجد مع تقديم الرجل اليسرى.' }
       ],
       after_salah: [
-        {
-          id: 201, period: 'after_salah', title: 'الاستغفار بعد السلام',
-          arabic: 'أَسْتَغْفِرُ اللَّهَ.',
-          transliteration: 'Astaghfirullāh (3 times).',
-          translation: 'Seeking Allah’s forgiveness three times after finishing prayer.',
-          target: 3,
-          virtue: 'رواه مسلم — أول ما كان يقوله النبي ﷺ بعد السلام.'
-        },
-        {
-          id: 202, period: 'after_salah', title: 'اللهم أنت السلام',
-          arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
-          transliteration: 'Allāhumma antas-salām wa minkas-salām...',
-          translation: 'Praising Allah as the source of peace, full of majesty and honor.',
-          target: 1,
-          virtue: 'رواه مسلم — يُقال مباشرة بعد الاستغفار ثلاثاً.'
-        },
-        {
-          id: 203, period: 'after_salah', title: 'التسبيح',
-          arabic: 'سُبْحَانَ اللَّهِ.',
-          transliteration: 'Subḥānallāh.',
-          translation: 'Declaring Allah’s perfection (33 times).',
-          target: 33,
-          virtue: 'رواه مسلم — جزء من التسبيحات بعد الصلاة المكتوبة.'
-        },
-        {
-          id: 204, period: 'after_salah', title: 'التحميد',
-          arabic: 'الْحَمْدُ لِلَّهِ.',
-          transliteration: 'Alḥamdulillāh.',
-          translation: 'Praising Allah (33 times).',
-          target: 33,
-          virtue: 'رواه مسلم — يتبع التسبيح دبر كل صلاة.'
-        },
-        {
-          id: 205, period: 'after_salah', title: 'التكبير',
-          arabic: 'اللَّهُ أَكْبَرُ.',
-          transliteration: 'Allāhu akbar.',
-          translation: 'Declaring Allah’s greatness (33 times).',
-          target: 33,
-          virtue: 'رواه مسلم — تُختم بالتهليل تمام المئة.'
-        },
-        {
-          id: 206, period: 'after_salah', title: 'ختام المئة',
-          arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.',
-          transliteration: 'Lā ilāha illallāhu waḥdahu lā sharīka lah...',
-          translation: 'Affirming Allah’s oneness, dominion, praise, and complete power.',
-          target: 1,
-          virtue: 'رواه مسلم — تُكمّل بها المئة بعد التسبيح والتحميد والتكبير.'
-        },
-        {
-          id: 207, period: 'after_salah', title: 'دعاء العون على الذكر',
-          arabic: 'اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.',
-          transliteration: 'Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik.',
-          translation: 'Asking Allah for help in remembering Him, thanking Him, and worshipping Him well.',
-          target: 1,
-          virtue: 'رواه أبو داود — وصية النبي ﷺ لمعاذ بن جبل.'
-        }
+        { id: 201, period: 'after_salah', title: 'الاستغفار بعد السلام', arabic: 'أَسْتَغْفِرُ اللَّهَ.', transliteration: 'Astaghfirullāh (3 times).', translation: 'Seeking Allah’s forgiveness three times after finishing prayer.', target: 3, virtue: 'رواه مسلم — أول ما كان يقوله النبي ﷺ بعد السلام.' },
+        { id: 202, period: 'after_salah', title: 'اللهم أنت السلام', arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.', transliteration: 'Allāhumma antas-salām wa minkas-salām...', translation: 'Praising Allah as the source of peace, full of majesty and honor.', target: 1, virtue: 'رواه مسلم — يُقال مباشرة بعد الاستغفار ثلاثاً.' },
+        { id: 203, period: 'after_salah', title: 'التسبيح', arabic: 'سُبْحَانَ اللَّهِ.', transliteration: 'Subḥānallāh.', translation: 'Declaring Allah’s perfection (33 times).', target: 33, virtue: 'رواه مسلم — جزء من التسبيحات بعد الصلاة المكتوبة.' },
+        { id: 204, period: 'after_salah', title: 'التحميد', arabic: 'الْحَمْدُ لِلَّهِ.', transliteration: 'Alḥamdulillāh.', translation: 'Praising Allah (33 times).', target: 33, virtue: 'رواه مسلم — يتبع التسبيح دبر كل صلاة.' },
+        { id: 205, period: 'after_salah', title: 'التكبير', arabic: 'اللَّهُ أَكْبَرُ.', transliteration: 'Allāhu akbar.', translation: 'Declaring Allah’s greatness (33 times).', target: 33, virtue: 'رواه مسلم — تُختم بالتهليل تمام المئة.' },
+        { id: 206, period: 'after_salah', title: 'ختام المئة', arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.', transliteration: 'Lā ilāha illallāhu waḥdahu lā sharīka lah...', translation: 'Affirming Allah’s oneness, dominion, praise, and complete power.', target: 1, virtue: 'رواه مسلم — تُكمّل بها المئة بعد التسبيح والتحميد والتكبير.' },
+        { id: 207, period: 'after_salah', title: 'دعاء العون على الذكر', arabic: 'اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.', transliteration: 'Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik.', translation: 'Asking Allah for help in remembering Him, thanking Him, and worshipping Him well.', target: 1, virtue: 'رواه أبو داود — وصية النبي ﷺ لمعاذ بن جبل.' }
       ],
       sleep: [
-        {
-          id: 301, period: 'sleep', title: 'باسمك اللهم أموت وأحيا',
-          arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',
-          transliteration: 'Bismikallāhumma amūtu wa aḥyā.',
-          translation: 'Entrusting sleep and waking to Allah’s name.',
-          target: 1,
-          virtue: 'رواه البخاري — عند أخذ المضجع للنوم.'
-        },
-        {
-          id: 302, period: 'sleep', title: 'اللهم قني عذابك',
-          arabic: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',
-          transliteration: 'Allāhumma qinī ‘adhābaka yawma tab‘athu ‘ibādak.',
-          translation: 'Seeking protection from punishment on the Day of Resurrection.',
-          target: 3,
-          virtue: 'رواه أبو داود — يُقال ثلاث مرات.'
-        },
-        {
-          id: 303, period: 'sleep', title: 'تسبيح النوم',
-          arabic: 'سُبْحَانَ اللَّهِ.',
-          transliteration: 'Subḥānallāh (33 times).',
-          translation: 'Glorifying Allah before sleeping.',
-          target: 33,
-          virtue: 'رواه البخاري ومسلم — ٣٣ تسبيحة.'
-        },
-        {
-          id: 304, period: 'sleep', title: 'تحميد النوم',
-          arabic: 'الْحَمْدُ لِلَّهِ.',
-          transliteration: 'Alḥamdulillāh (33 times).',
-          translation: 'Praising Allah before sleeping.',
-          target: 33,
-          virtue: 'رواه البخاري ومسلم — ٣٣ تحميدة.'
-        },
-        {
-          id: 305, period: 'sleep', title: 'تكبير النوم',
-          arabic: 'اللَّهُ أَكْبَرُ.',
-          transliteration: 'Allāhu akbar (34 times).',
-          translation: 'Magnifying Allah before sleeping.',
-          target: 34,
-          virtue: 'رواه البخاري ومسلم — ٣٤ تكبيرة.'
-        }
+        { id: 301, period: 'sleep', title: 'باسمك اللهم أموت وأحيا', arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.', transliteration: 'Bismikallāhumma amūtu wa aḥyā.', translation: 'Entrusting sleep and waking to Allah’s name.', target: 1, virtue: 'رواه البخاري — عند أخذ المضجع للنوم.' },
+        { id: 302, period: 'sleep', title: 'اللهم قني عذابك', arabic: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.', transliteration: 'Allāhumma qinī ‘adhābaka yawma tab‘athu ‘ibādak.', translation: 'Seeking protection from punishment on the Day of Resurrection.', target: 3, virtue: 'رواه أبو داود — يُقال ثلاث مرات.' },
+        { id: 303, period: 'sleep', title: 'تسبيح النوم', arabic: 'سُبْحَانَ اللَّهِ.', transliteration: 'Subḥānallāh (33 times).', translation: 'Glorifying Allah before sleeping.', target: 33, virtue: 'رواه البخاري ومسلم — ٣٣ تسبيحة.' },
+        { id: 304, period: 'sleep', title: 'تحميد النوم', arabic: 'الْحَمْدُ لِلَّهِ.', transliteration: 'Alḥamdulillāh (33 times).', translation: 'Praising Allah before sleeping.', target: 33, virtue: 'رواه البخاري ومسلم — ٣٣ تحميدة.' },
+        { id: 305, period: 'sleep', title: 'تكبير النوم', arabic: 'اللَّهُ أَكْبَرُ.', transliteration: 'Allāhu akbar (34 times).', translation: 'Magnifying Allah before sleeping.', target: 34, virtue: 'رواه البخاري ومسلم — ٣٤ تكبيرة.' }
       ],
       wake: [
-        {
-          id: 401, period: 'wake', title: 'الحمد عند الاستيقاظ',
-          arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.',
-          transliteration: 'Alḥamdulillāhilladhī aḥyānā ba‘da mā amātanā wa ilayhin-nushūr.',
-          translation: 'Thanking Allah for returning life after sleep, remembering the final return.',
-          target: 1,
-          virtue: 'رواه البخاري — أول ما يُقال عند الاستيقاظ.'
-        },
-        {
-          id: 402, period: 'wake', title: 'الحمد لله الذي عافاني في جسدي',
-          arabic: 'الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.',
-          transliteration: 'Praise to Allah for health, returned soul, and permission to remember Him.',
-          translation: 'Gratitude for bodily wellbeing and being able to remember Allah upon waking.',
-          target: 1,
-          virtue: 'رواه الترمذي وحسّنه الألباني.'
-        }
+        { id: 401, period: 'wake', title: 'الحمد عند الاستيقاظ', arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.', transliteration: 'Alḥamdulillāhilladhī aḥyānā ba‘da mā amātanā wa ilayhin-nushūr.', translation: 'Thanking Allah for returning life after sleep, remembering the final return.', target: 1, virtue: 'رواه البخاري — أول ما يُقال عند الاستيقاظ.' },
+        { id: 402, period: 'wake', title: 'الحمد لله الذي عافاني في جسدي', arabic: 'الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.', transliteration: 'Praise to Allah for health, returned soul, and permission to remember Him.', translation: 'Gratitude for bodily wellbeing and being able to remember Allah upon waking.', target: 1, virtue: 'رواه الترمذي وحسّنه الألباني.' }
       ],
       home_io: [
-        {
-          id: 501, period: 'home_io', title: 'الخروج من المنزل',
-          arabic: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.',
-          transliteration: 'Bismillāh, tawakkaltu ‘alallāh, wa lā ḥawla wa lā quwwata illā billāh.',
-          translation: 'Stepping out with reliance on Allah alone.',
-          target: 1,
-          virtue: 'رواه أبو داود — كُفيت ووُقيت وهُديت وتنحّى عنك الشيطان.'
-        },
-        {
-          id: 502, period: 'home_io', title: 'الاستعاذة عند الخروج',
-          arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.',
-          transliteration: 'Seeking refuge from straying, slipping, wronging, or being wronged.',
-          translation: 'A prayer for guidance and protection from harm or injustice outside the home.',
-          target: 1,
-          virtue: 'رواه أبو داود وصحّحه الألباني.'
-        },
-        {
-          id: 503, period: 'home_io', title: 'دخول المنزل',
-          arabic: 'بِسْمِ اللَّهِ.',
-          transliteration: 'Mention Allah’s name, then greet your household with salam.',
-          translation: 'Say Bismillah upon entering and greet those inside with peace.',
-          target: 1,
-          virtue: 'السنة الثابتة (مسلم): التسمية عند الدخول ثم إلقاء السلام على أهل البيت.'
-        }
+        { id: 501, period: 'home_io', title: 'الخروج من المنزل', arabic: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.', transliteration: 'Bismillāh, tawakkaltu ‘alallāh, wa lā ḥawla wa lā quwwata illā billāh.', translation: 'Stepping out with reliance on Allah alone.', target: 1, virtue: 'رواه أبو داود — كُفيت ووُقيت وهُديت وتنحّى عنك الشيطان.' },
+        { id: 502, period: 'home_io', title: 'الاستعاذة عند الخروج', arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.', transliteration: 'Seeking refuge from straying, slipping, wronging, or being wronged.', translation: 'A prayer for guidance and protection from harm or injustice outside the home.', target: 1, virtue: 'رواه أبو داود وصحّحه الألباني.' },
+        { id: 503, period: 'home_io', title: 'دخول المنزل', arabic: 'بِسْمِ اللَّهِ.', transliteration: 'Mention Allah’s name, then greet your household with salam.', translation: 'Say Bismillah upon entering and greet those inside with peace.', target: 1, virtue: 'السنة الثابتة (مسلم): التسمية عند الدخول ثم إلقاء السلام على أهل البيت.' }
       ],
       wudu: [
-        {
-          id: 601, period: 'wudu', title: 'التسمية قبل الوضوء',
-          arabic: 'بِسْمِ اللَّهِ.',
-          transliteration: 'Bismillāh.',
-          translation: 'Begin ablution in Allah’s name.',
-          target: 1,
-          virtue: 'يُقال قبل البدء بالوضوء.'
-        },
-        {
-          id: 602, period: 'wudu', title: 'الذكر بعد الوضوء',
-          arabic: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.',
-          transliteration: 'Testimony of faith followed by asking to be among the repentant and purified.',
-          translation: 'Pronouncing the shahadah after wudu and asking Allah for repentance and purity.',
-          target: 1,
-          virtue: 'رواه مسلم والترمذي — تُفتح لمن قالها أبواب الجنة الثمانية.'
-        }
+        { id: 601, period: 'wudu', title: 'التسمية قبل الوضوء', arabic: 'بِسْمِ اللَّهِ.', transliteration: 'Bismillāh.', translation: 'Begin ablution in Allah’s name.', target: 1, virtue: 'يُقال قبل البدء بالوضوء.' },
+        { id: 602, period: 'wudu', title: 'الذكر بعد الوضوء', arabic: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.', transliteration: 'Testimony of faith followed by asking to be among the repentant and purified.', translation: 'Pronouncing the shahadah after wudu and asking Allah for repentance and purity.', target: 1, virtue: 'رواه مسلم والترمذي — تُفتح لمن قالها أبواب الجنة الثمانية.' }
       ]
     };
 
-    function getLocalDateKey() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function defaultTabByTime() {
-      const hour = new Date().getHours();
-      return (hour >= 4 && hour < 15) ? 'morning' : 'evening';
+    function shiftDateKey(dateKey, deltaDays) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return getLocalDateKey(new Date(y, m - 1, d + deltaDays));
     }
 
     const VALID_TABS = new Set(['home', ...CATEGORIES.map((c) => c.id)]);
-
     function getTabFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const val = (params.get('mode') || params.get('view') || '').toLowerCase();
@@ -2160,14 +1236,8 @@
       const today = getLocalDateKey();
       const tabFromUrl = getTabFromUrl();
       const fallback = {
-        date: today,
-        tab: tabFromUrl || 'home',
-        showEn: false,
-        notifLang: 'ar',
-        prayerNotifs: false,
-        location: null,
-        indexByTab: {},
-        counts: {}
+        date: today, tab: tabFromUrl || 'home', showEn: false, notifLang: 'ar',
+        prayerNotifs: false, location: null, indexByTab: {}, counts: {}
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2184,45 +1254,45 @@
         }
         const savedTab = VALID_TABS.has(parsed.tab) ? parsed.tab : 'home';
         return {
-          ...fallback,
-          ...parsed,
+          ...fallback, ...parsed,
           prayerNotifs: Boolean(parsed.prayerNotifs),
           location: parsed.location || null,
           tab: tabFromUrl || savedTab,
           indexByTab: { ...(parsed.indexByTab || {}) },
           counts: parsed.counts || {}
         };
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
 
-    let state = loadState();
-    let advanceTimer = null;
-    let swReg = null;
-    let serverConfig = null;
-    let currentSub = null;
-
-    function saveState() {
+    function loadPrefs() {
+      const fallback = { theme: 'light', fontScale: 1, tapPulse: true, tapSound: false };
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // ignore storage quota errors
-      }
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        const validThemes = ['auto', 'light', 'mid', 'dark', 'amoled'];
+        return {
+          theme: validThemes.includes(p.theme) ? p.theme : 'light',
+          fontScale: typeof p.fontScale === 'number' ? Math.max(0.85, Math.min(1.45, p.fontScale)) : 1,
+          tapPulse: p.tapPulse !== false,
+          tapSound: Boolean(p.tapSound)
+        };
+      } catch { return fallback; }
+    }
+
+    function loadStreak() {
+      const fallback = { count: 0, best: 0, lastDate: null, morningDate: null, eveningDate: null, totalDays: 0 };
+      try {
+        const p = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
+        return { ...fallback, ...p };
+      } catch { return fallback; }
     }
 
     function loadFreeCounters() {
-      const makeDefault = () => ({
-        activeId: 'c1',
-        items: [{ id: 'c1', name: '', count: 0, target: null, customMode: false }]
-      });
+      const makeDefault = () => ({ activeId: 'c1', items: [{ id: 'c1', name: '', count: 0, target: null, customMode: false }] });
       try {
         const raw = localStorage.getItem(FREE_COUNTERS_KEY);
         if (!raw) return makeDefault();
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) {
-          return makeDefault();
-        }
+        if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return makeDefault();
         const sanitized = parsed.items.map((it, idx) => ({
           id: String(it.id || `c${idx + 1}`),
           name: typeof it.name === 'string' ? it.name.slice(0, 40) : '',
@@ -2230,27 +1300,28 @@
           target: (Number(it.target) > 0) ? Math.floor(Number(it.target)) : null,
           customMode: Boolean(it.customMode)
         }));
-        const activeExists = sanitized.some((it) => it.id === parsed.activeId);
-        return {
-          activeId: activeExists ? parsed.activeId : sanitized[0].id,
-          items: sanitized
-        };
-      } catch {
-        return makeDefault();
-      }
+        return { activeId: sanitized.some((it) => it.id === parsed.activeId) ? parsed.activeId : sanitized[0].id, items: sanitized };
+      } catch { return makeDefault(); }
     }
 
+    let state = loadState();
+    let prefs = loadPrefs();
+    let streak = loadStreak();
     let freeState = loadFreeCounters();
+    let prayerCache = null;
+    let prayerFetching = false;
+    let advanceTimer = null;
     let resetConfirmTimer = null;
     let resetArmed = false;
+    let swReg = null;
+    let serverConfig = null;
+    let currentSub = null;
+    let audioCtx = null;
 
-    function saveFreeCounters() {
-      try {
-        localStorage.setItem(FREE_COUNTERS_KEY, JSON.stringify(freeState));
-      } catch {
-        // ignore storage quota errors
-      }
-    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+    function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} }
+    function saveStreak() { try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch {} }
+    function saveFreeCounters() { try { localStorage.setItem(FREE_COUNTERS_KEY, JSON.stringify(freeState)); } catch {} }
 
     function getActiveCounter() {
       return freeState.items.find((it) => it.id === freeState.activeId) || freeState.items[0];
@@ -2264,9 +1335,7 @@
 
     function getEntries(tab) {
       if (tab === 'all') return ADHKAR_DATA;
-      if (tab === 'morning' || tab === 'evening') {
-        return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
-      }
+      if (tab === 'morning' || tab === 'evening') return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
       return EXTRA_ADHKAR[tab] || [];
     }
 
@@ -2279,15 +1348,9 @@
 
     function formatPeriodLabel(p) {
       const labels = {
-        morning: 'أذكار الصباح',
-        evening: 'أذكار المساء',
-        both: 'الصباح والمساء',
-        masjid: 'أذكار المسجد',
-        after_salah: 'بعد الصلاة',
-        sleep: 'أذكار النوم',
-        wake: 'الاستيقاظ',
-        home_io: 'أذكار المنزل',
-        wudu: 'أذكار الوضوء'
+        morning: 'أذكار الصباح', evening: 'أذكار المساء', both: 'الصباح والمساء',
+        masjid: 'أذكار المسجد', after_salah: 'بعد الصلاة', sleep: 'أذكار النوم',
+        wake: 'الاستيقاظ', home_io: 'أذكار المنزل', wudu: 'أذكار الوضوء'
       };
       return labels[p] || 'ذكر';
     }
@@ -2296,6 +1359,19 @@
       homeMenu: document.getElementById('homeMenu'),
       menuGrid: document.getElementById('menuGrid'),
       todayOverallText: document.getElementById('todayOverallText'),
+      prayerNextLabel: document.getElementById('prayerNextLabel'),
+      prayerNextName: document.getElementById('prayerNextName'),
+      prayerNextTime: document.getElementById('prayerNextTime'),
+      prayerCountdown: document.getElementById('prayerCountdown'),
+      prayerLocBtn: document.getElementById('prayerLocBtn'),
+      prayerLocLabel: document.getElementById('prayerLocLabel'),
+      hijriDateText: document.getElementById('hijriDateText'),
+      gregDateText: document.getElementById('gregDateText'),
+      prayerTimesStrip: document.getElementById('prayerTimesStrip'),
+      streakCountText: document.getElementById('streakCountText'),
+      streakBestText: document.getElementById('streakBestText'),
+      streakMorningChip: document.getElementById('streakMorningChip'),
+      streakEveningChip: document.getElementById('streakEveningChip'),
       subHeader: document.getElementById('subHeader'),
       backHomeBtn: document.getElementById('backHomeBtn'),
       activeCatTitle: document.getElementById('activeCatTitle'),
@@ -2307,6 +1383,8 @@
       navBar: document.getElementById('navBar'),
       periodBadge: document.getElementById('periodBadge'),
       repeatBadge: document.getElementById('repeatBadge'),
+      cardFontDecBtn: document.getElementById('cardFontDecBtn'),
+      cardFontIncBtn: document.getElementById('cardFontIncBtn'),
       toggleEnBtn: document.getElementById('toggleEnBtn'),
       dhikrTitle: document.getElementById('dhikrTitle'),
       bismillahText: document.getElementById('bismillahText'),
@@ -2331,6 +1409,16 @@
       closeListBtn: document.getElementById('closeListBtn'),
       listOverlay: document.getElementById('listOverlay'),
       dhikrList: document.getElementById('dhikrList'),
+      openAppearanceBtn: document.getElementById('openAppearanceBtn'),
+      closeAppearanceBtn: document.getElementById('closeAppearanceBtn'),
+      appearanceOverlay: document.getElementById('appearanceOverlay'),
+      themeChips: document.querySelectorAll('[data-theme-choice]'),
+      fontDecBtn: document.getElementById('fontDecBtn'),
+      fontIncBtn: document.getElementById('fontIncBtn'),
+      fontResetBtn: document.getElementById('fontResetBtn'),
+      fontScaleLabel: document.getElementById('fontScaleLabel'),
+      tapPulseToggle: document.getElementById('tapPulseToggle'),
+      tapSoundToggle: document.getElementById('tapSoundToggle'),
       openNotifBtn: document.getElementById('openNotifBtn'),
       closeNotifBtn: document.getElementById('closeNotifBtn'),
       notifOverlay: document.getElementById('notifOverlay'),
@@ -2381,18 +1469,296 @@
       toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
     }
 
-    function getCount(tab, id) {
-      return Number(state.counts[`${tab}:${id}`] || 0);
+    /* Theme, Font Scale & Tap Feedback */
+    const systemDarkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme() {
+      const resolved = prefs.theme === 'auto' ? (systemDarkMQ.matches ? 'dark' : 'light') : prefs.theme;
+      document.documentElement.dataset.theme = resolved;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && THEME_COLORS[resolved]) metaTheme.setAttribute('content', THEME_COLORS[resolved]);
+      const metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaStatus) metaStatus.setAttribute('content', (resolved === 'dark' || resolved === 'amoled') ? 'black-translucent' : 'default');
+      els.themeChips.forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.themeChoice === prefs.theme);
+      });
     }
 
-    function setCount(tab, id, val) {
-      state.counts[`${tab}:${id}`] = val;
-      saveState();
+    function applyFontScale() {
+      const rounded = Math.round(prefs.fontScale * 100) / 100;
+      prefs.fontScale = Math.max(0.85, Math.min(1.45, rounded));
+      document.documentElement.style.setProperty('--dhikr-scale', String(prefs.fontScale));
+      els.fontScaleLabel.textContent = `${Math.round(prefs.fontScale * 100)}%`;
+      els.fontDecBtn.disabled = prefs.fontScale <= 0.85;
+      els.fontIncBtn.disabled = prefs.fontScale >= 1.45;
+      els.cardFontDecBtn.disabled = prefs.fontScale <= 0.85;
+      els.cardFontIncBtn.disabled = prefs.fontScale >= 1.45;
     }
 
+    function stepFontScale(delta, toastMsg = false) {
+      prefs.fontScale = Math.round((prefs.fontScale + delta) * 100) / 100;
+      applyFontScale();
+      savePrefs();
+      if (toastMsg) showToast(`حجم الخط: ${Math.round(prefs.fontScale * 100)}%`);
+    }
+
+    function applyFeedbackUI() {
+      els.tapPulseToggle.checked = Boolean(prefs.tapPulse);
+      els.tapSoundToggle.checked = Boolean(prefs.tapSound);
+    }
+
+    function triggerTapPulse(el, isDone = false) {
+      if (!prefs.tapPulse || !el) return;
+      el.classList.remove('tap-pulse', 'tap-pulse-done');
+      void el.offsetWidth;
+      el.classList.add(isDone ? 'tap-pulse-done' : 'tap-pulse');
+    }
+
+    function playTapSound(isDone = false) {
+      if (!prefs.tapSound) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        if (isDone) {
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.0001, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + i * 0.06 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.34);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.36);
+          });
+        } else {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(600, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.032);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.045);
+        }
+      } catch {}
+    }
+
+    systemDarkMQ.addEventListener?.('change', () => {
+      if (prefs.theme === 'auto') applyTheme();
+    });
+
+    /* Streak Tracking */
+    function formatArabicDays(n) {
+      if (n <= 0) return '0 يوم';
+      if (n === 1) return 'يوم واحد';
+      if (n === 2) return 'يومان';
+      if (n <= 10) return `${n} أيام`;
+      return `${n} يوماً`;
+    }
+
+    function recordStreakCompletion(tab) {
+      if (tab !== 'morning' && tab !== 'evening') return;
+      const today = getLocalDateKey();
+      let changed = false;
+      if (tab === 'morning' && streak.morningDate !== today) { streak.morningDate = today; changed = true; }
+      if (tab === 'evening' && streak.eveningDate !== today) { streak.eveningDate = today; changed = true; }
+      if (streak.lastDate !== today) {
+        streak.count = (streak.lastDate === shiftDateKey(today, -1)) ? (streak.count || 0) + 1 : 1;
+        streak.lastDate = today;
+        streak.totalDays = (streak.totalDays || 0) + 1;
+        if (streak.count > (streak.best || 0)) streak.best = streak.count;
+        changed = true;
+      }
+      if (changed) saveStreak();
+    }
+
+    function syncStreakFromToday() {
+      if (isTabComplete('morning')) recordStreakCompletion('morning');
+      if (isTabComplete('evening')) recordStreakCompletion('evening');
+    }
+
+    function renderStreak() {
+      const today = getLocalDateKey();
+      const active = (streak.lastDate === today || streak.lastDate === shiftDateKey(today, -1)) ? (streak.count || 0) : 0;
+      const mDone = streak.morningDate === today || isTabComplete('morning');
+      const eDone = streak.eveningDate === today || isTabComplete('evening');
+
+      els.streakCountText.textContent = active > 0 ? `سلسلة ${formatArabicDays(active)}` : 'ابدأ سلسلتك اليوم';
+      els.streakBestText.textContent = (streak.best || 0) > 0
+        ? `أفضل سلسلة: ${formatArabicDays(streak.best)}`
+        : 'أكمل الصباح أو المساء لاحتساب اليوم';
+
+      els.streakMorningChip.classList.toggle('done', mDone);
+      els.streakMorningChip.textContent = mDone ? 'الصباح ✓' : 'الصباح';
+      els.streakEveningChip.classList.toggle('done', eDone);
+      els.streakEveningChip.textContent = eDone ? 'المساء ✓' : 'المساء';
+    }
+
+    /* Next Prayer Countdown & Hijri Date (Egypt method=5) */
+    function getActiveCoords() {
+      if (state.location && state.location.lat != null && state.location.lng != null && !state.location.isDefault) {
+        return { lat: state.location.lat, lng: state.location.lng, label: 'موقعك الحالي' };
+      }
+      return { lat: 31.2001, lng: 29.9187, label: 'الإسكندرية' };
+    }
+
+    function format12hArabic(hhmm) {
+      if (!hhmm) return '--:--';
+      const [hRaw, mRaw] = hhmm.split(':');
+      const h = Number(hRaw);
+      if (Number.isNaN(h)) return hhmm;
+      const suffix = h >= 12 ? 'م' : 'ص';
+      const h12 = h % 12 || 12;
+      return `${h12}:${mRaw} ${suffix}`;
+    }
+
+    function formatFallbackDates() {
+      const now = new Date();
+      let hijri = '';
+      try {
+        hijri = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch { hijri = ''; }
+      let greg = '';
+      try {
+        greg = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch { greg = getLocalDateKey(now); }
+      return { hijri, greg };
+    }
+
+    function renderPrayerDates() {
+      const { hijri, greg } = formatFallbackDates();
+      if (prayerCache && prayerCache.hijriText) {
+        els.hijriDateText.textContent = prayerCache.hijriText;
+      } else {
+        els.hijriDateText.textContent = hijri || 'التقويم الهجري';
+      }
+      els.gregDateText.textContent = greg;
+    }
+
+    function buildPrayerDate(hhmm, dayOffset = 0) {
+      const clean = String(hhmm || '').trim().split(' ')[0];
+      const [h, m] = clean.split(':').map(Number);
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset, h, m, 0, 0);
+    }
+
+    function tickPrayerCountdown() {
+      const coords = getActiveCoords();
+      els.prayerLocLabel.textContent = coords.label;
+      renderPrayerDates();
+
+      if (!prayerCache || !prayerCache.timings) {
+        els.prayerNextName.textContent = 'جاري التحديث';
+        els.prayerNextTime.textContent = '';
+        els.prayerCountdown.textContent = '--:--:--';
+        els.prayerTimesStrip.innerHTML = '';
+        return;
+      }
+
+      const now = new Date();
+      const isFriday = now.getDay() === 5;
+      const t = prayerCache.timings;
+      let nextInfo = null;
+
+      for (const p of PRAYER_LIST) {
+        const raw = t[p.key];
+        if (!raw) continue;
+        const clean = String(raw).trim().split(' ')[0];
+        const targetDt = buildPrayerDate(clean, 0);
+        if (targetDt > now) {
+          nextInfo = { key: p.key, ar: (p.key === 'Dhuhr' && isFriday) ? 'الجمعة' : p.ar, time: clean, targetDt, tomorrow: false };
+          break;
+        }
+      }
+
+      if (!nextInfo && t.Fajr) {
+        const cleanFajr = String(t.Fajr).trim().split(' ')[0];
+        nextInfo = { key: 'Fajr', ar: 'الفجر', time: cleanFajr, targetDt: buildPrayerDate(cleanFajr, 1), tomorrow: true };
+      }
+
+      if (nextInfo) {
+        const diffSec = Math.max(0, Math.floor((nextInfo.targetDt - now) / 1000));
+        const hh = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+        const ss = String(diffSec % 60).padStart(2, '0');
+        els.prayerNextLabel.textContent = nextInfo.tomorrow ? 'الصلاة القادمة (غداً)' : 'الصلاة القادمة';
+        els.prayerNextName.textContent = nextInfo.ar;
+        els.prayerNextTime.textContent = format12hArabic(nextInfo.time);
+        els.prayerCountdown.textContent = `${hh}:${mm}:${ss}`;
+      }
+
+      els.prayerTimesStrip.innerHTML = PRAYER_LIST.map((p) => {
+        const raw = t[p.key] ? String(t[p.key]).trim().split(' ')[0] : '';
+        const label = (p.key === 'Dhuhr' && isFriday) ? 'الجمعة' : p.ar;
+        const active = nextInfo && nextInfo.key === p.key ? ' next' : '';
+        return `<div class="pt-chip${active}"><span class="pt-name">${label}</span><span class="pt-time">${format12hArabic(raw)}</span></div>`;
+      }).join('');
+    }
+
+    async function refreshPrayerCard(force = false) {
+      const coords = getActiveCoords();
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const cacheKey = `${todayKey}_${coords.lat}_${coords.lng}`;
+
+      if (!prayerCache) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PRAYER_CACHE_KEY) || 'null');
+          if (saved && saved.timings) prayerCache = saved;
+        } catch {}
+      }
+
+      if (!force && prayerCache && prayerCache.key === cacheKey) {
+        tickPrayerCountdown();
+        return;
+      }
+
+      tickPrayerCountdown();
+      if (prayerFetching) return;
+      prayerFetching = true;
+      try {
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${encodeURIComponent(coords.lat)}&longitude=${encodeURIComponent(coords.lng)}&method=5`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('AlAdhan error');
+        const json = await res.json();
+        const d = json && json.data;
+        if (d && d.timings) {
+          const h = d.date && d.date.hijri;
+          const hijriText = h
+            ? `${h.weekday && h.weekday.ar ? h.weekday.ar + '، ' : ''}${h.day} ${h.month && h.month.ar ? h.month.ar : ''} ${h.year} هـ`
+            : '';
+          prayerCache = {
+            key: cacheKey,
+            timings: {
+              Fajr: d.timings.Fajr, Dhuhr: d.timings.Dhuhr, Asr: d.timings.Asr,
+              Maghrib: d.timings.Maghrib, Isha: d.timings.Isha
+            },
+            hijriText
+          };
+          try { localStorage.setItem(PRAYER_CACHE_KEY, JSON.stringify(prayerCache)); } catch {}
+        }
+      } catch {
+        // Offline or network issue: keep cached data / Intl Hijri fallback
+      } finally {
+        prayerFetching = false;
+        tickPrayerCountdown();
+      }
+    }
+
+    function getCount(tab, id) { return Number(state.counts[`${tab}:${id}`] || 0); }
+    function setCount(tab, id, val) { state.counts[`${tab}:${id}`] = val; saveState(); }
     function isTabComplete(tab) {
       const entries = getEntries(tab);
-      return entries.every((item) => getCount(tab, item.id) >= item.target);
+      return entries.length > 0 && entries.every((item) => getCount(tab, item.id) >= item.target);
     }
 
     function disarmFreeReset() {
@@ -2405,24 +1771,11 @@
     function renderFreeCounter() {
       const c = getActiveCounter();
       els.savedCountersCount.textContent = String(freeState.items.length);
-
-      if (document.activeElement !== els.freeLabelInput) {
-        els.freeLabelInput.value = c.name;
-      }
+      if (document.activeElement !== els.freeLabelInput) els.freeLabelInput.value = c.name;
 
       const presetTargets = [33, 99, 100];
-      const activeMode = c.customMode
-        ? 'custom'
-        : c.target === null
-          ? 'none'
-          : presetTargets.includes(c.target)
-            ? String(c.target)
-            : 'custom';
-
-      els.targetChips.forEach((chip) => {
-        chip.classList.toggle('active', chip.dataset.target === activeMode);
-      });
-
+      const activeMode = c.customMode ? 'custom' : c.target === null ? 'none' : presetTargets.includes(c.target) ? String(c.target) : 'custom';
+      els.targetChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.target === activeMode));
       els.customTargetWrap.classList.toggle('hidden', activeMode !== 'custom');
       if (activeMode === 'custom' && document.activeElement !== els.customTargetInput) {
         els.customTargetInput.value = c.target ? String(c.target) : '';
@@ -2463,10 +1816,13 @@
       if (c.count === 0 && resetArmed) disarmFreeReset();
     }
 
-    function pulseFreeCircle() {
-      els.freeTapBtn.classList.remove('pulse');
-      void els.freeTapBtn.offsetWidth;
-      els.freeTapBtn.classList.add('pulse');
+    function pulseFreeCircle(isGoalHit = false) {
+      if (prefs.tapPulse) {
+        els.freeTapBtn.classList.remove('pulse');
+        void els.freeTapBtn.offsetWidth;
+        els.freeTapBtn.classList.add('pulse');
+        triggerTapPulse(els.freeTapBtn, isGoalHit);
+      }
     }
 
     function handleFreeTap() {
@@ -2475,9 +1831,11 @@
       c.count += 1;
       saveFreeCounters();
       renderFreeCounter();
-      pulseFreeCircle();
+      const isHit = Boolean(c.target && c.count === c.target);
+      pulseFreeCircle(isHit);
+      playTapSound(isHit);
 
-      if (c.target && c.count === c.target) {
+      if (isHit) {
         if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
         showToast(`اكتمل الهدف (${c.target}) ✓`);
       } else {
@@ -2519,18 +1877,12 @@
       freeState.items.forEach((it, i) => {
         const row = document.createElement('div');
         row.className = `saved-counter-row${it.id === freeState.activeId ? ' current' : ''}`;
-
         const selectBtn = document.createElement('button');
         selectBtn.type = 'button';
         selectBtn.className = 'saved-counter-select';
-        const displayName = it.name.trim() || `عداد ${i + 1}`;
-        const valText = it.target ? `${it.count} / ${it.target}` : String(it.count);
-        selectBtn.innerHTML = `
-          <span class="saved-counter-name"></span>
-          <span class="saved-counter-val"></span>
-        `;
-        selectBtn.querySelector('.saved-counter-name').textContent = displayName;
-        selectBtn.querySelector('.saved-counter-val').textContent = valText;
+        selectBtn.innerHTML = `<span class="saved-counter-name"></span><span class="saved-counter-val"></span>`;
+        selectBtn.querySelector('.saved-counter-name').textContent = it.name.trim() || `عداد ${i + 1}`;
+        selectBtn.querySelector('.saved-counter-val').textContent = it.target ? `${it.count} / ${it.target}` : String(it.count);
         selectBtn.addEventListener('click', () => {
           freeState.activeId = it.id;
           saveFreeCounters();
@@ -2549,16 +1901,13 @@
           delBtn.textContent = '✕';
           delBtn.addEventListener('click', () => {
             freeState.items = freeState.items.filter((x) => x.id !== it.id);
-            if (freeState.activeId === it.id) {
-              freeState.activeId = freeState.items[0].id;
-            }
+            if (freeState.activeId === it.id) freeState.activeId = freeState.items[0].id;
             saveFreeCounters();
             renderFreeCounter();
             renderSavedCountersList();
           });
           row.appendChild(delBtn);
         }
-
         els.savedCountersList.appendChild(row);
       });
     }
@@ -2570,15 +1919,16 @@
         <span class="mini-widget${small ? ' sm' : ''}" aria-hidden="true">
           <svg class="mini-ring" viewBox="0 0 44 44">
             <circle class="mini-ring-bg" cx="22" cy="22" r="18"></circle>
-            <circle class="mini-ring-fg" cx="22" cy="22" r="18"
-              style="stroke-dasharray:${MINI_RING_CIRC};stroke-dashoffset:${offset};"></circle>
+            <circle class="mini-ring-fg" cx="22" cy="22" r="18" style="stroke-dasharray:${MINI_RING_CIRC};stroke-dashoffset:${offset};"></circle>
           </svg>
           <span class="mini-val${longCls}">${label}</span>
-        </span>
-      `;
+        </span>`;
     }
 
     function renderMenu() {
+      syncStreakFromToday();
+      renderStreak();
+      refreshPrayerCard(false);
       els.menuGrid.innerHTML = '';
       let completedDecks = 0;
 
@@ -2586,11 +1936,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'menu-widget';
-
-        let ratio = 0;
-        let label = '0';
-        let isDone = false;
-        let subText = cat.sub;
+        let ratio = 0, label = '0', isDone = false, subText = cat.sub;
 
         if (cat.id === 'counter') {
           const c = getActiveCounter();
@@ -2614,7 +1960,6 @@
         }
 
         if (isDone) btn.classList.add('is-done');
-
         btn.innerHTML = `
           <div class="widget-main">
             <span class="widget-icon">${ICONS[cat.icon] || ICONS.beads}</span>
@@ -2623,21 +1968,17 @@
               <span class="widget-sub">${subText}</span>
             </div>
           </div>
-          ${buildMiniWidgetHTML(ratio, label)}
-        `;
-
+          ${buildMiniWidgetHTML(ratio, label)}`;
         btn.addEventListener('click', () => {
           state.tab = cat.id;
           state.showDoneForTab = cat.id === 'counter' ? null : (isTabComplete(cat.id) ? cat.id : null);
           saveState();
           render();
         });
-
         els.menuGrid.appendChild(btn);
       });
 
-      const totalDecks = CATEGORIES.length - 1;
-      els.todayOverallText.textContent = `${completedDecks} / ${totalDecks} مكتمل`;
+      els.todayOverallText.textContent = `${completedDecks} / ${CATEGORIES.length - 1} مكتمل`;
     }
 
     function render(animateDir = null) {
@@ -2765,10 +2106,7 @@
       if (animateDir) {
         const cls = animateDir === 'next' ? 'slide-out-left' : 'slide-out-right';
         els.dhikrCard.classList.add(cls);
-        setTimeout(() => {
-          updateCardContent();
-          els.dhikrCard.classList.remove(cls);
-        }, 140);
+        setTimeout(() => { updateCardContent(); els.dhikrCard.classList.remove(cls); }, 140);
       } else {
         updateCardContent();
       }
@@ -2778,6 +2116,7 @@
       const entries = getEntries(state.tab);
       if (newIdx >= entries.length) {
         if (isTabComplete(state.tab)) {
+          recordStreakCompletion(state.tab);
           state.showDoneForTab = state.tab;
           saveState();
           render();
@@ -2801,40 +2140,31 @@
 
       const current = getCount(tab, item.id);
       if (current >= item.target) {
-        if (idx < entries.length - 1) {
-          goToIndex(idx + 1, 'next');
-        } else if (isTabComplete(tab)) {
-          state.showDoneForTab = tab;
-          saveState();
-          render();
-        }
+        if (idx < entries.length - 1) goToIndex(idx + 1, 'next');
+        else if (isTabComplete(tab)) { recordStreakCompletion(tab); state.showDoneForTab = tab; saveState(); render(); }
         return;
       }
 
       const nextVal = current + 1;
+      const hitTarget = nextVal >= item.target;
       setCount(tab, item.id, nextVal);
-      if (navigator.vibrate) navigator.vibrate(nextVal >= item.target ? 25 : 10);
+      if (isTabComplete(tab)) recordStreakCompletion(tab);
+      if (navigator.vibrate) navigator.vibrate(hitTarget ? 25 : 10);
+      playTapSound(hitTarget);
       render();
+      triggerTapPulse(els.counterBtn, hitTarget);
 
-      if (nextVal >= item.target) {
+      if (hitTarget) {
         advanceTimer = setTimeout(() => {
-          if (idx < entries.length - 1) {
-            goToIndex(idx + 1, 'next');
-          } else if (isTabComplete(tab)) {
-            state.showDoneForTab = tab;
-            saveState();
-            render();
-          }
+          if (idx < entries.length - 1) goToIndex(idx + 1, 'next');
+          else if (isTabComplete(tab)) { state.showDoneForTab = tab; saveState(); render(); }
         }, 420);
       }
     }
 
     function resetCurrentTab() {
       const tab = state.tab;
-      const entries = getEntries(tab);
-      entries.forEach((item) => {
-        delete state.counts[`${tab}:${item.id}`];
-      });
+      getEntries(tab).forEach((item) => { delete state.counts[`${tab}:${item.id}`]; });
       state.indexByTab[tab] = 0;
       state.showDoneForTab = null;
       saveState();
@@ -2847,7 +2177,6 @@
       const entries = getEntries(tab);
       const currentIdx = state.indexByTab[tab] || 0;
       els.dhikrList.innerHTML = '';
-
       entries.forEach((item, i) => {
         const c = getCount(tab, item.id);
         const done = c >= item.target;
@@ -2855,16 +2184,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `list-item${i === currentIdx ? ' current' : ''}${done ? ' completed' : ''}`;
-        btn.innerHTML = `
-          <span class="list-item-main">
-            ${buildMiniWidgetHTML(ratio, done ? '✓' : `${c}/${item.target}`, true)}
-            <span class="list-title">${i + 1}. ${item.title}</span>
-          </span>
-        `;
-        btn.addEventListener('click', () => {
-          els.listOverlay.classList.remove('open');
-          goToIndex(i);
-        });
+        btn.innerHTML = `<span class="list-item-main">${buildMiniWidgetHTML(ratio, done ? '✓' : `${c}/${item.target}`, true)}<span class="list-title">${i + 1}. ${item.title}</span></span>`;
+        btn.addEventListener('click', () => { els.listOverlay.classList.remove('open'); goToIndex(i); });
         els.dhikrList.appendChild(btn);
       });
     }
@@ -2877,55 +2198,64 @@
       saveState();
       render();
     });
-
-    els.toggleEnBtn.addEventListener('click', () => {
-      state.showEn = !state.showEn;
-      saveState();
-      render();
+    els.prayerLocBtn.addEventListener('click', () => {
+      els.notifOverlay.classList.add('open');
+      refreshPushStatus();
+    });
+    els.openAppearanceBtn.addEventListener('click', () => {
+      applyTheme(); applyFontScale(); applyFeedbackUI();
+      els.appearanceOverlay.classList.add('open');
+    });
+    els.closeAppearanceBtn.addEventListener('click', () => els.appearanceOverlay.classList.remove('open'));
+    els.appearanceOverlay.addEventListener('click', (e) => {
+      if (e.target === els.appearanceOverlay) els.appearanceOverlay.classList.remove('open');
     });
 
+    els.themeChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        prefs.theme = chip.dataset.themeChoice;
+        savePrefs();
+        applyTheme();
+      });
+    });
+
+    els.fontDecBtn.addEventListener('click', () => stepFontScale(-0.1));
+    els.fontIncBtn.addEventListener('click', () => stepFontScale(0.1));
+    els.fontResetBtn.addEventListener('click', () => { prefs.fontScale = 1; applyFontScale(); savePrefs(); });
+    els.cardFontDecBtn.addEventListener('click', () => stepFontScale(-0.1, true));
+    els.cardFontIncBtn.addEventListener('click', () => stepFontScale(0.1, true));
+
+    els.tapPulseToggle.addEventListener('change', (e) => { prefs.tapPulse = e.target.checked; savePrefs(); });
+    els.tapSoundToggle.addEventListener('change', (e) => {
+      prefs.tapSound = e.target.checked;
+      savePrefs();
+      if (prefs.tapSound) playTapSound(false);
+    });
+
+    els.toggleEnBtn.addEventListener('click', () => { state.showEn = !state.showEn; saveState(); render(); });
     els.counterBtn.addEventListener('click', handleCountTap);
     els.prevBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'));
     els.nextBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'));
-    els.resetBtn.addEventListener('click', () => {
-      if (state.tab === 'counter') {
-        handleFreeReset();
-      } else {
-        resetCurrentTab();
-      }
-    });
+    els.resetBtn.addEventListener('click', () => { if (state.tab === 'counter') handleFreeReset(); else resetCurrentTab(); });
     els.doneResetBtn.addEventListener('click', resetCurrentTab);
     els.doneSwitchBtn.addEventListener('click', () => {
       const next = els.doneSwitchBtn.dataset.next;
       if (!next) return;
-      state.tab = next;
-      state.showDoneForTab = null;
-      saveState();
-      render();
+      state.tab = next; state.showDoneForTab = null; saveState(); render();
     });
 
     els.openListBtn.addEventListener('click', () => {
-      if (state.tab === 'counter') {
-        renderSavedCountersList();
-        els.countersOverlay.classList.add('open');
-      } else {
-        renderJumpList();
-        els.listOverlay.classList.add('open');
-      }
+      if (state.tab === 'counter') { renderSavedCountersList(); els.countersOverlay.classList.add('open'); }
+      else { renderJumpList(); els.listOverlay.classList.add('open'); }
     });
     els.closeListBtn.addEventListener('click', () => els.listOverlay.classList.remove('open'));
-    els.listOverlay.addEventListener('click', (e) => {
-      if (e.target === els.listOverlay) els.listOverlay.classList.remove('open');
-    });
+    els.listOverlay.addEventListener('click', (e) => { if (e.target === els.listOverlay) els.listOverlay.classList.remove('open'); });
 
-    /* Free Counter Event Listeners */
     els.freeTapBtn.addEventListener('click', handleFreeTap);
     els.freeMinusBtn.addEventListener('click', handleFreeMinus);
     els.freeResetBtn.addEventListener('click', handleFreeReset);
-
     els.freeLabelInput.addEventListener('input', () => {
-      const c = getActiveCounter();
-      c.name = els.freeLabelInput.value.slice(0, 40);
+      getActiveCounter().name = els.freeLabelInput.value.slice(0, 40);
       saveFreeCounters();
     });
 
@@ -2933,25 +2263,14 @@
       chip.addEventListener('click', () => {
         const c = getActiveCounter();
         const t = chip.dataset.target;
-        if (t === 'none') {
-          c.target = null;
-          c.customMode = false;
-        } else if (t === 'custom') {
+        if (t === 'none') { c.target = null; c.customMode = false; }
+        else if (t === 'custom') {
           c.customMode = true;
-          if (!c.target || [33, 99, 100].includes(c.target)) {
-            c.target = 50;
-          }
+          if (!c.target || [33, 99, 100].includes(c.target)) c.target = 50;
           els.customTargetInput.value = String(c.target);
-        } else {
-          c.target = Number(t);
-          c.customMode = false;
-        }
-        saveFreeCounters();
-        renderFreeCounter();
-        if (t === 'custom') {
-          els.customTargetInput.focus();
-          els.customTargetInput.select();
-        }
+        } else { c.target = Number(t); c.customMode = false; }
+        saveFreeCounters(); renderFreeCounter();
+        if (t === 'custom') { els.customTargetInput.focus(); els.customTargetInput.select(); }
       });
     });
 
@@ -2960,40 +2279,33 @@
       const val = Math.floor(Number(els.customTargetInput.value));
       c.target = val > 0 ? Math.min(val, 1000000) : null;
       c.customMode = true;
-      saveFreeCounters();
-      renderFreeCounter();
+      saveFreeCounters(); renderFreeCounter();
     });
 
-    els.openSavedCountersBtn.addEventListener('click', () => {
-      renderSavedCountersList();
-      els.countersOverlay.classList.add('open');
-    });
+    els.openSavedCountersBtn.addEventListener('click', () => { renderSavedCountersList(); els.countersOverlay.classList.add('open'); });
     els.closeCountersBtn.addEventListener('click', () => els.countersOverlay.classList.remove('open'));
-    els.countersOverlay.addEventListener('click', (e) => {
-      if (e.target === els.countersOverlay) els.countersOverlay.classList.remove('open');
-    });
-
+    els.countersOverlay.addEventListener('click', (e) => { if (e.target === els.countersOverlay) els.countersOverlay.classList.remove('open'); });
     els.newCounterBtn.addEventListener('click', () => {
       const newId = `c${Date.now()}`;
       freeState.items.push({ id: newId, name: '', count: 0, target: null, customMode: false });
       freeState.activeId = newId;
-      saveFreeCounters();
-      disarmFreeReset();
+      saveFreeCounters(); disarmFreeReset();
       els.countersOverlay.classList.remove('open');
-      renderFreeCounter();
-      els.freeLabelInput.focus();
+      renderFreeCounter(); els.freeLabelInput.focus();
     });
 
     document.addEventListener('keydown', (e) => {
       if (
         els.notifOverlay.classList.contains('open') ||
         els.listOverlay.classList.contains('open') ||
-        els.countersOverlay.classList.contains('open')
+        els.countersOverlay.classList.contains('open') ||
+        els.appearanceOverlay.classList.contains('open')
       ) {
         if (e.key === 'Escape') {
           els.notifOverlay.classList.remove('open');
           els.listOverlay.classList.remove('open');
           els.countersOverlay.classList.remove('open');
+          els.appearanceOverlay.classList.remove('open');
         }
         return;
       }
@@ -3001,35 +2313,19 @@
       if (state.tab === 'home') return;
 
       if (state.tab === 'counter') {
-        if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowUp' || e.key === '+') {
-          e.preventDefault();
-          handleFreeTap();
-        } else if (e.key === 'Backspace' || e.key === 'ArrowDown' || e.key === '-') {
-          e.preventDefault();
-          handleFreeMinus();
-        }
+        if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowUp' || e.key === '+') { e.preventDefault(); handleFreeTap(); }
+        else if (e.key === 'Backspace' || e.key === 'ArrowDown' || e.key === '-') { e.preventDefault(); handleFreeMinus(); }
         return;
       }
 
-      if (e.code === 'Space' || e.key === 'Enter') {
-        e.preventDefault();
-        handleCountTap();
-      } else if (e.key === 'ArrowLeft') {
-        goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next');
-      } else if (e.key === 'ArrowRight') {
-        goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev');
-      }
+      if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); handleCountTap(); }
+      else if (e.key === 'ArrowLeft') goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next');
+      else if (e.key === 'ArrowRight') goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev');
     });
 
     /* Push Notifications & Service Worker */
-    function isIos() {
-      return /iphone|ipad|ipod/i.test(navigator.userAgent);
-    }
-
-    function isStandalone() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
+    function isIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+    function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
     function urlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
       const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -3048,73 +2344,40 @@
     }
 
     function updateLocUI() {
-      if (els.prayerNotifToggle) {
-        els.prayerNotifToggle.checked = Boolean(state.prayerNotifs);
-      }
+      if (els.prayerNotifToggle) els.prayerNotifToggle.checked = Boolean(state.prayerNotifs);
       if (!els.locStatusText) return;
-      if (
-        state.location &&
-        state.location.lat != null &&
-        state.location.lng != null &&
-        !state.location.isDefault
-      ) {
+      if (state.location && state.location.lat != null && state.location.lng != null && !state.location.isDefault) {
         els.locStatusText.textContent = `الموقع: ${state.location.lat}, ${state.location.lng} (${state.location.tz})`;
       } else {
         els.locStatusText.textContent = 'الموقع: الإسكندرية (افتراضي)';
       }
+      refreshPrayerCard(false);
     }
 
     async function getUserLocation(showFeedback = false) {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
       const fallback = { lat: 31.2001, lng: 29.9187, tz, isDefault: true };
-
       if (!navigator.geolocation) {
-        state.location = fallback;
-        saveState();
-        updateLocUI();
+        state.location = fallback; saveState(); updateLocUI();
         if (showFeedback) showToast('المتصفح لا يدعم تحديد الموقع — سيتم استخدام الإسكندرية.');
         return fallback;
       }
-
-      if (els.requestLocBtn) {
-        els.requestLocBtn.disabled = true;
-        els.requestLocBtn.textContent = 'جاري التحديد...';
-      }
-
+      if (els.requestLocBtn) { els.requestLocBtn.disabled = true; els.requestLocBtn.textContent = 'جاري التحديد...'; }
       return new Promise((resolve) => {
         const done = (loc) => {
-          if (els.requestLocBtn) {
-            els.requestLocBtn.disabled = false;
-            els.requestLocBtn.textContent = 'تحديد موقعي';
-          }
+          if (els.requestLocBtn) { els.requestLocBtn.disabled = false; els.requestLocBtn.textContent = 'تحديد موقعي'; }
           resolve(loc);
         };
-
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            const loc = {
-              lat: Number(pos.coords.latitude.toFixed(3)),
-              lng: Number(pos.coords.longitude.toFixed(3)),
-              tz,
-              isDefault: false
-            };
-            state.location = loc;
-            saveState();
-            updateLocUI();
+            const loc = { lat: Number(pos.coords.latitude.toFixed(3)), lng: Number(pos.coords.longitude.toFixed(3)), tz, isDefault: false };
+            state.location = loc; saveState(); updateLocUI();
             if (showFeedback) showToast('تم تحديث موقعك لمواقيت الصلاة.');
             done(loc);
           },
           () => {
-            state.location = state.location || fallback;
-            saveState();
-            updateLocUI();
-            if (showFeedback) {
-              showToast(
-                state.location.isDefault
-                  ? 'لم يتم منح إذن الموقع — سيتم استخدام الإسكندرية.'
-                  : 'تعذّر تحديث الموقع — تم الاحتفاظ بالموقع المحفوظ.'
-              );
-            }
+            state.location = state.location || fallback; saveState(); updateLocUI();
+            if (showFeedback) showToast(state.location.isDefault ? 'لم يتم منح إذن الموقع — سيتم استخدام الإسكندرية.' : 'تعذّر تحديث الموقع — تم الاحتفاظ بالموقع المحفوظ.');
             done(state.location);
           },
           { timeout: 8000 }
@@ -3131,117 +2394,73 @@
       if (isIos() && !isStandalone()) {
         box.classList.add('warn');
         box.textContent = 'على iPhone: لتفعيل إشعارات التطبيق، اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»، وافتح تطبيق «حصن» من الشاشة الرئيسية.';
-        els.enablePushBtn.disabled = true;
-        els.testNotifBtn.disabled = true;
-        els.disablePushBtn.classList.add('hidden');
-        els.notifDot.classList.remove('active');
+        els.enablePushBtn.disabled = true; els.testNotifBtn.disabled = true;
+        els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
         return;
       }
-
       if (!('serviceWorker' in navigator) || !('Notification' in window)) {
         box.classList.add('warn');
         box.textContent = 'هذا المتصفح لا يدعم إشعارات الويب. جرّب فتح التطبيق من الشاشة الرئيسية على iOS 16.4+ أو متصفح Chrome/Edge.';
-        els.enablePushBtn.disabled = true;
-        els.testNotifBtn.disabled = true;
+        els.enablePushBtn.disabled = true; els.testNotifBtn.disabled = true;
         return;
       }
-
       try {
         swReg = swReg || await navigator.serviceWorker.ready;
         currentSub = swReg.pushManager ? await swReg.pushManager.getSubscription() : null;
-      } catch {
-        currentSub = null;
-      }
+      } catch { currentSub = null; }
 
       if (!serverConfig) {
-        try {
-          const res = await fetch('/api/config', { cache: 'no-store' });
-          if (res.ok) serverConfig = await res.json();
-        } catch {
-          serverConfig = null;
-        }
+        try { const res = await fetch('/api/config', { cache: 'no-store' }); if (res.ok) serverConfig = await res.json(); }
+        catch { serverConfig = null; }
       }
 
       if (currentSub) {
         box.classList.add('ok');
         box.textContent = 'إشعارات الصباح والمساء مفعّلة على هذا الجهاز. تصلك التذكيرات يومياً حتى عند إغلاق التطبيق.';
         els.enablePushBtn.textContent = 'تحديث لغة الإشعار / إعادة المزامنة';
-        els.enablePushBtn.disabled = false;
-        els.testNotifBtn.disabled = false;
-        els.disablePushBtn.classList.remove('hidden');
-        els.notifDot.classList.add('active');
+        els.enablePushBtn.disabled = false; els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.remove('hidden'); els.notifDot.classList.add('active');
       } else if (Notification.permission === 'denied') {
         box.classList.add('warn');
         box.textContent = 'تم رفض إذن الإشعارات من إعدادات الجهاز. افتح إعدادات الهاتف ← الإشعارات ← حصن، وفعّل السماح بالإشعارات.';
-        els.enablePushBtn.disabled = true;
-        els.testNotifBtn.disabled = true;
-        els.disablePushBtn.classList.add('hidden');
-        els.notifDot.classList.remove('active');
+        els.enablePushBtn.disabled = true; els.testNotifBtn.disabled = true;
+        els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
       } else if (!serverConfig || !serverConfig.pushConfigured) {
         box.classList.add('warn');
         box.textContent = 'ملفات الخادم جاهزة، لكن مفاتيح VAPID أو Upstash Redis لم تُضَف بعد في إعدادات Vercel. يمكنك تجربة شكل الإشعار محلياً بالأسفل.';
         els.enablePushBtn.textContent = 'تفعيل إشعارات الصباح والمساء';
-        els.enablePushBtn.disabled = false;
-        els.testNotifBtn.disabled = false;
-        els.disablePushBtn.classList.add('hidden');
-        els.notifDot.classList.remove('active');
+        els.enablePushBtn.disabled = false; els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
       } else {
         box.textContent = 'فعّل الإشعارات ليصلك تذكير هادئ كل صباح وكل مساء.';
         els.enablePushBtn.textContent = 'تفعيل إشعارات الصباح والمساء';
-        els.enablePushBtn.disabled = false;
-        els.testNotifBtn.disabled = false;
-        els.disablePushBtn.classList.add('hidden');
-        els.notifDot.classList.remove('active');
+        els.enablePushBtn.disabled = false; els.testNotifBtn.disabled = false;
+        els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
       }
     }
 
     async function enablePush() {
       try {
-        if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-          showToast('أضف التطبيق للشاشة الرئيسية أولاً.');
-          return;
-        }
+        if (!('Notification' in window) || !('serviceWorker' in navigator)) { showToast('أضف التطبيق للشاشة الرئيسية أولاً.'); return; }
         const permission = await Notification.requestPermission();
-        if (permission !== 'granted') {
-          showToast('لم يتم منح إذن الإشعارات.');
-          await refreshPushStatus();
-          return;
-        }
+        if (permission !== 'granted') { showToast('لم يتم منح إذن الإشعارات.'); await refreshPushStatus(); return; }
 
         const res = await fetch('/api/config', { cache: 'no-store' });
         serverConfig = res.ok ? await res.json() : null;
         if (!serverConfig || !serverConfig.pushConfigured || !serverConfig.vapidPublicKey) {
-          showToast('أضف مفاتيح VAPID وUpstash Redis في Vercel أولاً.');
-          await refreshPushStatus();
-          return;
+          showToast('أضف مفاتيح VAPID وUpstash Redis في Vercel أولاً.'); await refreshPushStatus(); return;
         }
-
         swReg = swReg || await navigator.serviceWorker.ready;
         let sub = await swReg.pushManager.getSubscription();
         if (!sub) {
-          sub = await swReg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(serverConfig.vapidPublicKey)
-          });
+          sub = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(serverConfig.vapidPublicKey) });
         }
-
         const location = state.location || await getUserLocation(false);
         const saveRes = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            subscription: sub,
-            lang: state.notifLang,
-            prayerNotifs: Boolean(state.prayerNotifs),
-            location
-          })
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub, lang: state.notifLang, prayerNotifs: Boolean(state.prayerNotifs), location })
         });
-
-        if (!saveRes.ok) {
-          const err = await saveRes.json().catch(() => ({}));
-          throw new Error(err.error || 'فشل حفظ الاشتراك');
-        }
-
+        if (!saveRes.ok) { const err = await saveRes.json().catch(() => ({})); throw new Error(err.error || 'فشل حفظ الاشتراك'); }
         currentSub = sub;
         showToast('تم تفعيل إشعارات الصباح والمساء.');
         await refreshPushStatus();
@@ -3256,92 +2475,54 @@
         swReg = swReg || await navigator.serviceWorker.ready;
         const sub = await swReg.pushManager.getSubscription();
         if (sub) {
-          await fetch('/api/unsubscribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ endpoint: sub.endpoint })
-          }).catch(() => {});
+          await fetch('/api/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
           await sub.unsubscribe();
         }
-        currentSub = null;
-        showToast('تم إيقاف الإشعارات.');
-        await refreshPushStatus();
-      } catch {
-        showToast('حدث خطأ أثناء إيقاف الإشعارات.');
-      }
+        currentSub = null; showToast('تم إيقاف الإشعارات.'); await refreshPushStatus();
+      } catch { showToast('حدث خطأ أثناء إيقاف الإشعارات.'); }
     }
 
     async function sendLocalTestNotif() {
       try {
         const permission = await Notification.requestPermission();
-        if (permission !== 'granted') {
-          showToast('اسمح بالإشعارات أولاً لتجربة التنبيه.');
-          return;
-        }
+        if (permission !== 'granted') { showToast('اسمح بالإشعارات أولاً لتجربة التنبيه.'); return; }
         swReg = swReg || await navigator.serviceWorker.ready;
         const isMorning = state.tab === 'morning';
         const copy = NOTIF_COPY[state.notifLang === 'en' ? 'en' : 'ar'];
         await swReg.showNotification(isMorning ? copy.morningTitle : copy.eveningTitle, {
           body: isMorning ? copy.morningBody : copy.eveningBody,
-          icon: '/icon-192.png',
-          badge: '/icon-192.png',
-          tag: 'hisn-preview',
-          renotify: true,
-          dir: state.notifLang === 'en' ? 'ltr' : 'rtl',
-          lang: state.notifLang === 'en' ? 'en' : 'ar',
+          icon: '/icon-192.png', badge: '/icon-192.png', tag: 'hisn-preview', renotify: true,
+          dir: state.notifLang === 'en' ? 'ltr' : 'rtl', lang: state.notifLang === 'en' ? 'en' : 'ar',
           data: { url: isMorning ? '/?mode=morning' : '/?mode=evening' }
         });
         showToast('تم إرسال إشعار تجريبي.');
-      } catch {
-        showToast('تعذّر عرض الإشعار التجريبي على هذا المتصفح.');
-      }
+      } catch { showToast('تعذّر عرض الإشعار التجريبي على هذا المتصفح.'); }
     }
 
-    els.openNotifBtn.addEventListener('click', () => {
-      els.notifOverlay.classList.add('open');
-      refreshPushStatus();
-    });
+    els.openNotifBtn.addEventListener('click', () => { els.notifOverlay.classList.add('open'); refreshPushStatus(); });
     els.closeNotifBtn.addEventListener('click', () => els.notifOverlay.classList.remove('open'));
-    els.notifOverlay.addEventListener('click', (e) => {
-      if (e.target === els.notifOverlay) els.notifOverlay.classList.remove('open');
-    });
-
-    els.langArBtn.addEventListener('click', async () => {
-      state.notifLang = 'ar';
-      saveState();
-      updateNotifPreview();
-      if (currentSub) await enablePush();
-    });
-    els.langEnBtn.addEventListener('click', async () => {
-      state.notifLang = 'en';
-      saveState();
-      updateNotifPreview();
-      if (currentSub) await enablePush();
-    });
+    els.notifOverlay.addEventListener('click', (e) => { if (e.target === els.notifOverlay) els.notifOverlay.classList.remove('open'); });
+    els.langArBtn.addEventListener('click', async () => { state.notifLang = 'ar'; saveState(); updateNotifPreview(); if (currentSub) await enablePush(); });
+    els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; saveState(); updateNotifPreview(); if (currentSub) await enablePush(); });
 
     if (els.prayerNotifToggle) {
       els.prayerNotifToggle.addEventListener('change', async (e) => {
-        state.prayerNotifs = e.target.checked;
-        saveState();
-        if (state.prayerNotifs && (!state.location || state.location.isDefault)) {
-          await getUserLocation(true);
-        }
+        state.prayerNotifs = e.target.checked; saveState();
+        if (state.prayerNotifs && (!state.location || state.location.isDefault)) await getUserLocation(true);
         if (currentSub) await enablePush();
       });
     }
-
     if (els.requestLocBtn) {
       els.requestLocBtn.addEventListener('click', async () => {
         await getUserLocation(true);
         if (currentSub) await enablePush();
       });
     }
-
     els.enablePushBtn.addEventListener('click', enablePush);
     els.disablePushBtn.addEventListener('click', disablePush);
     els.testNotifBtn.addEventListener('click', sendLocalTestNotif);
 
-    /* Register Service Worker */
+    /* Service Worker Registration */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
@@ -3350,12 +2531,34 @@
             currentSub = await swReg.pushManager.getSubscription();
             if (currentSub) els.notifDot.classList.add('active');
           }
-        } catch (err) {
-          console.warn('SW registration failed:', err);
-        }
+        } catch (err) { console.warn('SW registration failed:', err); }
       });
     }
 
+    /* Live Countdown Timer & Visibility Sync */
+    setInterval(() => {
+      if (!document.hidden && state.tab === 'home') {
+        const nowKey = getLocalDateKey();
+        if (state.date !== nowKey) {
+          state = loadState();
+          render();
+          refreshPrayerCard(true);
+          return;
+        }
+        tickPrayerCountdown();
+      }
+    }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.tab === 'home') {
+        refreshPrayerCard(false);
+        renderStreak();
+      }
+    });
+
+    applyTheme();
+    applyFontScale();
+    applyFeedbackUI();
     render();
   </script>
 </body>
