@@ -1397,6 +1397,13 @@
       </div>
 
       <div class="sheet-actions">
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; margin-bottom:10px; border:1px solid #e2ddd2; border-radius:14px; background:#f7f4ee; cursor:pointer;">
+  <div style="text-align:right;">
+    <div style="font-weight:700; color:#233d33; font-size:14px;">إشعارات مواقيت الصلاة</div>
+    <div style="font-size:12px; color:#6b706c;">تنبيه تلقائي حسب موقعك (الفجر، الظهر، العصر، المغرب، العشاء)</div>
+  </div>
+  <input type="checkbox" id="prayerNotifToggle" style="width:20px; height:20px; accent-color:#26463b; cursor:pointer;" />
+</label>
         <button class="btn btn-primary" id="enablePushBtn" type="button">تفعيل إشعارات الصباح والمساء</button>
         <button class="btn btn-secondary" id="testNotifBtn" type="button">تجربة شكل الإشعار الآن</button>
         <button class="btn btn-danger hidden" id="disablePushBtn" type="button">إيقاف الإشعارات</button>
@@ -2671,7 +2678,13 @@ async function getUserLocation() {
 const saveRes = await fetch('/api/subscribe', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ subscription: sub, lang: state.notifLang, location })
+  body: JSON.stringify({
+    subscription: sub,
+    lang: state.notifLang,
+    location,
+    prayerNotifs: !!state.prayerNotifs
+  })
+});
 });
 
         if (!saveRes.ok) {
@@ -2776,6 +2789,16 @@ const saveRes = await fetch('/api/subscribe', {
     }
 
     render();
+    state.prayerNotifs = localStorage.getItem('prayerNotifs') === 'true';
+
+const prayerToggle = document.getElementById('prayerNotifToggle');
+if (prayerToggle) {
+  prayerToggle.checked = state.prayerNotifs;
+  prayerToggle.addEventListener('change', (e) => {
+    state.prayerNotifs = e.target.checked;
+    localStorage.setItem('prayerNotifs', state.prayerNotifs);
+  });
+}
   </script>
 </body>
 </html>
