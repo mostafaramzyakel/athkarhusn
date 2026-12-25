@@ -1396,6 +1396,19 @@
         </div>
       </div>
 
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--cream);cursor:pointer;">
+        <div style="text-align:right;">
+          <div style="font-weight:700;color:var(--sage-dark);font-size:0.9rem;">إشعارات مواقيت الصلاة</div>
+          <div style="font-size:0.78rem;color:var(--muted);line-height:1.45;">تنبيه تلقائي حسب موقعك (الفجر، الظهر، العصر، المغرب، العشاء)</div>
+        </div>
+        <input type="checkbox" id="prayerNotifToggle" style="width:20px;height:20px;accent-color:var(--sage);cursor:pointer;flex-shrink:0;">
+      </label>
+
+      <div id="locBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(47,79,66,0.04);font-size:0.8rem;color:var(--muted);">
+        <span id="locStatusText">الموقع: الإسكندرية (افتراضي)</span>
+        <button type="button" id="requestLocBtn" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;border-radius:10px;white-space:nowrap;">تحديد موقعي</button>
+      </div>
+
       <div class="sheet-actions">
         <button class="btn btn-primary" id="enablePushBtn" type="button">تفعيل إشعارات الصباح والمساء</button>
         <button class="btn btn-secondary" id="testNotifBtn" type="button">تجربة شكل الإشعار الآن</button>
@@ -1774,6 +1787,8 @@
         tab: getTabFromUrl() || defaultTabByTime(),
         showEn: false,
         notifLang: 'ar',
+        prayerNotifs: false,
+        location: null,
         indexByTab: { morning: 0, evening: 0, all: 0 },
         counts: {}
       };
@@ -1787,12 +1802,16 @@
             ...fallback,
             showEn: Boolean(parsed.showEn),
             notifLang: parsed.notifLang === 'en' ? 'en' : 'ar',
+            prayerNotifs: Boolean(parsed.prayerNotifs),
+            location: parsed.location || null,
             tab: tabFromUrl || defaultTabByTime()
           };
         }
         return {
           ...fallback,
           ...parsed,
+          prayerNotifs: Boolean(parsed.prayerNotifs),
+          location: parsed.location || null,
           tab: tabFromUrl || parsed.tab || defaultTabByTime(),
           indexByTab: { morning: 0, evening: 0, all: 0, ...(parsed.indexByTab || {}) },
           counts: parsed.counts || {}
@@ -1935,6 +1954,9 @@
       enablePushBtn: document.getElementById('enablePushBtn'),
       testNotifBtn: document.getElementById('testNotifBtn'),
       disablePushBtn: document.getElementById('disablePushBtn'),
+      prayerNotifToggle: document.getElementById('prayerNotifToggle'),
+      locStatusText: document.getElementById('locStatusText'),
+      requestLocBtn: document.getElementById('requestLocBtn'),
       progressWrap: document.getElementById('progressWrap'),
       countCounter: document.getElementById('count-counter'),
       counterCard: document.getElementById('counterCard'),
@@ -2420,6 +2442,7 @@
     els.listOverlay.addEventListener('click', (e) => {
       if (e.target === els.listOverlay) els.listOverlay.classList.remove('open');
     });
+
     /* Free Counter Event Listeners */
     els.freeTapBtn.addEventListener('click', handleFreeTap);
     els.freeMinusBtn.addEventListener('click', handleFreeMinus);
@@ -2486,7 +2509,6 @@
       els.freeLabelInput.focus();
     });
 
-
     document.addEventListener('keydown', (e) => {
       if (
         els.notifOverlay.classList.contains('open') ||
@@ -2549,8 +2571,84 @@
       els.prevEveningBody.textContent = copy.eveningBody;
     }
 
+    function updateLocUI() {
+      if (els.prayerNotifToggle) {
+        els.prayerNotifToggle.checked = Boolean(state.prayerNotifs);
+      }
+      if (!els.locStatusText) return;
+      if (
+        state.location &&
+        state.location.lat != null &&
+        state.location.lng != null &&
+        !state.location.isDefault
+      ) {
+        els.locStatusText.textContent = `الموقع: ${state.location.lat}, ${state.location.lng} (${state.location.tz})`;
+      } else {
+        els.locStatusText.textContent = 'الموقع: الإسكندرية (افتراضي)';
+      }
+    }
+
+    async function getUserLocation(showFeedback = false) {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
+      const fallback = { lat: 31.2001, lng: 29.9187, tz, isDefault: true };
+
+      if (!navigator.geolocation) {
+        state.location = fallback;
+        saveState();
+        updateLocUI();
+        if (showFeedback) showToast('المتصفح لا يدعم تحديد الموقع — سيتم استخدام الإسكندرية.');
+        return fallback;
+      }
+
+      if (els.requestLocBtn) {
+        els.requestLocBtn.disabled = true;
+        els.requestLocBtn.textContent = 'جاري التحديد...';
+      }
+
+      return new Promise((resolve) => {
+        const done = (loc) => {
+          if (els.requestLocBtn) {
+            els.requestLocBtn.disabled = false;
+            els.requestLocBtn.textContent = 'تحديد موقعي';
+          }
+          resolve(loc);
+        };
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const loc = {
+              lat: Number(pos.coords.latitude.toFixed(3)),
+              lng: Number(pos.coords.longitude.toFixed(3)),
+              tz,
+              isDefault: false
+            };
+            state.location = loc;
+            saveState();
+            updateLocUI();
+            if (showFeedback) showToast('تم تحديث موقعك لمواقيت الصلاة.');
+            done(loc);
+          },
+          () => {
+            state.location = state.location || fallback;
+            saveState();
+            updateLocUI();
+            if (showFeedback) {
+              showToast(
+                state.location.isDefault
+                  ? 'لم يتم منح إذن الموقع — سيتم استخدام الإسكندرية.'
+                  : 'تعذّر تحديث الموقع — تم الاحتفاظ بالموقع المحفوظ.'
+              );
+            }
+            done(state.location);
+          },
+          { timeout: 8000 }
+        );
+      });
+    }
+
     async function refreshPushStatus() {
       updateNotifPreview();
+      updateLocUI();
       const box = els.notifStatusBox;
       box.className = 'status-box';
 
@@ -2651,10 +2749,16 @@
           });
         }
 
+        const location = state.location || await getUserLocation(false);
         const saveRes = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscription: sub, lang: state.notifLang })
+          body: JSON.stringify({
+            subscription: sub,
+            lang: state.notifLang,
+            prayerNotifs: Boolean(state.prayerNotifs),
+            location
+          })
         });
 
         if (!saveRes.ok) {
@@ -2738,6 +2842,24 @@
       updateNotifPreview();
       if (currentSub) await enablePush();
     });
+
+    if (els.prayerNotifToggle) {
+      els.prayerNotifToggle.addEventListener('change', async (e) => {
+        state.prayerNotifs = e.target.checked;
+        saveState();
+        if (state.prayerNotifs && (!state.location || state.location.isDefault)) {
+          await getUserLocation(true);
+        }
+        if (currentSub) await enablePush();
+      });
+    }
+
+    if (els.requestLocBtn) {
+      els.requestLocBtn.addEventListener('click', async () => {
+        await getUserLocation(true);
+        if (currentSub) await enablePush();
+      });
+    }
 
     els.enablePushBtn.addEventListener('click', enablePush);
     els.disablePushBtn.addEventListener('click', disablePush);
