@@ -6,6 +6,8 @@ import {
   deleteSubscriptionByKey
 } from './_redis.js';
 
+const PRAYER_TYPES = new Set(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+
 const MESSAGES = {
   morning: {
     ar: {
@@ -42,6 +44,96 @@ const MESSAGES = {
       dir: 'ltr',
       lang: 'en'
     }
+  },
+  fajr: {
+    ar: {
+      title: 'حان وقت صلاة الفجر',
+      body: 'الصلاة خير من النوم — أقم صلاتك ثم ابدأ يومك بأذكار الصباح',
+      tag: 'prayer-fajr',
+      url: '/?mode=morning',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Fajr Prayer Time',
+      body: 'Time for Fajr prayer. Start your day with remembrance.',
+      tag: 'prayer-fajr',
+      url: '/?mode=morning',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  dhuhr: {
+    ar: {
+      title: 'حان وقت صلاة الظهر',
+      body: 'استرح من مشاغل يومك وأقم صلاة الظهر',
+      tag: 'prayer-dhuhr',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Dhuhr Prayer Time',
+      body: 'Pause your day for Dhuhr prayer and find calm.',
+      tag: 'prayer-dhuhr',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  asr: {
+    ar: {
+      title: 'حان وقت صلاة العصر',
+      body: 'حان وقت صلاة العصر — لا تنسَ أذكار المساء بعدها',
+      tag: 'prayer-asr',
+      url: '/?mode=evening',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Asr Prayer Time',
+      body: 'Time for Asr prayer. Evening athkar follow.',
+      tag: 'prayer-asr',
+      url: '/?mode=evening',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  maghrib: {
+    ar: {
+      title: 'حان وقت صلاة المغرب',
+      body: 'أقم صلاة المغرب واختم نهارك بذكر الله',
+      tag: 'prayer-maghrib',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Maghrib Prayer Time',
+      body: 'Time for Maghrib prayer as the day comes to a close.',
+      tag: 'prayer-maghrib',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  isha: {
+    ar: {
+      title: 'حان وقت صلاة العشاء',
+      body: 'أقم صلاة العشاء واجعلها طمأنينة لليلتك',
+      tag: 'prayer-isha',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Isha Prayer Time',
+      body: 'Time for Isha prayer. End your night in peace.',
+      tag: 'prayer-isha',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
   }
 };
 
@@ -71,8 +163,10 @@ export default async function handler(req, res) {
   }
 
   const type = String(req.query.type || '').toLowerCase();
-  if (type !== 'morning' && type !== 'evening') {
-    return res.status(400).json({ error: 'Query parameter ?type=morning or ?type=evening is required.' });
+  if (!Object.hasOwn(MESSAGES, type)) {
+    return res.status(400).json({
+      error: `Invalid ?type=. Allowed values: ${Object.keys(MESSAGES).join(', ')}.`
+    });
   }
 
   const publicKey = process.env.VAPID_PUBLIC_KEY;
@@ -90,12 +184,19 @@ export default async function handler(req, res) {
 
   try {
     const records = await loadAllSubscriptions();
+    const isPrayer = PRAYER_TYPES.has(type);
     let sent = 0;
+    let skipped = 0;
     let failed = 0;
     let pruned = 0;
 
     await Promise.all(
       records.map(async (item) => {
+        if (isPrayer && !item.prayerNotifs) {
+          skipped += 1;
+          return;
+        }
+
         const lang = item.lang === 'en' ? 'en' : 'ar';
         const payload = JSON.stringify(MESSAGES[type][lang]);
         try {
@@ -122,6 +223,7 @@ export default async function handler(req, res) {
       type,
       total: records.length,
       sent,
+      skipped,
       failed,
       pruned
     });
