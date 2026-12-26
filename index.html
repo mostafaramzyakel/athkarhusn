@@ -908,6 +908,70 @@
   border-color: var(--sage-btn);
   font-weight: 700;
 }
+    /* Iqama Notification Controls */
+    .iqama-panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--virtue-bg);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .iqama-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .iqama-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .iqama-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .iqama-prayer-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      min-width: 58px;
+    }
+    .iqama-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .iqama-select,
+    .iqama-custom-input {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      outline: none;
+    }
+    .iqama-select {
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .iqama-custom-input {
+      width: 66px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .iqama-select:focus,
+    .iqama-custom-input:focus {
+      border-color: var(--sage);
+    }
 
   </style>
 </head>
@@ -1303,6 +1367,94 @@
         </div>
         <input type="checkbox" id="prayerNotifToggle">
       </label>
+      <label class="pref-row">
+        <div style="text-align:right;">
+          <div class="pref-title">إشعارات الإقامة</div>
+          <div class="pref-sub">تذكير بعد الأذان بالمدة التي تختارها لكل صلاة</div>
+        </div>
+        <input type="checkbox" id="iqamaNotifToggle">
+      </label>
+
+      <div class="iqama-panel hidden" id="iqamaPanel">
+        <p class="iqama-hint">اختر الدقائق بعد الأذان (5 إلى 30 دقيقة تصل في وقتها؛ القيمة المخصصة تصل في أقرب فحص خلال 5 دقائق):</p>
+        <div class="iqama-grid" id="iqamaGrid">
+          <div class="iqama-row" data-prayer="fajr">
+            <span class="iqama-prayer-name">الفجر</span>
+            <div class="iqama-ctrl-group">
+              <select class="iqama-select" aria-label="مدة إقامة الفجر">
+                <option value="5">5 د</option>
+                <option value="10">10 د</option>
+                <option value="15">15 د</option>
+                <option value="20">20 د</option>
+                <option value="25">25 د</option>
+                <option value="30">30 د</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <input type="number" min="1" max="60" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق إقامة الفجر المخصصة">
+            </div>
+          </div>
+          <div class="iqama-row" data-prayer="dhuhr">
+            <span class="iqama-prayer-name">الظهر</span>
+            <div class="iqama-ctrl-group">
+              <select class="iqama-select" aria-label="مدة إقامة الظهر">
+                <option value="5">5 د</option>
+                <option value="10">10 د</option>
+                <option value="15">15 د</option>
+                <option value="20">20 د</option>
+                <option value="25">25 د</option>
+                <option value="30">30 د</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <input type="number" min="1" max="60" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق إقامة الظهر المخصصة">
+            </div>
+          </div>
+          <div class="iqama-row" data-prayer="asr">
+            <span class="iqama-prayer-name">العصر</span>
+            <div class="iqama-ctrl-group">
+              <select class="iqama-select" aria-label="مدة إقامة العصر">
+                <option value="5">5 د</option>
+                <option value="10">10 د</option>
+                <option value="15">15 د</option>
+                <option value="20">20 د</option>
+                <option value="25">25 د</option>
+                <option value="30">30 د</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <input type="number" min="1" max="60" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق إقامة العصر المخصصة">
+            </div>
+          </div>
+          <div class="iqama-row" data-prayer="maghrib">
+            <span class="iqama-prayer-name">المغرب</span>
+            <div class="iqama-ctrl-group">
+              <select class="iqama-select" aria-label="مدة إقامة المغرب">
+                <option value="5">5 د</option>
+                <option value="10">10 د</option>
+                <option value="15">15 د</option>
+                <option value="20">20 د</option>
+                <option value="25">25 د</option>
+                <option value="30">30 د</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <input type="number" min="1" max="60" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق إقامة المغرب المخصصة">
+            </div>
+          </div>
+          <div class="iqama-row" data-prayer="isha">
+            <span class="iqama-prayer-name">العشاء</span>
+            <div class="iqama-ctrl-group">
+              <select class="iqama-select" aria-label="مدة إقامة العشاء">
+                <option value="5">5 د</option>
+                <option value="10">10 د</option>
+                <option value="15">15 د</option>
+                <option value="20">20 د</option>
+                <option value="25">25 د</option>
+                <option value="30">30 د</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <input type="number" min="1" max="60" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق إقامة العشاء المخصصة">
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div id="locBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--virtue-bg);font-size:0.8rem;color:var(--muted);">
         <span id="locStatusText">الموقع: الإسكندرية (افتراضي)</span>
@@ -1406,6 +1558,39 @@
       { key: 'Maghrib', ar: 'المغرب' },
       { key: 'Isha', ar: 'العشاء' }
     ];
+    const DEFAULT_IQAMA_DELAYS = {
+      fajr: 20,
+      dhuhr: 15,
+      asr: 15,
+      maghrib: 10,
+      isha: 15
+    };
+    const IQAMA_PRESETS = [5, 10, 15, 20, 25, 30];
+
+    function sanitizeIqamaDelays(input) {
+      const out = {};
+      const src = input && typeof input === 'object' ? input : {};
+      for (const [prayer, fallback] of Object.entries(DEFAULT_IQAMA_DELAYS)) {
+        const raw = src[prayer];
+        const hasValue = raw !== null && raw !== undefined && raw !== '';
+        const val = hasValue ? Number(raw) : NaN;
+        out[prayer] = Number.isFinite(val) && val > 0
+          ? Math.min(60, Math.max(1, Math.round(val)))
+          : fallback;
+      }
+      return out;
+    }
+
+    function sanitizeIqamaCustom(input, delays) {
+      const out = {};
+      const src = input && typeof input === 'object' ? input : {};
+      for (const prayer of Object.keys(DEFAULT_IQAMA_DELAYS)) {
+        out[prayer] = typeof src[prayer] === 'boolean'
+          ? src[prayer]
+          : !IQAMA_PRESETS.includes(delays[prayer]);
+      }
+      return out;
+    }
 
     const ICONS = {
       sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -1489,23 +1674,32 @@
       return VALID_TABS.has(val) ? val : null;
     }
 
-    function loadState() {
+       function loadState() {
       const today = getLocalDateKey();
       const tabFromUrl = getTabFromUrl();
       const fallback = {
         date: today, tab: tabFromUrl || 'home', showEn: false, notifLang: 'ar',
-        prayerNotifs: false, location: null, indexByTab: {}, counts: {}
+        prayerNotifs: false,
+        iqamaNotifs: false,
+        iqamaDelays: { ...DEFAULT_IQAMA_DELAYS },
+        iqamaCustom: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
+        location: null, indexByTab: {}, counts: {}
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
+        const iqamaDelays = sanitizeIqamaDelays(parsed.iqamaDelays);
+        const iqamaCustom = sanitizeIqamaCustom(parsed.iqamaCustom, iqamaDelays);
         if (parsed.date !== today) {
           return {
             ...fallback,
             showEn: Boolean(parsed.showEn),
             notifLang: parsed.notifLang === 'en' ? 'en' : 'ar',
             prayerNotifs: Boolean(parsed.prayerNotifs),
+            iqamaNotifs: Boolean(parsed.iqamaNotifs),
+            iqamaDelays,
+            iqamaCustom,
             location: parsed.location || null
           };
         }
@@ -1513,6 +1707,9 @@
         return {
           ...fallback, ...parsed,
           prayerNotifs: Boolean(parsed.prayerNotifs),
+          iqamaNotifs: Boolean(parsed.iqamaNotifs),
+          iqamaDelays,
+          iqamaCustom,
           location: parsed.location || null,
           tab: tabFromUrl || savedTab,
           indexByTab: { ...(parsed.indexByTab || {}) },
@@ -1520,6 +1717,7 @@
         };
       } catch { return fallback; }
     }
+
 
     function loadPrefs() {
       const fallback = { theme: 'light', fontScale: 1, tapPulse: true, tapSound: false };
@@ -1691,6 +1889,9 @@
       testNotifBtn: document.getElementById('testNotifBtn'),
       disablePushBtn: document.getElementById('disablePushBtn'),
       prayerNotifToggle: document.getElementById('prayerNotifToggle'),
+      iqamaNotifToggle: document.getElementById('iqamaNotifToggle'),
+      iqamaPanel: document.getElementById('iqamaPanel'),
+      iqamaRows: document.querySelectorAll('.iqama-row'),
       locStatusText: document.getElementById('locStatusText'),
       requestLocBtn: document.getElementById('requestLocBtn'),
       progressWrap: document.getElementById('progressWrap'),
@@ -2653,6 +2854,31 @@
       }
       refreshPrayerCard(false);
     }
+    function updateIqamaUI() {
+      if (els.iqamaNotifToggle) els.iqamaNotifToggle.checked = Boolean(state.iqamaNotifs);
+      if (els.iqamaPanel) els.iqamaPanel.classList.toggle('hidden', !state.iqamaNotifs);
+      if (!els.iqamaRows) return;
+
+      const delays = sanitizeIqamaDelays(state.iqamaDelays);
+      const customFlags = sanitizeIqamaCustom(state.iqamaCustom, delays);
+      state.iqamaDelays = delays;
+      state.iqamaCustom = customFlags;
+
+      els.iqamaRows.forEach((row) => {
+        const prayer = row.dataset.prayer;
+        const selectEl = row.querySelector('.iqama-select');
+        const inputEl = row.querySelector('.iqama-custom-input');
+        if (!prayer || !selectEl || !inputEl) return;
+
+        const val = delays[prayer];
+        const isCustom = Boolean(customFlags[prayer]);
+        selectEl.value = isCustom ? 'custom' : String(val);
+        inputEl.classList.toggle('hidden', !isCustom);
+        if (isCustom && document.activeElement !== inputEl) {
+          inputEl.value = String(val);
+        }
+      });
+    }
 
     async function getUserLocation(showFeedback = false) {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
@@ -2688,6 +2914,7 @@
     async function refreshPushStatus() {
       updateNotifPreview();
       updateLocUI();
+      updateIqamaUI();
       const box = els.notifStatusBox;
       box.className = 'status-box';
 
@@ -2739,7 +2966,7 @@
       }
     }
 
-    async function enablePush() {
+    async function enablePush(successToast = 'تم تفعيل إشعارات الصباح والمساء.') {
       try {
         if (!('Notification' in window) || !('serviceWorker' in navigator)) { showToast('أضف التطبيق للشاشة الرئيسية أولاً.'); return; }
         const permission = await Notification.requestPermission();
@@ -2757,13 +2984,20 @@
         }
         const location = state.location || await getUserLocation(false);
         const saveRes = await fetch('/api/subscribe', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscription: sub, lang: state.notifLang, prayerNotifs: Boolean(state.prayerNotifs), location })
-        });
-        if (!saveRes.ok) { const err = await saveRes.json().catch(() => ({})); throw new Error(err.error || 'فشل حفظ الاشتراك'); }
-        currentSub = sub;
-        showToast('تم تفعيل إشعارات الصباح والمساء.');
-        await refreshPushStatus();
+  method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    subscription: sub,
+    lang: state.notifLang,
+    prayerNotifs: Boolean(state.prayerNotifs),
+    iqamaNotifs: Boolean(state.iqamaNotifs),
+    iqamaDelays: sanitizeIqamaDelays(state.iqamaDelays),
+    location
+  })
+});
+if (!saveRes.ok) { const err = await saveRes.json().catch(() => ({})); throw new Error(err.error || 'فشل حفظ الاشتراك'); }
+currentSub = sub;
+showToast(typeof successToast === 'string' ? successToast : 'تم تفعيل إشعارات الصباح والمساء.');
+await refreshPushStatus();
       } catch (err) {
         console.error(err);
         showToast(err.message || 'تعذّر تفعيل الإشعارات.');
@@ -2802,20 +3036,81 @@
     els.openNotifBtn.addEventListener('click', () => { els.notifOverlay.classList.add('open'); refreshPushStatus(); });
     els.closeNotifBtn.addEventListener('click', () => els.notifOverlay.classList.remove('open'));
     els.notifOverlay.addEventListener('click', (e) => { if (e.target === els.notifOverlay) els.notifOverlay.classList.remove('open'); });
-    els.langArBtn.addEventListener('click', async () => { state.notifLang = 'ar'; saveState(); updateNotifPreview(); if (currentSub) await enablePush(); });
-    els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; saveState(); updateNotifPreview(); if (currentSub) await enablePush(); });
+   els.langArBtn.addEventListener('click', async () => { state.notifLang = 'ar'; saveState(); updateNotifPreview(); if (currentSub) await enablePush('تم تحديث لغة الإشعارات إلى العربية.'); });
+els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; saveState(); updateNotifPreview(); if (currentSub) await enablePush('تم تحديث لغة الإشعارات إلى الإنجليزية.'); });
+
 
     if (els.prayerNotifToggle) {
       els.prayerNotifToggle.addEventListener('change', async (e) => {
         state.prayerNotifs = e.target.checked; saveState();
         if (state.prayerNotifs && (!state.location || state.location.isDefault)) await getUserLocation(true);
-        if (currentSub) await enablePush();
+               if (currentSub) {
+          await enablePush(
+            state.prayerNotifs
+              ? 'تم تفعيل إشعارات مواقيت الصلاة.'
+              : 'تم إيقاف إشعارات مواقيت الصلاة.'
+          );
+        }
+
       });
     }
+        if (els.iqamaNotifToggle) {
+      els.iqamaNotifToggle.addEventListener('change', async (e) => {
+        state.iqamaNotifs = e.target.checked;
+        saveState();
+        updateIqamaUI();
+        if (state.iqamaNotifs && (!state.location || state.location.isDefault)) await getUserLocation(true);
+        if (currentSub) await enablePush('تم حفظ إعدادات الإقامة.');
+      });
+    }
+    if (els.iqamaRows) {
+      els.iqamaRows.forEach((row) => {
+        const prayer = row.dataset.prayer;
+        const selectEl = row.querySelector('.iqama-select');
+        const inputEl = row.querySelector('.iqama-custom-input');
+        if (!prayer || !selectEl || !inputEl) return;
+
+        selectEl.addEventListener('change', async () => {
+          if (selectEl.value === 'custom') {
+            state.iqamaCustom[prayer] = true;
+            saveState();
+            updateIqamaUI();
+            inputEl.focus();
+            inputEl.select();
+            return;
+          }
+          state.iqamaCustom[prayer] = false;
+          state.iqamaDelays[prayer] = Number(selectEl.value);
+          saveState();
+          updateIqamaUI();
+          if (currentSub) await enablePush('تم حفظ وقت الإقامة.');
+        });
+
+        inputEl.addEventListener('input', () => {
+          if (inputEl.value === '') return;
+          const num = Math.round(Number(inputEl.value));
+          if (!Number.isFinite(num) || num < 1) return;
+          state.iqamaDelays[prayer] = Math.min(60, num);
+          saveState();
+        });
+
+        inputEl.addEventListener('change', async () => {
+          const num = Math.round(Number(inputEl.value));
+          if (inputEl.value !== '' && Number.isFinite(num) && num >= 1) {
+            state.iqamaDelays[prayer] = Math.min(60, num);
+          }
+          inputEl.value = String(state.iqamaDelays[prayer]);
+          saveState();
+          if (currentSub) await enablePush('تم حفظ وقت الإقامة.');
+        });
+      });
+    }
+
     if (els.requestLocBtn) {
       els.requestLocBtn.addEventListener('click', async () => {
         await getUserLocation(true);
-        if (currentSub) await enablePush();
+        if (currentSub) await enablePush('تم حفظ موقعك لمواقيت الصلاة.');
+
       });
     }
     els.enablePushBtn.addEventListener('click', enablePush);
