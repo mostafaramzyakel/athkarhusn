@@ -893,6 +893,15 @@
   z-index: 100;
   pointer-events: none;
 }
+    #dhikrCard {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #dhikrCard,
+    #counterCard {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
 
   </style>
 </head>
@@ -2349,7 +2358,7 @@
         els.counterTarget.textContent = isDone ? 'اكتمل' : `من ${item.target}`;
         els.counterHint.textContent = isDone
           ? 'تم هذا الذكر — اضغط «التالي» أو انتظر لحظة'
-          : 'اضغط للعد أو استخدم زر المسافة';
+          : 'اضغط في أي مكان بالبطاقة للعد أو استخدم زر المسافة';
 
         els.navIndex.textContent = `${idx + 1} / ${entries.length}`;
         els.prevBtn.disabled = idx === 0;
@@ -2506,6 +2515,14 @@
 
     els.toggleEnBtn.addEventListener('click', () => { state.showEn = !state.showEn; saveState(); render(); });
     els.counterBtn.addEventListener('click', handleCountTap);
+        els.dhikrCard.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, select, textarea, label')) return;
+      if (els.dhikrCard.classList.contains('slide-out-left') || els.dhikrCard.classList.contains('slide-out-right')) return;
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().length > 0) return;
+      handleCountTap();
+    });
+
     els.prevBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'));
     els.nextBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'));
     els.resetBtn.addEventListener('click', () => { if (state.tab === 'counter') handleFreeReset(); else resetCurrentTab(); });
@@ -2524,6 +2541,11 @@
     els.listOverlay.addEventListener('click', (e) => { if (e.target === els.listOverlay) els.listOverlay.classList.remove('open'); });
 
     els.freeTapBtn.addEventListener('click', handleFreeTap);
+        els.counterCard.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, select, textarea, label')) return;
+      handleFreeTap();
+    });
+
     els.freeMinusBtn.addEventListener('click', handleFreeMinus);
     els.freeResetBtn.addEventListener('click', handleFreeReset);
     els.freeLabelInput.addEventListener('input', () => {
