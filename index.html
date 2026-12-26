@@ -437,7 +437,7 @@
       border: 2.5px solid var(--sage); opacity: 0; pointer-events: none; transform: scale(0.94);
     }
     .tap-ripple-host.tap-pulse::after { animation: tapRingPulse 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
-    .tap-ripple-host.tap-pulse-done::after { border-color: var(--gold); animation: tapRingDone 0.56s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tap-ripple-host.tap-pulse-done::after { border-color: var(--gold); animation: tapRingDone 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes tapRingPulse {
       0% { opacity: 0.65; transform: scale(0.94); }
       100% { opacity: 0; transform: scale(1.28); }
@@ -715,6 +715,170 @@
     .list-item-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .list-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hidden { display: none !important; }
+    /* Smart Now Card */
+.now-card {
+  width: 100%; border: 1px solid var(--gold-border); border-radius: var(--radius);
+  background: var(--card); padding: 13px 15px; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; cursor: pointer; text-align: right;
+  font-family: inherit; box-shadow: var(--shadow-sm); margin-bottom: 2px;
+}
+.now-card:active { transform: scale(0.99); }
+.now-eyebrow { font-size: 0.74rem; color: var(--gold-text); font-weight: 700; display: block; margin-bottom: 2px; }
+.now-title { font-size: 1rem; color: var(--ink); font-weight: 700; display: block; }
+.now-cta {
+  padding: 6px 12px; border-radius: 999px; background: var(--sage-btn);
+  color: var(--sage-btn-ink); font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+}
+
+/* 7-day Streak Strip */
+.streak-card { flex-wrap: wrap; }
+.streak-days {
+  width: 100%; display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 6px; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--border);
+}
+.s-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.68rem; color: var(--muted); }
+.s-day-dot {
+  width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface-soft); display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: var(--muted);
+}
+.s-day.m-done .s-day-dot { border-color: var(--sage); background: var(--sage-tint); color: var(--sage-dark); }
+.s-day.e-done .s-day-dot { border-color: var(--gold); background: var(--gold-tint); color: var(--gold-text); }
+.s-day.both-done .s-day-dot { border-color: var(--sage); background: var(--sage-btn); color: var(--sage-btn-ink); }
+
+/* Undo Button & Header Two-Tap Reset */
+.undo-btn {
+  margin-top: 8px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-soft);
+  color: var(--ink); font-family: inherit; font-size: 0.8rem; cursor: pointer;
+}
+.undo-btn:disabled { opacity: 0.4; cursor: default; }
+.icon-btn.confirm-reset {
+  background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text);
+}
+
+/* Free Counter Presets */
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 2px; }
+.preset-chip {
+  border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 0.78rem; cursor: pointer;
+}
+.preset-chip:active { transform: scale(0.96); }
+
+/* Settings City Picker & Backup */
+.city-select {
+  width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-strong);
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 0.9rem;
+}
+.backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prayer-times-strip.has-sunrise { grid-template-columns: repeat(6, 1fr); }
+
+    /* Smart Now Card */
+.now-card {
+  width: 100%;
+  border: 1px solid var(--gold-border, rgba(198, 155, 70, 0.34));
+  border-radius: var(--radius, 24px);
+  background: var(--card, #FFFDF9);
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(31, 52, 43, 0.04));
+  margin-bottom: 2px;
+}
+.now-card:active { transform: scale(0.99); }
+.now-eyebrow { font-size: 0.74rem; color: var(--gold-text, #8E6A20); font-weight: 700; display: block; margin-bottom: 2px; }
+.now-title { font-size: 1rem; color: var(--ink, #1D2823); font-weight: 700; display: block; }
+.now-cta {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sage-btn, var(--sage, #2F4F42));
+  color: var(--sage-btn-ink, #FFFDF9);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 7-day Streak Strip */
+.streak-card { flex-wrap: wrap; }
+.streak-days {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border, rgba(47, 79, 66, 0.13));
+}
+.s-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.68rem; color: var(--muted, #66736C); }
+.s-day-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, rgba(47, 79, 66, 0.25));
+  background: var(--surface-soft, var(--cream, #F7F3EB));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--muted, #66736C);
+}
+.s-day.m-done .s-day-dot { border-color: var(--sage, #2F4F42); background: var(--sage-tint, rgba(47, 79, 66, 0.08)); color: var(--sage-dark, #21372E); }
+.s-day.e-done .s-day-dot { border-color: var(--gold, #C69B46); background: var(--gold-tint, rgba(198, 155, 70, 0.14)); color: var(--gold-text, #8E6A20); }
+.s-day.both-done .s-day-dot { border-color: var(--sage, #2F4F42); background: var(--sage-btn, var(--sage, #2F4F42)); color: var(--sage-btn-ink, #FFFDF9); }
+
+/* Undo Button & Header Two-Tap Reset */
+.undo-btn {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, rgba(47, 79, 66, 0.25));
+  background: var(--surface-soft, var(--cream, #F7F3EB));
+  color: var(--ink, #1D2823);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.undo-btn:disabled { opacity: 0.4; cursor: default; }
+.icon-btn.confirm-reset {
+  background: var(--danger-bg, rgba(169, 68, 66, 0.12));
+  border-color: var(--danger-border, rgba(169, 68, 66, 0.3));
+  color: var(--danger-text, #8F3230);
+}
+
+/* Free Counter Presets */
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 2px; }
+.preset-chip {
+  border: 1px solid var(--border, rgba(47, 79, 66, 0.13));
+  background: var(--surface-soft, var(--cream, #F7F3EB));
+  color: var(--ink, #1D2823);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.preset-chip:active { transform: scale(0.96); }
+
+/* Settings City Picker & Backup */
+.city-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, rgba(47, 79, 66, 0.25));
+  background: var(--surface-soft, var(--cream, #F7F3EB));
+  color: var(--ink, #1D2823);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prayer-times-strip.has-sunrise { grid-template-columns: repeat(6, 1fr); }
+
   </style>
 </head>
 <body>
@@ -787,6 +951,13 @@
     </div>
 
     <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار">
+        <button type="button" class="now-card" id="smartNowCard">
+    <div>
+      <span class="now-eyebrow" id="smartNowEyebrow">الوقت الآن</span>
+      <span class="now-title" id="smartNowTitle">أذكار الصباح</span>
+    </div>
+    <span class="now-cta">ابدأ</span>
+  </button>
       <div class="prayer-card" id="prayerCard" aria-label="الصلاة القادمة والتاريخ الهجري">
         <div class="prayer-top">
           <div class="prayer-next-info">
@@ -825,6 +996,7 @@
           <span class="s-pill" id="streakMorningChip">الصباح</span>
           <span class="s-pill" id="streakEveningChip">المساء</span>
         </div>
+        <div class="streak-days" id="streakDaysStrip"></div>
       </div>
 
       <div class="menu-caption">
@@ -883,6 +1055,7 @@
             </div>
           </button>
           <span class="counter-hint" id="counterHint">اضغط للعد أو استخدم زر المسافة</span>
+          <button type="button" class="undo-btn" id="dhikrUndoBtn" aria-label="تراجع عن آخر عدة">−1 تراجع</button>
         </div>
       </article>
 
@@ -916,6 +1089,14 @@
           <button type="button" class="target-chip" data-target="100">100</button>
           <button type="button" class="target-chip" data-target="custom">مخصص</button>
         </div>
+        <div class="preset-row" id="presetRow">
+  <button type="button" class="preset-chip" data-preset="سبحان الله">سبحان الله</button>
+  <button type="button" class="preset-chip" data-preset="الحمد لله">الحمد لله</button>
+  <button type="button" class="preset-chip" data-preset="الله أكبر">الله أكبر</button>
+  <button type="button" class="preset-chip" data-preset="لا إله إلا الله">لا إله إلا الله</button>
+  <button type="button" class="preset-chip" data-preset="أستغفر الله">أستغفر الله</button>
+</div>
+
 
         <div class="custom-target-wrap hidden" id="customTargetWrap">
           <label for="customTargetInput" style="font-size:0.8rem;color:var(--muted);">الهدف:</label>
@@ -999,6 +1180,59 @@
             <div class="pref-sub">نقرة هادئة عند العد ونغمة لطيفة عند اكتمال الذكر</div>
           </div>
           <input type="checkbox" id="tapSoundToggle">
+          <label class="pref-row">
+  <div>
+    <div class="pref-title">الانتقال التلقائي</div>
+    <div class="pref-sub">ينتقل للذكر التالي بعد إتمام العدد</div>
+  </div>
+  <input type="checkbox" id="autoAdvanceToggle">
+</label>
+<label class="pref-row">
+  <div>
+    <div class="pref-title">إبقاء الشاشة مضاءة</div>
+    <div class="pref-sub">يمنع إغلاق الشاشة أثناء قراءة الأذكار</div>
+  </div>
+  <input type="checkbox" id="wakeLockToggle">
+</label>
+<label class="pref-row">
+  <div>
+    <div class="pref-title">أرقام عربية (١٢٣)</div>
+    <div class="pref-sub">تحويل الأرقام الظاهرة للأرقام الهندية</div>
+  </div>
+  <input type="checkbox" id="arNumsToggle">
+</label>
+<label class="pref-row">
+  <div>
+    <div class="pref-title">إخفاء التشكيل</div>
+    <div class="pref-sub">لتسهيل القراءة السريعة عند الحاجة</div>
+  </div>
+  <input type="checkbox" id="hideTashkeelToggle">
+</label>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+  <div class="setting-label" style="margin-bottom:0;">اختيار المدينة (لمواقيت الصلاة)</div>
+  <select id="cityPickerSelect" class="city-select">
+    <option value="">اختر مدينة...</option>
+    <option value="alex">الإسكندرية</option>
+    <option value="cairo">القاهرة</option>
+    <option value="giza">الجيزة</option>
+    <option value="mansoura">المنصورة</option>
+    <option value="tanta">طنطا</option>
+    <option value="portsaid">بورسعيد</option>
+    <option value="suez">السويس</option>
+    <option value="hurghada">الغردقة</option>
+    <option value="luxor">الأقصر</option>
+    <option value="aswan">أسوان</option>
+  </select>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+  <div class="setting-label" style="margin-bottom:0;">نسخة احتياطية للتقدم والسلسلة</div>
+  <div class="backup-row">
+    <button type="button" class="btn btn-secondary" id="exportBackupBtn">تصدير JSON</button>
+    <button type="button" class="btn btn-secondary" id="importBackupBtn">استيراد JSON</button>
+  </div>
+  <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden">
+</div>
+
         </label>
       </div>
     </div>
@@ -1648,6 +1882,8 @@
       return new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset, h, m, 0, 0);
     }
 
+    let lastStripKey = '';
+
     function tickPrayerCountdown() {
       const coords = getActiveCoords();
       els.prayerLocLabel.textContent = coords.label;
@@ -1658,6 +1894,7 @@
         els.prayerNextTime.textContent = '';
         els.prayerCountdown.textContent = '--:--:--';
         els.prayerTimesStrip.innerHTML = '';
+          lastStripKey = '';
         return;
       }
 
@@ -1693,12 +1930,17 @@
         els.prayerCountdown.textContent = `${hh}:${mm}:${ss}`;
       }
 
-      els.prayerTimesStrip.innerHTML = PRAYER_LIST.map((p) => {
-        const raw = t[p.key] ? String(t[p.key]).trim().split(' ')[0] : '';
-        const label = (p.key === 'Dhuhr' && isFriday) ? 'الجمعة' : p.ar;
-        const active = nextInfo && nextInfo.key === p.key ? ' next' : '';
-        return `<div class="pt-chip${active}"><span class="pt-name">${label}</span><span class="pt-time">${format12hArabic(raw)}</span></div>`;
-      }).join('');
+       const stripKey = `${getLocalDateKey(now)}|${nextInfo ? nextInfo.key : ''}|${isFriday}|${PRAYER_LIST.map((p) => t[p.key] || '').join(',')}`;
+  if (stripKey !== lastStripKey) {
+    lastStripKey = stripKey;
+    els.prayerTimesStrip.innerHTML = PRAYER_LIST.map((p) => {
+      const raw = t[p.key] ? String(t[p.key]).trim().split(' ')[0] : '';
+      const label = (p.key === 'Dhuhr' && isFriday) ? 'الجمعة' : p.ar;
+      const active = nextInfo && nextInfo.key === p.key ? ' next' : '';
+      return `<div class="pt-chip${active}"><span class="pt-name">${label}</span><span class="pt-time">${format12hArabic(raw)}</span></div>`;
+    }).join('');
+  }
+
     }
 
     async function refreshPrayerCard(force = false) {
@@ -1999,6 +2241,7 @@
         els.navBar.classList.add('hidden');
         els.counterCard.classList.add('hidden');
         renderMenu();
+        if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
         return;
       }
 
@@ -2013,6 +2256,7 @@
         els.openListBtn.title = 'العدادات المحفوظة';
         els.openListBtn.setAttribute('aria-label', 'العدادات المحفوظة');
         renderFreeCounter();
+        if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
         return;
       }
 
@@ -2051,6 +2295,7 @@
           els.doneSwitchBtn.textContent = 'العودة للقائمة الرئيسية';
           els.doneSwitchBtn.dataset.next = 'home';
         }
+        if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
         return;
       }
 
@@ -2101,6 +2346,7 @@
         els.navIndex.textContent = `${idx + 1} / ${entries.length}`;
         els.prevBtn.disabled = idx === 0;
         els.nextBtn.textContent = idx === entries.length - 1 ? 'إنهاء' : 'التالي';
+        if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
       };
 
       if (animateDir) {
@@ -2153,13 +2399,13 @@
       playTapSound(hitTarget);
       render();
       triggerTapPulse(els.counterBtn, hitTarget);
-
-      if (hitTarget) {
-        advanceTimer = setTimeout(() => {
-          if (idx < entries.length - 1) goToIndex(idx + 1, 'next');
-          else if (isTabComplete(tab)) { state.showDoneForTab = tab; saveState(); render(); }
-        }, 420);
-      }
+      
+  if (hitTarget && window.hisnAutoAdvance !== false) {
+    advanceTimer = setTimeout(() => {
+      if (idx < entries.length - 1) goToIndex(idx + 1, 'next');
+      else if (isTabComplete(tab)) { state.showDoneForTab = tab; saveState(); render(); }
+    }, 420);
+  }
     }
 
     function resetCurrentTab() {
@@ -2171,6 +2417,24 @@
       render();
       showToast('تمت إعادة عداد الأذكار من البداية.');
     }
+
+    window.hisnUndoDhikr = function () {
+  if (typeof advanceTimer !== 'undefined') clearTimeout(advanceTimer);
+  const tab = state.tab;
+  const entries = getEntries(tab);
+  const idx = state.indexByTab[tab] || 0;
+  const item = entries[idx];
+  if (!item) return;
+  const key = `${tab}:${item.id}`;
+  const cur = state.counts[key] || 0;
+  if (cur <= 0) return;
+  if (cur === 1) delete state.counts[key];
+  else state.counts[key] = cur - 1;
+  if (state.showDoneForTab === tab) state.showDoneForTab = null;
+  saveState();
+  render();
+};
+
 
     function renderJumpList() {
       const tab = state.tab;
@@ -2536,18 +2800,19 @@
     }
 
     /* Live Countdown Timer & Visibility Sync */
-    setInterval(() => {
-      if (!document.hidden && state.tab === 'home') {
-        const nowKey = getLocalDateKey();
-        if (state.date !== nowKey) {
-          state = loadState();
-          render();
-          refreshPrayerCard(true);
-          return;
-        }
-        tickPrayerCountdown();
-      }
-    }, 1000);
+   setInterval(() => {
+  if (!document.hidden) {
+    const nowKey = getLocalDateKey();
+    if (state.date !== nowKey) {
+      state = loadState();
+      render();
+      refreshPrayerCard(true);
+      return;
+    }
+    if (state.tab === 'home') tickPrayerCountdown();
+  }
+}, 1000);
+
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && state.tab === 'home') {
@@ -2561,5 +2826,461 @@
     applyFeedbackUI();
     render();
   </script>
+<script>
+(() => {
+  const EXTRAS_KEY = 'hisn_extras_prefs_v1';
+  const STREAK_HIST_KEY = 'hisn_streak_history_v1';
+  const TASHKEEL_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  const AR_DAYS = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+
+  const CITY_COORDS = {
+    alex: { lat: 31.2001, lng: 29.9187, label: 'الإسكندرية' },
+    cairo: { lat: 30.0444, lng: 31.2357, label: 'القاهرة' },
+    giza: { lat: 30.0131, lng: 31.2089, label: 'الجيزة' },
+    mansoura: { lat: 31.0409, lng: 31.3785, label: 'المنصورة' },
+    tanta: { lat: 30.7865, lng: 31.0004, label: 'طنطا' },
+    portsaid: { lat: 31.2653, lng: 32.3019, label: 'بورسعيد' },
+    suez: { lat: 29.9668, lng: 32.5498, label: 'السويس' },
+    hurghada: { lat: 27.2579, lng: 33.8116, label: 'الغردقة' },
+    luxor: { lat: 25.6872, lng: 32.6396, label: 'الأقصر' },
+    aswan: { lat: 24.0889, lng: 32.8998, label: 'أسوان' }
+  };
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+
+  const extrasPrefs = Object.assign({
+    autoAdvance: true,
+    wakeLock: false,
+    arNums: false,
+    hideTashkeel: false,
+    city: ''
+  }, readJson(EXTRAS_KEY, {}));
+
+  const streakHistory = readJson(STREAK_HIST_KEY, {});
+  window.hisnAutoAdvance = extrasPrefs.autoAdvance !== false;
+
+  const toArDigits = (s) => String(s).replace(/\d/g, (d) => AR_DIGITS[d]);
+  const stripTashkeel = (s) => String(s).replace(TASHKEEL_RE, '');
+
+  function getDateKey(d = new Date()) {
+    if (typeof getLocalDateKey === 'function') return getLocalDateKey(d);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseHHMM(raw) {
+    if (!raw) return null;
+    const m = String(raw).match(/(\d{1,2}):(\d{2})/);
+    return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : null;
+  }
+
+  function hasTab(tabId) {
+    if (tabId === 'counter') return true;
+    return typeof CATEGORIES !== 'undefined' && Array.isArray(CATEGORIES) && CATEGORIES.some((c) => c.id === tabId);
+  }
+
+  function isDeckDone(tabId) {
+    if (typeof getEntries !== 'function' || typeof getCount !== 'function') return false;
+    const list = getEntries(tabId);
+    return Array.isArray(list) && list.length > 0 && list.every((item) => getCount(tabId, item.id) >= item.target);
+  }
+
+  function applyTashkeel(el) {
+    if (!el || el.children.length > 0) return;
+    const cur = el.textContent || '';
+    if (extrasPrefs.hideTashkeel) {
+      if (cur !== el.dataset.strippedAr) {
+        const stripped = stripTashkeel(cur);
+        el.dataset.rawAr = cur;
+        el.dataset.strippedAr = stripped;
+        el.textContent = stripped;
+      }
+    } else if (el.dataset.rawAr !== undefined && cur === el.dataset.strippedAr) {
+      el.textContent = el.dataset.rawAr;
+      delete el.dataset.strippedAr;
+    }
+  }
+
+  function applyNums(el) {
+    if (!el || el.children.length > 0) return;
+    const cur = el.textContent || '';
+    if (extrasPrefs.arNums) {
+      if (cur !== el.dataset.arNum) {
+        const converted = toArDigits(cur);
+        el.dataset.rawNum = cur;
+        el.dataset.arNum = converted;
+        el.textContent = converted;
+      }
+    } else if (el.dataset.rawNum !== undefined && cur === el.dataset.arNum) {
+      el.textContent = el.dataset.rawNum;
+      delete el.dataset.arNum;
+    }
+  }
+
+  function applyPrayerNums() {
+    if (typeof els === 'undefined') return;
+    applyNums(els.prayerCountdown);
+    applyNums(els.prayerNextTime);
+    if (els.prayerTimesStrip) {
+      els.prayerTimesStrip.querySelectorAll('.pt-time').forEach(applyNums);
+    }
+  }
+
+  /* 1) City Picker hook into getActiveCoords() & tickPrayerCountdown() */
+  if (typeof getActiveCoords === 'function') {
+    const _origGetActiveCoords = getActiveCoords;
+    getActiveCoords = function () {
+      const picked = CITY_COORDS[extrasPrefs.city];
+      if (picked) return picked;
+      return _origGetActiveCoords();
+    };
+  }
+
+  if (typeof tickPrayerCountdown === 'function') {
+    const _origTickPrayer = tickPrayerCountdown;
+    tickPrayerCountdown = function () {
+      _origTickPrayer();
+      applyPrayerNums();
+    };
+  }
+
+  /* 2) Wake Lock */
+  let wakeSentinel = null;
+  async function syncWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      if (extrasPrefs.wakeLock && !document.hidden) {
+        if (!wakeSentinel || wakeSentinel.released) {
+          wakeSentinel = await navigator.wakeLock.request('screen');
+        }
+      } else if (wakeSentinel) {
+        await wakeSentinel.release();
+        wakeSentinel = null;
+      }
+    } catch {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && extrasPrefs.wakeLock) syncWakeLock();
+  });
+
+  /* 3) Smart "Now" Card */
+  let currentNowTarget = 'morning';
+  function getNowRecommendation() {
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const timings = (typeof prayerCache !== 'undefined' && prayerCache && prayerCache.timings) ? prayerCache.timings : {};
+    const fajrMin = parseHHMM(timings.Fajr) ?? (4 * 60 + 30);
+    const asrMin = parseHHMM(timings.Asr) ?? (15 * 60);
+    const sleepMin = 21 * 60 + 30;
+    const mDone = isDeckDone('morning');
+    const eDone = isDeckDone('evening');
+
+    if (nowMin >= fajrMin && nowMin < asrMin) {
+      if (!mDone && hasTab('morning')) return { tab: 'morning', eyebrow: 'الوقت الآن', title: 'أذكار الصباح', cta: 'ابدأ الآن' };
+      return { tab: 'counter', eyebrow: 'أتممت أذكار الصباح', title: 'التسبيح الحر', cta: 'افتح السبحة' };
+    }
+    if (nowMin >= asrMin && nowMin < sleepMin) {
+      if (!eDone && hasTab('evening')) return { tab: 'evening', eyebrow: 'الوقت الآن', title: 'أذكار المساء', cta: 'ابدأ الآن' };
+      if (hasTab('sleep') && !isDeckDone('sleep')) return { tab: 'sleep', eyebrow: 'مناسب الآن', title: 'أذكار النوم', cta: 'ابدأ الآن' };
+      return { tab: 'counter', eyebrow: 'أتممت أذكار المساء', title: 'التسبيح الحر', cta: 'افتح السبحة' };
+    }
+    if (hasTab('sleep') && !isDeckDone('sleep')) {
+      return { tab: 'sleep', eyebrow: 'قبل النوم', title: 'أذكار النوم', cta: 'ابدأ الآن' };
+    }
+    if (!eDone && hasTab('evening') && nowMin >= sleepMin) {
+      return { tab: 'evening', eyebrow: 'تذكير', title: 'أذكار المساء', cta: 'أكمل الآن' };
+    }
+    return { tab: 'counter', eyebrow: 'وقت هادئ', title: 'التسبيح الحر', cta: 'افتح السبحة' };
+  }
+
+  function renderNowCard() {
+    const card = document.querySelector('.now-card');
+    if (!card) return;
+    const rec = getNowRecommendation();
+    currentNowTarget = hasTab(rec.tab) ? rec.tab : 'counter';
+    const eyebrow = card.querySelector('.now-eyebrow');
+    const title = card.querySelector('.now-title');
+    const cta = card.querySelector('.now-cta');
+    if (eyebrow) eyebrow.textContent = rec.eyebrow;
+    if (title) title.textContent = rec.title;
+    if (cta) cta.textContent = rec.cta;
+  }
+
+  const nowCardEl = document.querySelector('.now-card');
+  if (nowCardEl) {
+    nowCardEl.addEventListener('click', () => {
+      if (typeof state !== 'undefined' && typeof render === 'function') {
+        state.tab = currentNowTarget;
+        if (typeof saveState === 'function') saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  /* 4) 7-Day Streak Strip */
+  function updateAndRenderStreakStrip() {
+    const todayKey = getDateKey();
+    const mDone = isDeckDone('morning');
+    const eDone = isDeckDone('evening');
+    const prev = streakHistory[todayKey] || {};
+    const nextM = !!(prev.m || mDone);
+    const nextE = !!(prev.e || eDone);
+    if (prev.m !== nextM || prev.e !== nextE) {
+      streakHistory[todayKey] = { m: nextM, e: nextE };
+      writeJson(STREAK_HIST_KEY, streakHistory);
+    }
+
+    const card = document.querySelector('.streak-card');
+    if (!card) return;
+    let strip = card.querySelector('.streak-days');
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.className = 'streak-days';
+      card.appendChild(strip);
+    }
+
+    const nodes = [];
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() - offset);
+      const key = getDateKey(d);
+      const rec = streakHistory[key] || {};
+      let cls = 's-day';
+      let mark = '';
+      if (rec.m && rec.e) { cls += ' both-done'; mark = '✓'; }
+      else if (rec.m) { cls += ' m-done'; mark = 'ص'; }
+      else if (rec.e) { cls += ' e-done'; mark = 'م'; }
+      const label = offset === 0 ? 'اليوم' : AR_DAYS[d.getDay()];
+      nodes.push(`<div class="${cls}"><div class="s-day-dot">${mark}</div><span>${label}</span></div>`);
+    }
+    strip.innerHTML = nodes.join('');
+  }
+
+  /* 5) Undo button & Two-tap Reset */
+  const undoBtn = document.getElementById('dhikrUndoBtn');
+  if (undoBtn) {
+    undoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof window.hisnUndoDhikr === 'function') window.hisnUndoDhikr();
+    });
+  }
+
+  function updateUndoState() {
+    if (!undoBtn || typeof state === 'undefined' || typeof getEntries !== 'function') return;
+    const tab = state.tab;
+    if (tab === 'home' || tab === 'counter') { undoBtn.disabled = true; return; }
+    const entries = getEntries(tab);
+    const idx = (state.indexByTab && state.indexByTab[tab]) || 0;
+    const item = entries[idx];
+    const cur = (item && state.counts) ? (state.counts[`${tab}:${item.id}`] || 0) : 0;
+    undoBtn.disabled = cur <= 0;
+  }
+
+  if (typeof els !== 'undefined' && els.resetBtn) {
+    let armed = false;
+    let armTimer = null;
+    els.resetBtn.addEventListener('click', (e) => {
+      if (!armed) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        armed = true;
+        els.resetBtn.classList.add('confirm-reset');
+        els.resetBtn.dataset.origTitle = els.resetBtn.title || '';
+        els.resetBtn.title = 'اضغط مرة أخرى لتأكيد الإعادة';
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => {
+          armed = false;
+          els.resetBtn.classList.remove('confirm-reset');
+          els.resetBtn.title = els.resetBtn.dataset.origTitle || '';
+        }, 3500);
+      } else {
+        armed = false;
+        clearTimeout(armTimer);
+        els.resetBtn.classList.remove('confirm-reset');
+        els.resetBtn.title = els.resetBtn.dataset.origTitle || '';
+      }
+    }, true);
+  }
+
+  /* 6) Free Counter Presets */
+  const presetRow = document.getElementById('presetRow');
+  if (presetRow) {
+    presetRow.addEventListener('click', (e) => {
+      const chip = e.target.closest('.preset-chip');
+      if (!chip) return;
+      const preset = chip.dataset.preset || chip.textContent.trim();
+      const card = (typeof els !== 'undefined' && els.counterCard) || document.getElementById('counterCard');
+      if (!card) return;
+      const labelInput = card.querySelector('input[type="text"], input:not([type="number"]):not([type="checkbox"]):not([type="file"]):not([type="hidden"])');
+      if (labelInput) {
+        labelInput.value = preset;
+        labelInput.dispatchEvent(new Event('input', { bubbles: true }));
+        labelInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  /* 7) Settings Toggles, City Picker & JSON Backup */
+  const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
+  const wakeLockToggle = document.getElementById('wakeLockToggle');
+  const arNumsToggle = document.getElementById('arNumsToggle');
+  const hideTashkeelToggle = document.getElementById('hideTashkeelToggle');
+  const cityPickerSelect = document.getElementById('cityPickerSelect');
+  const exportBackupBtn = document.getElementById('exportBackupBtn');
+  const importBackupBtn = document.getElementById('importBackupBtn');
+  const importBackupInput = document.getElementById('importBackupInput');
+
+  if (autoAdvanceToggle) {
+    autoAdvanceToggle.checked = extrasPrefs.autoAdvance !== false;
+    autoAdvanceToggle.addEventListener('change', () => {
+      extrasPrefs.autoAdvance = autoAdvanceToggle.checked;
+      window.hisnAutoAdvance = extrasPrefs.autoAdvance;
+      writeJson(EXTRAS_KEY, extrasPrefs);
+    });
+  }
+
+  if (wakeLockToggle) {
+    wakeLockToggle.checked = !!extrasPrefs.wakeLock;
+    if (!('wakeLock' in navigator)) wakeLockToggle.disabled = true;
+    wakeLockToggle.addEventListener('change', () => {
+      extrasPrefs.wakeLock = wakeLockToggle.checked;
+      writeJson(EXTRAS_KEY, extrasPrefs);
+      syncWakeLock();
+    });
+  }
+
+  if (arNumsToggle) {
+    arNumsToggle.checked = !!extrasPrefs.arNums;
+    arNumsToggle.addEventListener('change', () => {
+      extrasPrefs.arNums = arNumsToggle.checked;
+      writeJson(EXTRAS_KEY, extrasPrefs);
+      window.hisnExtrasRefresh();
+    });
+  }
+
+  if (hideTashkeelToggle) {
+    hideTashkeelToggle.checked = !!extrasPrefs.hideTashkeel;
+    hideTashkeelToggle.addEventListener('change', () => {
+      extrasPrefs.hideTashkeel = hideTashkeelToggle.checked;
+      writeJson(EXTRAS_KEY, extrasPrefs);
+      window.hisnExtrasRefresh();
+    });
+  }
+
+  if (cityPickerSelect) {
+    cityPickerSelect.value = CITY_COORDS[extrasPrefs.city] ? extrasPrefs.city : '';
+    cityPickerSelect.addEventListener('change', () => {
+      extrasPrefs.city = cityPickerSelect.value || '';
+      writeJson(EXTRAS_KEY, extrasPrefs);
+      if (typeof lastStripKey !== 'undefined') lastStripKey = '';
+      if (typeof refreshPrayerCard === 'function') refreshPrayerCard(true);
+    });
+  }
+
+  if (exportBackupBtn) {
+    exportBackupBtn.addEventListener('click', () => {
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i += 1) {
+          const k = localStorage.key(i);
+          if (k) data[k] = localStorage.getItem(k);
+        }
+      } catch {}
+      const payload = JSON.stringify({
+        app: 'hisn-adhkar',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data
+      }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hisn-backup-${getDateKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  if (importBackupBtn && importBackupInput) {
+    importBackupBtn.addEventListener('click', () => importBackupInput.click());
+    importBackupInput.addEventListener('change', () => {
+      const file = importBackupInput.files && importBackupInput.files[0];
+      importBackupInput.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!parsed || typeof parsed !== 'object' || !parsed.data || typeof parsed.data !== 'object') {
+            alert('ملف النسخة الاحتياطية غير صالح.');
+            return;
+          }
+          Object.keys(parsed.data).forEach((k) => {
+            if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+            const v = parsed.data[k];
+            if (typeof v === 'string') localStorage.setItem(k, v);
+          });
+          alert('تم استيراد النسخة الاحتياطية بنجاح.');
+          location.reload();
+        } catch {
+          alert('تعذّر قراءة ملف JSON.');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  /* 8) Master refresh hook called from render() */
+  window.hisnExtrasRefresh = function () {
+    renderNowCard();
+    updateAndRenderStreakStrip();
+    updateUndoState();
+
+    if (typeof els !== 'undefined') {
+      applyTashkeel(els.arabicText);
+      applyTashkeel(els.bismillahText);
+      applyTashkeel(els.dhikrTitle);
+
+      applyNums(els.doneCountText);
+      applyNums(els.percentText);
+      applyNums(els.counterNum);
+      applyNums(els.counterTarget);
+      applyNums(els.navIndex);
+      applyNums(els.repeatBadge);
+
+      if (els.counterCard) {
+        els.counterCard.querySelectorAll('.counter-num, .free-counter-num, #freeCounterNum').forEach(applyNums);
+      }
+    }
+    applyPrayerNums();
+  };
+
+  /* Init */
+  if (extrasPrefs.wakeLock) syncWakeLock();
+  if (extrasPrefs.city && typeof refreshPrayerCard === 'function') {
+    refreshPrayerCard(false);
+  }
+  window.hisnExtrasRefresh();
+})();
+</script>
 </body>
 </html>
