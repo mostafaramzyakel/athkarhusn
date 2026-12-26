@@ -1013,19 +1013,45 @@
     .key-ico { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; }
     .welcome-sub { margin: -4px 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
 
-    /* Mashrabiya lattice behind the header, fading out */
+    /* Mashrabiya lattice: soft full-page pattern (no edges or strips) */
     :root, [data-theme="light"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%232F4F42' stroke-opacity='0.16' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23C69B46' fill-opacity='0.45'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
     [data-theme="mid"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%231F342B' stroke-opacity='0.18' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%238E6A20' fill-opacity='0.45'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
     [data-theme="dark"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%239BC2B1' stroke-opacity='0.1' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23D4AF62' fill-opacity='0.35'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
     [data-theme="amoled"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%2386B8A2' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23D6B265' fill-opacity='0.32'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
     body::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 340px;
+      content: ''; position: fixed; inset: 0;
       background-image: var(--lattice); background-size: 28px 28px; background-position: center top;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
-      pointer-events: none; z-index: 0;
+      opacity: 0.7; pointer-events: none; z-index: 0;
     }
     .app { position: relative; z-index: 1; }
+
+    /* Home tabs: الرئيسية (now, prayer, streak) / الأذكار (sections) */
+    #homeMenu[data-pane="today"] .menu-caption,
+    #homeMenu[data-pane="today"] .menu-grid { display: none; }
+    #homeMenu[data-pane="athkar"] .now-card,
+    #homeMenu[data-pane="athkar"] .prayer-card,
+    #homeMenu[data-pane="athkar"] .streak-card { display: none; }
+    #homeMenu { animation: paneIn 0.22s ease; }
+    @keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    body.has-home-tabs { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .home-tabs {
+      position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
+      bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 32px); max-width: 420px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow);
+    }
+    .home-tab {
+      position: relative; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 9px 10px; border-radius: 15px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .home-tab:active { transform: scale(0.96); }
+    .home-tab[aria-pressed="true"] { background: var(--sage-btn); color: var(--sage-btn-ink); }
+    .home-tab-badge { min-width: 20px; padding: 1px 6px; border-radius: 99px; font-size: 0.68rem; background: var(--gold-tint); color: var(--gold-text); font-variant-numeric: tabular-nums; }
+    .home-tab-badge:empty { display: none; }
+    .home-tab[aria-pressed="true"] .home-tab-badge { background: rgba(255, 255, 255, 0.18); color: inherit; }
+    body.has-home-tabs .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
 
   </style>
 </head>
@@ -1284,6 +1310,18 @@
       <div class="nav-index" id="navIndex">1 / 24</div>
       <button class="nav-btn primary" id="nextBtn" type="button">التالي</button>
     </footer>
+
+    <nav class="home-tabs hidden" id="homeTabs" aria-label="تبويبات الرئيسية">
+      <button type="button" class="home-tab" data-pane="today" aria-pressed="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="home-tab" data-pane="athkar" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+        <span>الأذكار</span>
+        <span class="home-tab-badge" id="homeTabBadge"></span>
+      </button>
+    </nav>
   </div>
 
   <!-- Appearance & Reading Modal -->
@@ -2678,6 +2716,7 @@
       const catMeta = CATEGORIES.find((c) => c.id === tab);
 
       els.homeMenu.classList.toggle('hidden', !isHome);
+      if (window.hisnApplyHomePane) window.hisnApplyHomePane(isHome);
       els.subHeader.classList.toggle('hidden', isHome);
       els.openListBtn.classList.toggle('hidden', isHome);
       els.resetBtn.classList.toggle('hidden', isHome);
@@ -4050,6 +4089,45 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       localStorage.setItem(INSTALL_SEEN_KEY, '1');
     }
   } catch {}
+
+  /* 10) Home tabs */
+  const HOME_PANE_KEY = 'hisn_home_pane_v1';
+  const homeTabs = document.getElementById('homeTabs');
+  let homePane = 'today';
+  try { const v = localStorage.getItem(HOME_PANE_KEY); if (v === 'today' || v === 'athkar') homePane = v; } catch {}
+
+  function updateHomeBadge() {
+    const badge = document.getElementById('homeTabBadge');
+    if (!badge || typeof CATEGORIES === 'undefined') return;
+    const decks = CATEGORIES.filter((c) => c.id !== 'counter' && c.id !== 'all');
+    const done = decks.filter((c) => isDeckDone(c.id)).length;
+    badge.textContent = done > 0 ? (extrasPrefs.arNums ? toArDigits(`${done}/${decks.length}`) : `${done}/${decks.length}`) : '';
+  }
+
+  window.hisnApplyHomePane = function (isHome) {
+    const menu = document.getElementById('homeMenu');
+    if (menu) menu.dataset.pane = homePane;
+    if (homeTabs) {
+      homeTabs.classList.toggle('hidden', !isHome);
+      homeTabs.querySelectorAll('.home-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pane === homePane)));
+    }
+    document.body.classList.toggle('has-home-tabs', Boolean(isHome));
+    updateHomeBadge();
+  };
+
+  if (homeTabs) {
+    homeTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.home-tab');
+      if (!btn || btn.dataset.pane === homePane) return;
+      homePane = btn.dataset.pane;
+      try { localStorage.setItem(HOME_PANE_KEY, homePane); } catch {}
+      const menu = document.getElementById('homeMenu');
+      if (menu) { menu.style.animation = 'none'; void menu.offsetWidth; menu.style.animation = ''; }
+      window.hisnApplyHomePane(true);
+      window.scrollTo({ top: 0 });
+    });
+  }
+  window.hisnApplyHomePane(typeof state !== 'undefined' && state.tab === 'home');
 
   /* Init */
   if (extrasPrefs.wakeLock) syncWakeLock();
