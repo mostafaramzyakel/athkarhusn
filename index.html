@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>حصن — سكينة وسكون</title>
 
   <!-- Home Screen / PWA Meta -->
@@ -989,6 +989,30 @@
     .now-ayah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.05rem * var(--dhikr-scale)); line-height: 1.9; color: var(--ink); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; }
     .now-ayah small { display: block; font-family: 'Tajawal', sans-serif; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
 
+    /* Zoom lock */
+    html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    /* Info sheet & install guide */
+    .about-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .about-box p { margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--ink); }
+    .about-box .about-src { font-size: 0.74rem; color: var(--muted); }
+    .about-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .about-title strong { font-size: 1.1rem; color: var(--sage-dark); }
+    .about-version { font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--gold-tint); color: var(--gold-text); font-variant-numeric: tabular-nums; }
+    .install-guide { display: flex; flex-direction: column; gap: 8px; }
+    .install-installed { padding: 10px 12px; border-radius: 12px; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); font-size: 0.86rem; font-weight: 700; }
+    .install-os { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); overflow: hidden; }
+    .install-os[open] { border-color: var(--border-strong); }
+    .install-os summary { cursor: pointer; list-style: none; padding: 11px 14px; font-weight: 700; font-size: 0.9rem; color: var(--sage-dark); display: flex; align-items: center; gap: 8px; }
+    .install-os summary::-webkit-details-marker { display: none; }
+    .install-os summary::after { content: '▾'; margin-inline-start: auto; color: var(--muted); transition: transform 0.2s ease; }
+    .install-os[open] summary::after { transform: rotate(180deg); }
+    .os-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--sage-tint); color: var(--sage); direction: ltr; }
+    .install-steps { margin: 0; padding: 0 34px 12px 14px; display: flex; flex-direction: column; gap: 7px; font-size: 0.85rem; line-height: 1.6; color: var(--ink); }
+    .install-steps b { color: var(--sage-dark); }
+    .key-ico { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; }
+    .welcome-sub { margin: -4px 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -1048,6 +1072,9 @@
         <button class="icon-btn" id="openNotifBtn" title="التنبيهات اليومية" aria-label="التنبيهات اليومية">
           <span class="status-dot" id="notifDot"></span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="icon-btn" id="openInfoBtn" title="عن التطبيق وطريقة التثبيت" aria-label="عن التطبيق وطريقة التثبيت">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </button>
       </div>
     </header>
@@ -1509,6 +1536,80 @@
       </div>
       <div class="dhikr-list" id="savedCountersList"></div>
       <button type="button" class="btn btn-primary" id="newCounterBtn">+ عداد جديد</button>
+    </div>
+  </div>
+
+  <!-- Info / About Modal -->
+  <div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="infoHeading">عن التطبيق</h3>
+        <button class="icon-btn" id="closeInfoBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="about-box">
+        <div class="about-title"><strong>حصن</strong><span class="about-version" id="appVersionText"></span></div>
+        <p>تطبيق هادئ لأذكار الصباح والمساء وأذكار اليوم والليلة: المسجد والصلاة والنوم والاستيقاظ والمنزل والوضوء والأذان والطعام والسفر والكرب، مع مواقيت الصلاة والشروق والتاريخ الهجري، والعداد الحر، وسلسلة الأيام، والتنبيهات اليومية.</p>
+        <p class="about-src">مواقيت الصلاة: AlAdhan (طريقة الهيئة المصرية العامة للمساحة). البيانات محفوظة على جهازك فقط.</p>
+      </div>
+      <div class="setting-label" style="margin-bottom:0;">طريقة تثبيت التطبيق</div>
+        <div class="install-guide">
+          <div class="install-installed hidden">✓ التطبيق مثبّت على هذا الجهاز ويعمل من الشاشة الرئيسية.</div>
+          <button type="button" class="btn btn-primary install-now-btn hidden">تثبيت التطبيق الآن</button>
+          <details class="install-os" data-os="ios">
+            <summary><span class="os-badge">iPhone / iPad</span> التثبيت على iOS</summary>
+            <ol class="install-steps">
+              <li>افتح الرابط في متصفح <b>Safari</b> (التثبيت لا يعمل من داخل إنستجرام أو واتساب).</li>
+              <li>اضغط زر <b>المشاركة</b> <span class="key-ico">⬆︎</span> أسفل الشاشة (مربع يخرج منه سهم).</li>
+              <li>مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+              <li>اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «حصن» من الشاشة الرئيسية.</li>
+              <li>لتفعيل الإشعارات: افتح التطبيق من الشاشة الرئيسية ثم اضغط زر التنبيهات 🔔 (يتطلب iOS 16.4 أو أحدث).</li>
+            </ol>
+          </details>
+          <details class="install-os" data-os="android">
+            <summary><span class="os-badge">Android</span> التثبيت على أندرويد</summary>
+            <ol class="install-steps">
+              <li>افتح الرابط في متصفح <b>Chrome</b>.</li>
+              <li>اضغط قائمة <b>⋮</b> أعلى يمين الشاشة.</li>
+              <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+              <li>اضغط <b>«تثبيت»</b>، وسيظهر «حصن» بين تطبيقاتك.</li>
+            </ol>
+          </details>
+        </div>
+    </div>
+  </div>
+
+  <!-- First-visit Install Prompt -->
+  <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="welcomeHeading">ثبّت «حصن» على شاشتك الرئيسية</h3>
+        <button class="icon-btn" id="closeWelcomeBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="welcome-sub">ليفتح كتطبيق مستقل بملء الشاشة، ويعمل دون اتصال، وتصلك تنبيهات الأذكار والصلاة.</p>
+        <div class="install-guide">
+          <div class="install-installed hidden">✓ التطبيق مثبّت على هذا الجهاز ويعمل من الشاشة الرئيسية.</div>
+          <button type="button" class="btn btn-primary install-now-btn hidden">تثبيت التطبيق الآن</button>
+          <details class="install-os" data-os="ios">
+            <summary><span class="os-badge">iPhone / iPad</span> التثبيت على iOS</summary>
+            <ol class="install-steps">
+              <li>افتح الرابط في متصفح <b>Safari</b> (التثبيت لا يعمل من داخل إنستجرام أو واتساب).</li>
+              <li>اضغط زر <b>المشاركة</b> <span class="key-ico">⬆︎</span> أسفل الشاشة (مربع يخرج منه سهم).</li>
+              <li>مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+              <li>اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «حصن» من الشاشة الرئيسية.</li>
+              <li>لتفعيل الإشعارات: افتح التطبيق من الشاشة الرئيسية ثم اضغط زر التنبيهات 🔔 (يتطلب iOS 16.4 أو أحدث).</li>
+            </ol>
+          </details>
+          <details class="install-os" data-os="android">
+            <summary><span class="os-badge">Android</span> التثبيت على أندرويد</summary>
+            <ol class="install-steps">
+              <li>افتح الرابط في متصفح <b>Chrome</b>.</li>
+              <li>اضغط قائمة <b>⋮</b> أعلى يمين الشاشة.</li>
+              <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+              <li>اضغط <b>«تثبيت»</b>، وسيظهر «حصن» بين تطبيقاتك.</li>
+            </ol>
+          </details>
+        </div>
+      <button type="button" class="btn btn-secondary" id="welcomeDoneBtn">تم، فهمت</button>
     </div>
   </div>
 
@@ -3855,6 +3956,86 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     }
     applyPrayerNums();
   };
+
+  /* 9) Zoom lock, About / version & install guide */
+  const APP_VERSION = '1.2.0';
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', (e) => {
+    const t = Date.now();
+    if (t - lastTouchEnd < 300 && !e.target.closest('input, textarea, select')) e.preventDefault();
+    lastTouchEnd = t;
+  }, { passive: false });
+  document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault();
+  });
+
+  const INSTALL_SEEN_KEY = 'hisn_install_prompt_seen_v1';
+  const infoOverlay = document.getElementById('infoOverlay');
+  const welcomeOverlay = document.getElementById('welcomeOverlay');
+  const versionEl = document.getElementById('appVersionText');
+  if (versionEl) versionEl.textContent = `الإصدار ${extrasPrefs.arNums ? toArDigits(APP_VERSION) : APP_VERSION}`;
+
+  const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroidDevice = /android/i.test(navigator.userAgent);
+  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let deferredInstall = null;
+
+  function prepareGuides() {
+    document.querySelectorAll('.install-guide').forEach((g) => {
+      const installed = isInstalled();
+      g.querySelector('.install-installed').classList.toggle('hidden', !installed);
+      g.querySelector('.install-now-btn').classList.toggle('hidden', installed || !deferredInstall);
+      const mine = isIosDevice ? 'ios' : (isAndroidDevice ? 'android' : null);
+      g.querySelectorAll('.install-os').forEach((d) => {
+        d.open = !installed && (mine ? d.dataset.os === mine : true);
+        if (mine && d.dataset.os === mine) g.insertBefore(d, g.querySelector('.install-os'));
+      });
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; prepareGuides(); });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; prepareGuides(); });
+  document.querySelectorAll('.install-now-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch {}
+      deferredInstall = null;
+      prepareGuides();
+    });
+  });
+
+  function openSheet(ov) { if (!ov) return; prepareGuides(); ov.classList.add('open'); }
+  function closeSheet(ov) { if (ov) ov.classList.remove('open'); }
+  function closeWelcome() { closeSheet(welcomeOverlay); try { localStorage.setItem(INSTALL_SEEN_KEY, '1'); } catch {} }
+
+  const openInfoBtn = document.getElementById('openInfoBtn');
+  if (openInfoBtn) openInfoBtn.addEventListener('click', () => openSheet(infoOverlay));
+  const closeInfoBtn = document.getElementById('closeInfoBtn');
+  if (closeInfoBtn) closeInfoBtn.addEventListener('click', () => closeSheet(infoOverlay));
+  if (infoOverlay) infoOverlay.addEventListener('click', (e) => { if (e.target === infoOverlay) closeSheet(infoOverlay); });
+  ['closeWelcomeBtn', 'welcomeDoneBtn'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', closeWelcome); });
+  if (welcomeOverlay) welcomeOverlay.addEventListener('click', (e) => { if (e.target === welcomeOverlay) closeWelcome(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (infoOverlay && infoOverlay.classList.contains('open')) closeSheet(infoOverlay);
+    if (welcomeOverlay && welcomeOverlay.classList.contains('open')) closeWelcome();
+  });
+
+  // First visit ever: show the install guide once (not when already installed)
+  try {
+    if (!isInstalled() && !localStorage.getItem(INSTALL_SEEN_KEY)) {
+      setTimeout(() => {
+        if (!document.querySelector('.overlay.open')) openSheet(welcomeOverlay);
+        else localStorage.setItem(INSTALL_SEEN_KEY, '1');
+      }, 900);
+    } else if (isInstalled()) {
+      localStorage.setItem(INSTALL_SEEN_KEY, '1');
+    }
+  } catch {}
 
   /* Init */
   if (extrasPrefs.wakeLock) syncWakeLock();
