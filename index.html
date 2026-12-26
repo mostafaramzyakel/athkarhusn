@@ -1134,6 +1134,34 @@
       .home-tab svg { width: 19px; height: 19px; }
     }
 
+    /* Audio: Mishary full sections + Minshawi verses, with speed control */
+    .section-audio, .dhikr-audio { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; }
+    .section-audio { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 9px 12px; box-shadow: var(--shadow-sm); justify-content: space-between; }
+    .dhikr-audio { margin-top: -6px; }
+    .audio-btn { border: 1px solid var(--gold-border); background: var(--gold-tint); color: var(--gold-text); font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 6px 13px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .audio-btn:active { transform: scale(0.96); }
+    .audio-btn.playing { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); }
+    .audio-voice { font-size: 0.74rem; color: var(--muted); }
+    .audio-player {
+      position: fixed; z-index: 45; left: 50%; transform: translateX(-50%);
+      bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 520px;
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      background: var(--card); border: 1px solid var(--gold-border); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    body.has-home-tabs .audio-player { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); }
+    body.has-player { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    body.has-player.has-home-tabs { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+    .ap-play { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--sage-btn); color: var(--sage-btn-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .ap-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .ap-title { font-size: 0.84rem; font-weight: 700; color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ap-seek { width: 100%; height: 4px; accent-color: var(--gold); margin: 2px 0; direction: ltr; }
+    .ap-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .ap-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #apTime { flex-shrink: 0; }
+    .ap-speed { border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--sage-dark); font-family: inherit; font-size: 0.8rem; font-weight: 700; min-width: 48px; padding: 7px 8px; border-radius: 11px; cursor: pointer; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .ap-close { border: none; background: transparent; color: var(--muted); font-size: 0.95rem; width: 30px; height: 30px; border-radius: 9px; cursor: pointer; flex-shrink: 0; }
+    .ap-loading .ap-play { opacity: 0.6; }
+
   </style>
 </head>
 <body>
@@ -1286,6 +1314,11 @@
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
+    <div class="section-audio hidden" id="sectionAudio">
+      <button type="button" class="audio-btn" id="sectionAudioBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="sectionAudioLabel">استمع للقسم كاملاً</span></button>
+      <span class="audio-voice">بصوت الشيخ مشاري العفاسي</span>
+    </div>
+
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-meta">
         <span>التقدم اليوم: <strong id="doneCountText">0 / 0</strong></span>
@@ -1311,6 +1344,10 @@
         </div>
 
         <h2 class="dhikr-title" id="dhikrTitle">آية الكرسي</h2>
+        <div class="dhikr-audio hidden" id="dhikrAudio">
+          <button type="button" class="audio-btn" id="dhikrAudioBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>استمع للتلاوة</span></button>
+          <span class="audio-voice">الشيخ محمد صديق المنشاوي</span>
+        </div>
 
         <div class="dhikr-body">
           <div class="bismillah hidden" id="bismillahText"></div>
@@ -1762,6 +1799,17 @@
         </div>
       <button type="button" class="btn btn-secondary" id="welcomeDoneBtn">تم، فهمت</button>
     </div>
+  </div>
+
+  <div class="audio-player hidden" id="audioPlayer" role="region" aria-label="مشغل الصوت">
+    <button type="button" class="ap-play" id="apPlayBtn" aria-label="تشغيل أو إيقاف مؤقت"></button>
+    <div class="ap-main">
+      <div class="ap-title" id="apTitle"></div>
+      <input type="range" class="ap-seek" id="apSeek" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">
+      <div class="ap-meta"><span id="apSub"></span><span id="apTime" dir="ltr">0:00</span></div>
+    </div>
+    <button type="button" class="ap-speed" id="apSpeedBtn" aria-label="سرعة التشغيل">1×</button>
+    <button type="button" class="ap-close" id="apCloseBtn" aria-label="إغلاق المشغل">✕</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -4088,7 +4136,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   };
 
   /* 9) Zoom lock, About / version & install guide */
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.0.0 beta';
   ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
   document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   let lastTouchEnd = 0;
@@ -4267,6 +4315,216 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     window.hisnExtrasRefresh = function () { _r(); syncSubReset(); if (undoData && state.tab !== undoData.tab) hideUndo(); };
   }
   syncSubReset();
+
+  /* 12) Audio: Mishary (full sections) + Minshawi (Quran verses) + speed */
+  const SURAH_AYAHS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+  const SURAH_START = SURAH_AYAHS.reduce((acc, n, i) => { acc.push(i === 0 ? 0 : acc[i - 1] + SURAH_AYAHS[i - 1]); return acc; }, []);
+  const SECTION_TRACKS = {
+    morning: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_03.mp3', title: 'أذكار الصباح كاملة' },
+    evening: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_04.mp3', title: 'أذكار المساء كاملة' },
+    wake: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_01.mp3', title: 'أذكار الاستيقاظ كاملة' },
+    sleep: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_11.mp3', title: 'أذكار النوم كاملة' }
+  };
+  const QURAN_PARTS = {
+    1: [[2, 255, 255]], 2: [[112, 1, 4]], 3: [[113, 1, 5]], 4: [[114, 1, 6]], 30: [[2, 285, 286]],
+    210: [[2, 255, 255]], 211: [[112, 1, 4]], 212: [[113, 1, 5]], 213: [[114, 1, 6]],
+    306: [[112, 1, 4], [113, 1, 5], [114, 1, 6]], 307: [[2, 255, 255]], 308: [[2, 285, 286]],
+    315: [[67, 1, 30]], 404: [[3, 190, 200]]
+  };
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75];
+  const SPEED_KEY = 'hisn_audio_speed_v1';
+  const ICON_PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const pad3 = (n) => String(n).padStart(3, '0');
+  const ayahTracks = (parts) => {
+    const out = [];
+    parts.forEach(([sura, from, to]) => {
+      for (let a = from; a <= to; a += 1) {
+        const g = SURAH_START[sura - 1] + a;
+        out.push({ src: `https://cdn.islamic.network/quran/audio/128/ar.minshawi/${g}.mp3`, alt: `https://everyayah.com/data/Minshawy_Murattal_128kbps/${pad3(sura)}${pad3(a)}.mp3` });
+      }
+    });
+    return out;
+  };
+
+  const player = new Audio();
+  player.preload = 'none';
+  let speed = 1;
+  try { const v = Number(localStorage.getItem(SPEED_KEY)); if (SPEEDS.includes(v)) speed = v; } catch {}
+  let queue = [], qIndex = 0, playKey = null, usedAlt = false, seeking = false;
+
+  const apEl = document.getElementById('audioPlayer');
+  const apPlay = document.getElementById('apPlayBtn');
+  const apTitle = document.getElementById('apTitle');
+  const apSub = document.getElementById('apSub');
+  const apTime = document.getElementById('apTime');
+  const apSeek = document.getElementById('apSeek');
+  const apSpeed = document.getElementById('apSpeedBtn');
+  const apClose = document.getElementById('apCloseBtn');
+  const sectionBox = document.getElementById('sectionAudio');
+  const sectionBtn = document.getElementById('sectionAudioBtn');
+  const sectionLabel = document.getElementById('sectionAudioLabel');
+  const dhikrBox = document.getElementById('dhikrAudio');
+  const dhikrBtn = document.getElementById('dhikrAudioBtn');
+
+  const fmtT = (sec) => { if (!isFinite(sec) || sec < 0) sec = 0; const m = Math.floor(sec / 60), s2 = Math.floor(sec % 60); const t = `${m}:${String(s2).padStart(2, '0')}`; return extrasPrefs.arNums ? toArDigits(t) : t; };
+  const speedLabel = () => `${String(speed).replace(/\.0$/, '')}×`;
+
+  function setPlayingUI() {
+    const playing = !player.paused && !player.ended;
+    if (apPlay) apPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    if (apSpeed) apSpeed.textContent = extrasPrefs.arNums ? toArDigits(speedLabel()) : speedLabel();
+    const tab = typeof state !== 'undefined' ? state.tab : '';
+    if (sectionBtn) sectionBtn.classList.toggle('playing', playing && playKey === `section:${tab}`);
+    const item = currentItem();
+    if (dhikrBtn) dhikrBtn.classList.toggle('playing', playing && item && playKey === `quran:${item.id}`);
+  }
+  function showPlayer(show) {
+    if (apEl) apEl.classList.toggle('hidden', !show);
+    document.body.classList.toggle('has-player', Boolean(show));
+  }
+  function loadCurrent() {
+    const it = queue[qIndex];
+    if (!it) return;
+    usedAlt = false;
+    player.src = it.src;
+    player.playbackRate = speed;
+    if (apSub) apSub.textContent = queue.length > 1 ? `آية ${extrasPrefs.arNums ? toArDigits(qIndex + 1) : qIndex + 1} من ${extrasPrefs.arNums ? toArDigits(queue.length) : queue.length}` : apSub.dataset.voice || '';
+  }
+  function startQueue(key, items, title, voice) {
+    if (playKey === key && queue.length) { togglePlay(); return; }
+    playKey = key; queue = items; qIndex = 0;
+    if (apTitle) apTitle.textContent = title;
+    if (apSub) apSub.dataset.voice = voice;
+    showPlayer(true);
+    if (apEl) apEl.classList.add('ap-loading');
+    loadCurrent();
+    player.play().catch(() => { showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'); if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
+  }
+  function togglePlay() {
+    if (!queue.length) return;
+    if (player.paused) player.play().catch(() => showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'));
+    else player.pause();
+  }
+  function stopAll() {
+    player.pause(); player.removeAttribute('src'); player.load();
+    queue = []; qIndex = 0; playKey = null;
+    showPlayer(false); setPlayingUI();
+  }
+  function currentItem() {
+    if (typeof state === 'undefined' || state.tab === 'home' || state.tab === 'counter') return null;
+    const list = getEntries(state.tab);
+    return list[(state.indexByTab && state.indexByTab[state.tab]) || 0] || null;
+  }
+
+  player.addEventListener('playing', () => { player.playbackRate = speed; if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
+  player.addEventListener('pause', setPlayingUI);
+  player.addEventListener('waiting', () => { if (apEl) apEl.classList.add('ap-loading'); });
+  player.addEventListener('loadedmetadata', () => { player.playbackRate = speed; });
+  player.addEventListener('timeupdate', () => {
+    if (!seeking && apSeek && player.duration) apSeek.value = String(Math.round((player.currentTime / player.duration) * 1000));
+    if (apTime) apTime.textContent = `${fmtT(player.currentTime)} / ${fmtT(player.duration)}`;
+  });
+  player.addEventListener('ended', () => {
+    if (qIndex < queue.length - 1) { qIndex += 1; loadCurrent(); player.play().catch(() => {}); }
+    else { if (apSeek) apSeek.value = '0'; player.currentTime = 0; setPlayingUI(); }
+  });
+  player.addEventListener('error', () => {
+    const it = queue[qIndex];
+    if (it && it.alt && !usedAlt) { usedAlt = true; player.src = it.alt; player.playbackRate = speed; player.play().catch(() => {}); return; }
+    if (apEl) apEl.classList.remove('ap-loading');
+    if (queue.length) showToast('تعذّر تحميل الصوت — تأكد من الاتصال بالإنترنت.');
+    setPlayingUI();
+  });
+
+  if (apPlay) apPlay.addEventListener('click', togglePlay);
+  if (apClose) apClose.addEventListener('click', stopAll);
+  if (apSpeed) apSpeed.addEventListener('click', () => {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    player.playbackRate = speed;
+    try { localStorage.setItem(SPEED_KEY, String(speed)); } catch {}
+    setPlayingUI();
+  });
+  if (apSeek) {
+    apSeek.addEventListener('input', () => { seeking = true; });
+    apSeek.addEventListener('change', () => { if (player.duration) player.currentTime = (Number(apSeek.value) / 1000) * player.duration; seeking = false; });
+  }
+  if (sectionBtn) sectionBtn.addEventListener('click', () => {
+    const tr = SECTION_TRACKS[state.tab];
+    if (tr) startQueue(`section:${state.tab}`, [{ src: tr.url }], tr.title, 'الشيخ مشاري العفاسي');
+  });
+  if (dhikrBtn) dhikrBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const item = currentItem();
+    const parts = item && QURAN_PARTS[item.id];
+    if (parts) startQueue(`quran:${item.id}`, ayahTracks(parts), item.title, 'الشيخ محمد صديق المنشاوي');
+  });
+
+  function syncAudioUI() {
+    const tab = typeof state !== 'undefined' ? state.tab : 'home';
+    const inDeck = tab !== 'home' && tab !== 'counter';
+    const tr = SECTION_TRACKS[tab];
+    const showingCard = els.dhikrCard && !els.dhikrCard.classList.contains('hidden');
+    if (sectionBox) {
+      sectionBox.classList.toggle('hidden', !(inDeck && tr));
+      if (tr && sectionLabel) sectionLabel.textContent = `استمع ل${tr.title}`;
+    }
+    const item = currentItem();
+    if (dhikrBox) dhikrBox.classList.toggle('hidden', !(inDeck && showingCard && item && QURAN_PARTS[item.id]));
+    setPlayingUI();
+  }
+  if (typeof window.hisnExtrasRefresh === 'function') {
+    const _r2 = window.hisnExtrasRefresh;
+    window.hisnExtrasRefresh = function () { _r2(); try { syncAudioUI(); } catch {} };
+  }
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('play', () => player.play());
+      navigator.mediaSession.setActionHandler('pause', () => player.pause());
+    } catch {}
+  }
+  syncAudioUI();
+
+  /* 13) أذكار بعد الصلاة resets after every prayer */
+  function currentPrayerPeriod() {
+    const tm = (typeof prayerCache !== 'undefined' && prayerCache && prayerCache.timings) ? prayerCache.timings : null;
+    if (!tm) return null;
+    const now = new Date();
+    const m = now.getHours() * 60 + now.getMinutes();
+    const order = [['fajr', tm.Fajr], ['dhuhr', tm.Dhuhr], ['asr', tm.Asr], ['maghrib', tm.Maghrib], ['isha', tm.Isha]]
+      .map(([k, v]) => [k, parseHHMM(v)]);
+    if (order.some(([, v]) => v == null)) return null;
+    let cur = null;
+    for (const [k, v] of order) if (m >= v) cur = k;
+    if (!cur) { const y = new Date(now); y.setDate(y.getDate() - 1); return `${getDateKey(y)}|isha`; }
+    return `${getDateKey(now)}|${cur}`;
+  }
+  const PERIOD_AR = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  function syncAfterSalah() {
+    if (typeof state === 'undefined' || typeof getEntries !== 'function') return;
+    const period = currentPrayerPeriod();
+    if (!period) return;
+    if (state.afterSalahPeriod !== period) {
+      const hadPeriod = Boolean(state.afterSalahPeriod);
+      getEntries('after_salah').forEach((item) => { delete state.counts[`after_salah:${item.id}`]; });
+      state.indexByTab.after_salah = 0;
+      if (state.showDoneForTab === 'after_salah') state.showDoneForTab = null;
+      state.afterSalahPeriod = period;
+      saveState();
+      if (hadPeriod && state.tab === 'after_salah') { render(); showToast(`بدأت أذكار ما بعد صلاة ${PERIOD_AR[period.split('|')[1]] || ''}`); }
+    }
+    if (state.tab === 'after_salah' && els.activeCatTitle) {
+      const k = period.split('|')[1];
+      const isFri = new Date().getDay() === 5 && k === 'dhuhr';
+      els.activeCatTitle.textContent = `بعد صلاة ${isFri ? 'الجمعة' : PERIOD_AR[k]}`;
+    }
+  }
+  if (typeof window.hisnExtrasRefresh === 'function') {
+    const _r3 = window.hisnExtrasRefresh;
+    window.hisnExtrasRefresh = function () { try { syncAfterSalah(); } catch {} _r3(); };
+  }
+  setInterval(() => { if (!document.hidden) { try { syncAfterSalah(); } catch {} } }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { syncAfterSalah(); } catch {} } });
 
   /* Init */
   if (extrasPrefs.wakeLock) syncWakeLock();
