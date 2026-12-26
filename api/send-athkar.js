@@ -7,6 +7,13 @@ import {
 } from './_redis.js';
 
 const PRAYER_TYPES = new Set(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+const IQAMA_TYPES = new Set([
+  'iqama_fajr',
+  'iqama_dhuhr',
+  'iqama_asr',
+  'iqama_maghrib',
+  'iqama_isha'
+]);
 
 const MESSAGES = {
   morning: {
@@ -134,7 +141,99 @@ const MESSAGES = {
       dir: 'ltr',
       lang: 'en'
     }
+   },
+
+    iqama_fajr: {
+    ar: {
+      title: 'إقامة صلاة الفجر',
+      body: 'حان وقت إقامة صلاة الفجر — حيّ على الفلاح',
+      tag: 'iqama-fajr',
+      url: '/?mode=morning',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Fajr Iqama',
+      body: 'Fajr prayer is about to begin.',
+      tag: 'iqama-fajr',
+      url: '/?mode=morning',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  iqama_dhuhr: {
+    ar: {
+      title: 'إقامة صلاة الظهر',
+      body: 'حان وقت إقامة صلاة الظهر — أقم صلاتك',
+      tag: 'iqama-dhuhr',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Dhuhr Iqama',
+      body: 'Dhuhr prayer is about to begin.',
+      tag: 'iqama-dhuhr',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  iqama_asr: {
+    ar: {
+      title: 'إقامة صلاة العصر',
+      body: 'حان وقت إقامة صلاة العصر — أقم صلاتك',
+      tag: 'iqama-asr',
+      url: '/?mode=evening',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Asr Iqama',
+      body: 'Asr prayer is about to begin.',
+      tag: 'iqama-asr',
+      url: '/?mode=evening',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  iqama_maghrib: {
+    ar: {
+      title: 'إقامة صلاة المغرب',
+      body: 'حان وقت إقامة صلاة المغرب — أقم صلاتك',
+      tag: 'iqama-maghrib',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Maghrib Iqama',
+      body: 'Maghrib prayer is about to begin.',
+      tag: 'iqama-maghrib',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
+  },
+  iqama_isha: {
+    ar: {
+      title: 'إقامة صلاة العشاء',
+      body: 'حان وقت إقامة صلاة العشاء — أقم صلاتك',
+      tag: 'iqama-isha',
+      url: '/?mode=after_salah',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Isha Iqama',
+      body: 'Isha prayer is about to begin.',
+      tag: 'iqama-isha',
+      url: '/?mode=after_salah',
+      dir: 'ltr',
+      lang: 'en'
+    }
   }
+
 };
 
 function isAuthorized(req) {
@@ -185,9 +284,16 @@ export default async function handler(req, res) {
 
   try {
     webpush.setVapidDetails(subject, publicKey, privateKey);
-    const records = await loadAllSubscriptions();
+        const targetKey = typeof req.query.key === 'string' && req.query.key.trim()
+      ? req.query.key.trim()
+      : null;
+    const allRecords = await loadAllSubscriptions();
+    const records = targetKey
+      ? allRecords.filter((item) => item.key === targetKey)
+      : allRecords;
 
     const isPrayer = PRAYER_TYPES.has(type);
+    const isIqama = IQAMA_TYPES.has(type);
     let sent = 0;
     let skipped = 0;
     let failed = 0;
@@ -199,6 +305,11 @@ export default async function handler(req, res) {
           skipped += 1;
           return;
         }
+        if (isIqama && !item.iqamaNotifs) {
+          skipped += 1;
+          return;
+        }
+
 
         const lang = item.lang === 'en' ? 'en' : 'ar';
         const payload = JSON.stringify(MESSAGES[type][lang]);
