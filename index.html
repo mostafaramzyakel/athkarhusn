@@ -3501,12 +3501,6 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const nowSec = nowMin * 60 + now.getSeconds();
     const isFri = now.getDay() === 5;
     const chips = [];
-    const order = [['fajr', 'الفجر'], ['dhuhr', isFri ? 'الجمعة' : 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
-    let next = null;
-    for (const [k, ar] of order) { if (T[k] * 60 > nowSec) { next = { ar, m: T[k] }; break; } }
-    if (!next) next = { ar: 'الفجر', m: T.fajr + 1440 };
-    chips.push({ html: `🕌 <b>${next.ar}</b> ${fmtTime(next.m)} · بعد ${fmtCountdown(next.m * 60 - nowSec)}` });
-
     if (T.sunrise != null) {
       if (nowMin >= T.fajr && nowMin < T.sunrise) chips.push({ gold: true, html: `🌅 الشروق ${fmtTime(T.sunrise)} · بعد ${fmtCountdown(T.sunrise * 60 - nowSec)}` });
       else if (nowMin >= T.sunrise && nowMin < T.sunrise + 15) chips.push({ gold: true, html: `☀️ يبدأ وقت الضحى ${fmtTime(T.sunrise + 15)}` });
