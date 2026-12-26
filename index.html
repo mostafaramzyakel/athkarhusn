@@ -1060,6 +1060,80 @@
     .go-athkar-fill { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--sage-btn), var(--gold)); transition: width 0.3s ease; }
     .go-athkar-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 99px; background: var(--sage-btn); color: var(--sage-btn-ink); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
 
+    /* Section reset (sub-header) + undo snackbar */
+    .sub-reset-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 11px; border-radius: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm); white-space: nowrap;
+    }
+    .sub-reset-btn:hover { color: var(--danger-text); border-color: var(--danger-border); }
+    .sub-reset-btn:active { transform: scale(0.96); }
+    .active-cat-title { flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .undo-snack {
+      position: fixed; left: 50%; bottom: calc(max(22px, env(safe-area-inset-bottom)) + 72px); z-index: 85;
+      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px);
+      background: var(--toast-bg); color: var(--toast-ink); padding: 8px 8px 8px 14px; border-radius: 14px;
+      font-size: 0.86rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .undo-snack.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .undo-snack button { border: none; background: rgba(255, 255, 255, 0.14); color: #E8D5A8; font-family: inherit; font-weight: 700; font-size: 0.84rem; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+
+    /* ===== Fit any phone & large system fonts ===== */
+    .app { min-width: 0; }
+    .app *, .sheet * { min-width: 0; }
+    .header { flex-wrap: nowrap; }
+    .brand { flex: 1 1 auto; min-width: 0; }
+    .brand-text { min-width: 0; }
+    .brand-text h1, .brand-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { gap: 6px; }
+    .icon-btn { flex-shrink: 0; }
+    .prayer-top { flex-wrap: wrap; row-gap: 8px; }
+    .prayer-next-info { flex: 1 1 9em; }
+    .prayer-countdown-wrap { margin-inline-start: auto; }
+    .prayer-times-strip, .prayer-times-strip.has-sunrise { font-size: 0.72rem; grid-template-columns: repeat(auto-fit, minmax(max(38px, 3.6em), 1fr)); gap: 4px; }
+    .pt-time { white-space: normal; line-height: 1.25; }
+    .pt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .streak-main { flex: 1 1 12em; }
+    .streak-badges { flex-wrap: wrap; }
+    .streak-days { gap: 4px; }
+    .s-day > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .s-day-dot { width: 1.6em; height: 1.6em; }
+    .now-card > div:first-child { flex: 1 1 10em; min-width: 0; }
+    .now-cta { flex-shrink: 0; }
+    .now-chip { white-space: normal; line-height: 1.4; }
+    .go-athkar-card { flex-wrap: wrap; }
+    .go-athkar-text { flex: 1 1 10em; }
+    .go-athkar-cta { margin-inline-start: auto; }
+    .menu-widget { gap: 10px; }
+    .widget-main { min-width: 0; }
+    .mini-widget { width: 2.9em; height: 2.9em; }
+    .card-head { row-gap: 8px; }
+    .dhikr-title, .arabic-text, .virtue, .bismillah { overflow-wrap: anywhere; }
+    .counter-btn { width: max(112px, 6.6em); height: max(112px, 6.6em); }
+    .nav-bar { gap: 8px; }
+    .nav-btn { min-width: 0; padding: 12px 10px; white-space: nowrap; }
+    .nav-index { min-width: 0; flex-shrink: 0; padding: 0 2px; }
+    .theme-grid { grid-template-columns: repeat(auto-fit, minmax(4.4em, 1fr)); }
+    .iqama-row { flex-wrap: wrap; row-gap: 6px; }
+    .free-top { flex-wrap: wrap; }
+    .free-label-input { flex: 1 1 10em; }
+    .target-row, .preset-row { row-gap: 6px; }
+    .home-tab { white-space: nowrap; padding: 9px 6px; }
+    .sheet-head h3 { min-width: 0; }
+    .backup-row { grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); }
+
+    @media (max-width: 340px) { .sub-reset-btn span { display: none; } }
+    @media (max-width: 370px) {
+      body { padding-left: 12px; padding-right: 12px; }
+      .header-actions { gap: 4px; }
+      .icon-btn { width: 35px; height: 35px; border-radius: 11px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-text span { display: none; }
+      .card { padding: 18px 14px 16px; }
+      .home-tab svg { width: 19px; height: 19px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1132,6 +1206,10 @@
         <span>الرئيسية</span>
       </button>
       <span class="active-cat-title" id="activeCatTitle"></span>
+      <button type="button" class="sub-reset-btn" id="subResetBtn" aria-label="إعادة القسم من البداية">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>إعادة القسم</span>
+      </button>
     </div>
 
     <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار">
@@ -1687,6 +1765,10 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <div class="undo-snack" id="undoSnack" role="status" aria-live="polite">
+    <span id="undoSnackText">تمت إعادة القسم من البداية</span>
+    <button type="button" id="undoSnackBtn">تراجع</button>
+  </div>
 
   <script>
     const ADHKAR_DATA = [
@@ -2740,7 +2822,7 @@
       if (window.hisnApplyHomePane) window.hisnApplyHomePane(isHome);
       els.subHeader.classList.toggle('hidden', isHome);
       els.openListBtn.classList.toggle('hidden', isHome);
-      els.resetBtn.classList.toggle('hidden', isHome);
+      els.resetBtn.classList.add('hidden');
 
       if (isHome) {
         els.progressWrap.classList.add('hidden');
@@ -3797,32 +3879,6 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     undoBtn.disabled = cur <= 0;
   }
 
-  if (typeof els !== 'undefined' && els.resetBtn) {
-    let armed = false;
-    let armTimer = null;
-    els.resetBtn.addEventListener('click', (e) => {
-      if (!armed) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        armed = true;
-        els.resetBtn.classList.add('confirm-reset');
-        els.resetBtn.dataset.origTitle = els.resetBtn.title || '';
-        els.resetBtn.title = 'اضغط مرة أخرى لتأكيد الإعادة';
-        clearTimeout(armTimer);
-        armTimer = setTimeout(() => {
-          armed = false;
-          els.resetBtn.classList.remove('confirm-reset');
-          els.resetBtn.title = els.resetBtn.dataset.origTitle || '';
-        }, 3500);
-      } else {
-        armed = false;
-        clearTimeout(armTimer);
-        els.resetBtn.classList.remove('confirm-reset');
-        els.resetBtn.title = els.resetBtn.dataset.origTitle || '';
-      }
-    }, true);
-  }
-
     /* 6) Free Counter Presets (each preset keeps its own saved counter) */
   const presetRow = document.getElementById('presetRow');
   const freeLabelEl = document.getElementById('freeLabelInput');
@@ -4165,6 +4221,52 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     });
   }
   window.hisnApplyHomePane(typeof state !== 'undefined' && state.tab === 'home');
+
+  /* 11) One-tap section reset (with undo) */
+  const subResetBtn = document.getElementById('subResetBtn');
+  const undoSnack = document.getElementById('undoSnack');
+  const undoSnackBtn = document.getElementById('undoSnackBtn');
+  let undoData = null, undoTimer = null;
+  function hideUndo() { if (undoSnack) undoSnack.classList.remove('show'); undoData = null; clearTimeout(undoTimer); }
+  function syncSubReset() {
+    if (!subResetBtn || typeof state === 'undefined') return;
+    subResetBtn.classList.toggle('hidden', state.tab === 'home' || state.tab === 'counter');
+  }
+  if (subResetBtn) {
+    subResetBtn.addEventListener('click', () => {
+      const tab = state.tab;
+      if (tab === 'home' || tab === 'counter') return;
+      const counts = {};
+      getEntries(tab).forEach((item) => { const k = `${tab}:${item.id}`; if (state.counts[k] != null) counts[k] = state.counts[k]; });
+      if (!Object.keys(counts).length && !(state.indexByTab[tab] > 0)) { showToast('القسم في بدايته بالفعل.'); return; }
+      undoData = { tab, counts, index: state.indexByTab[tab] || 0, showDone: state.showDoneForTab };
+      resetCurrentTab();
+      if (els.toast) els.toast.classList.remove('show');
+      if (undoSnack) {
+        undoSnack.classList.add('show');
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(hideUndo, 5000);
+      }
+    });
+  }
+  if (undoSnackBtn) {
+    undoSnackBtn.addEventListener('click', () => {
+      if (!undoData) return hideUndo();
+      const d = undoData;
+      Object.assign(state.counts, d.counts);
+      state.indexByTab[d.tab] = d.index;
+      state.showDoneForTab = d.showDone || null;
+      saveState();
+      hideUndo();
+      if (state.tab === d.tab) render();
+      showToast('تم استرجاع تقدّمك.');
+    });
+  }
+  if (typeof window.hisnExtrasRefresh === 'function') {
+    const _r = window.hisnExtrasRefresh;
+    window.hisnExtrasRefresh = function () { _r(); syncSubReset(); if (undoData && state.tab !== undoData.tab) hideUndo(); };
+  }
+  syncSubReset();
 
   /* Init */
   if (extrasPrefs.wakeLock) syncWakeLock();
