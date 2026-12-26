@@ -3116,6 +3116,13 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     els.enablePushBtn.addEventListener('click', enablePush);
     els.disablePushBtn.addEventListener('click', disablePush);
     els.testNotifBtn.addEventListener('click', sendLocalTestNotif);
+    els.enablePushBtn.addEventListener('click', () => {
+      enablePush(
+        currentSub
+          ? 'تم تحديث لغة الإشعار وإعادة المزامنة.'
+          : 'تم تفعيل الإشعارات بنجاح.'
+      );
+    });
 
     /* Service Worker Registration */
     if ('serviceWorker' in navigator) {
