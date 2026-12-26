@@ -902,6 +902,12 @@
       cursor: pointer;
       touch-action: manipulation;
     }
+.preset-chip.active {
+  background: var(--sage-btn);
+  color: var(--sage-btn-ink);
+  border-color: var(--sage-btn);
+  font-weight: 700;
+}
 
   </style>
 </head>
@@ -3149,22 +3155,48 @@
   }
 
   /* 6) Free Counter Presets */
+    /* 6) Free Counter Presets */
   const presetRow = document.getElementById('presetRow');
+  const freeLabelEl = document.getElementById('freeLabelInput');
+
+  function syncPresetChips() {
+    if (!presetRow) return;
+    const currentVal = (freeLabelEl ? freeLabelEl.value : '').trim();
+    presetRow.querySelectorAll('.preset-chip').forEach((chip) => {
+      const chipVal = (chip.dataset.preset || chip.textContent).trim();
+      const isActive = currentVal.length > 0 && chipVal === currentVal;
+      chip.classList.toggle('active', isActive);
+      chip.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
   if (presetRow) {
     presetRow.addEventListener('click', (e) => {
       const chip = e.target.closest('.preset-chip');
       if (!chip) return;
-      const preset = chip.dataset.preset || chip.textContent.trim();
-      const card = (typeof els !== 'undefined' && els.counterCard) || document.getElementById('counterCard');
-      if (!card) return;
-      const labelInput = card.querySelector('input[type="text"], input:not([type="number"]):not([type="checkbox"]):not([type="file"]):not([type="hidden"])');
-      if (labelInput) {
-        labelInput.value = preset;
-        labelInput.dispatchEvent(new Event('input', { bubbles: true }));
-        labelInput.dispatchEvent(new Event('change', { bubbles: true }));
+      const preset = (chip.dataset.preset || chip.textContent).trim();
+      if (freeLabelEl) {
+        freeLabelEl.value = preset;
+        freeLabelEl.dispatchEvent(new Event('input', { bubbles: true }));
+        freeLabelEl.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      syncPresetChips();
     });
   }
+
+  if (freeLabelEl) {
+    freeLabelEl.addEventListener('input', syncPresetChips);
+  }
+
+  if (typeof renderFreeCounter === 'function') {
+    const _origRenderFreeCounter = renderFreeCounter;
+    renderFreeCounter = function () {
+      _origRenderFreeCounter();
+      syncPresetChips();
+    };
+  }
+  syncPresetChips();
+
 
   /* 7) Settings Toggles, City Picker & JSON Backup */
   const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
