@@ -3154,8 +3154,7 @@
     }, true);
   }
 
-  /* 6) Free Counter Presets */
-    /* 6) Free Counter Presets */
+    /* 6) Free Counter Presets (each preset keeps its own saved counter) */
   const presetRow = document.getElementById('presetRow');
   const freeLabelEl = document.getElementById('freeLabelInput');
 
@@ -3170,17 +3169,43 @@
     });
   }
 
+  function selectPresetCounter(preset) {
+    if (typeof freeState === 'undefined' || !Array.isArray(freeState.items)) return;
+
+    let targetCounter = freeState.items.find((it) => it.name.trim() === preset);
+    let switched = false;
+
+    if (targetCounter) {
+      switched = freeState.activeId !== targetCounter.id;
+      freeState.activeId = targetCounter.id;
+    } else {
+      const cur = typeof getActiveCounter === 'function' ? getActiveCounter() : null;
+      if (cur && cur.name.trim() === '' && cur.count === 0) {
+        cur.name = preset;
+        targetCounter = cur;
+      } else {
+        const newId = `c${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        targetCounter = { id: newId, name: preset, count: 0, target: null, customMode: false };
+        freeState.items.push(targetCounter);
+        freeState.activeId = newId;
+        switched = true;
+      }
+    }
+
+    if (switched && typeof disarmFreeReset === 'function') disarmFreeReset();
+    if (typeof saveFreeCounters === 'function') saveFreeCounters();
+    if (freeLabelEl) freeLabelEl.value = targetCounter.name;
+    if (typeof renderFreeCounter === 'function') renderFreeCounter();
+    syncPresetChips();
+  }
+
   if (presetRow) {
     presetRow.addEventListener('click', (e) => {
       const chip = e.target.closest('.preset-chip');
       if (!chip) return;
       const preset = (chip.dataset.preset || chip.textContent).trim();
-      if (freeLabelEl) {
-        freeLabelEl.value = preset;
-        freeLabelEl.dispatchEvent(new Event('input', { bubbles: true }));
-        freeLabelEl.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-      syncPresetChips();
+      if (!preset) return;
+      selectPresetCounter(preset);
     });
   }
 
@@ -3196,6 +3221,7 @@
     };
   }
   syncPresetChips();
+
 
 
   /* 7) Settings Toggles, City Picker & JSON Backup */
