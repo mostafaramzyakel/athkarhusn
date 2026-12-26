@@ -7,6 +7,14 @@ const DEFAULT_LOCATION = {
   isDefault: true
 };
 
+const DEFAULT_IQAMA_DELAYS = {
+  fajr: 20,
+  dhuhr: 15,
+  asr: 15,
+  maghrib: 10,
+  isha: 15
+};
+
 function isValidSubscription(sub) {
   if (!sub || typeof sub !== 'object') return false;
   if (typeof sub.endpoint !== 'string') return false;
@@ -47,6 +55,21 @@ function sanitizeLocation(loc) {
   };
 }
 
+function sanitizeIqamaDelays(input) {
+  const out = {};
+  const src = input && typeof input === 'object' ? input : {};
+  for (const [prayer, fallback] of Object.entries(DEFAULT_IQAMA_DELAYS)) {
+    const raw = src[prayer];
+    const hasValue = raw !== null && raw !== undefined && raw !== '';
+    const val = hasValue ? Number(raw) : NaN;
+    out[prayer] =
+      Number.isFinite(val) && val > 0
+        ? Math.min(60, Math.max(1, Math.round(val)))
+        : fallback;
+  }
+  return out;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -63,6 +86,8 @@ export default async function handler(req, res) {
   const subscription = body.subscription || (body.endpoint ? body : null);
   const lang = body.lang === 'en' ? 'en' : 'ar';
   const prayerNotifs = Boolean(body.prayerNotifs);
+  const iqamaNotifs = Boolean(body.iqamaNotifs);
+  const iqamaDelays = sanitizeIqamaDelays(body.iqamaDelays);
   const location = sanitizeLocation(body.location);
 
   if (!isValidSubscription(subscription)) {
@@ -81,10 +106,19 @@ export default async function handler(req, res) {
       },
       lang,
       prayerNotifs,
+      iqamaNotifs,
+      iqamaDelays,
       location,
       updatedAt: new Date().toISOString()
     });
-    return res.status(201).json({ ok: true, lang, prayerNotifs, location });
+    return res.status(201).json({
+      ok: true,
+      lang,
+      prayerNotifs,
+      iqamaNotifs,
+      iqamaDelays,
+      location
+    });
   } catch (err) {
     console.error('subscribe error:', err);
     return res.status(500).json({ error: 'Failed to save subscription.' });
