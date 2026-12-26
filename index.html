@@ -1042,6 +1042,24 @@
     .home-tab[aria-pressed="true"] .home-tab-badge { background: rgba(255, 255, 255, 0.18); color: inherit; }
     body.has-home-tabs .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
 
+    /* "Go to athkar" card on the home pane */
+    #homeMenu[data-pane="athkar"] .go-athkar-card { display: none; }
+    .go-athkar-card {
+      width: 100%; border: 1px solid var(--border); background: var(--card); border-radius: 18px;
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+      font-family: inherit; text-align: right; color: var(--ink); box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .go-athkar-card:hover { border-color: var(--border-strong); }
+    .go-athkar-card:active { transform: scale(0.98); }
+    .go-athkar-icon { width: 42px; height: 42px; border-radius: 13px; background: var(--sage-tint); color: var(--sage); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .go-athkar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .go-athkar-title { font-size: 0.96rem; font-weight: 700; color: var(--sage-dark); }
+    .go-athkar-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+    .go-athkar-track { height: 4px; border-radius: 99px; background: var(--ring-track); overflow: hidden; margin-top: 3px; }
+    .go-athkar-fill { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--sage-btn), var(--gold)); transition: width 0.3s ease; }
+    .go-athkar-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 99px; background: var(--sage-btn); color: var(--sage-btn-ink); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+
   </style>
 </head>
 <body>
@@ -1168,6 +1186,20 @@
         </div>
         <div class="streak-days" id="streakDaysStrip"></div>
       </div>
+
+      <button type="button" class="go-athkar-card" id="goAthkarCard">
+        <span class="go-athkar-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+        </span>
+        <span class="go-athkar-text">
+          <span class="go-athkar-title">أذكار اليوم والليلة</span>
+          <span class="go-athkar-sub" id="goAthkarSub">أقسام أذكار يومك</span>
+          <span class="go-athkar-track"><span class="go-athkar-fill" id="goAthkarFill"></span></span>
+        </span>
+        <span class="go-athkar-cta">تصفّح الأذكار
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </span>
+      </button>
 
       <div class="menu-caption">
         <strong>الأقسام اليومية</strong>
@@ -4090,6 +4122,15 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (!badge || typeof CATEGORIES === 'undefined') return;
     const decks = CATEGORIES.filter((c) => c.id !== 'counter' && c.id !== 'all');
     const done = decks.filter((c) => isDeckDone(c.id)).length;
+    const n = (v) => (extrasPrefs.arNums ? toArDigits(v) : String(v));
+    const goSub = document.getElementById('goAthkarSub');
+    const goFill = document.getElementById('goAthkarFill');
+    if (goSub) {
+      if (done === 0) goSub.textContent = `${n(decks.length)} قسماً من أذكار يومك`;
+      else if (done < decks.length) goSub.textContent = `أكملت ${n(done)} من ${n(decks.length)} قسماً اليوم`;
+      else goSub.textContent = 'أتممت جميع أقسام اليوم، تقبّل الله';
+    }
+    if (goFill) goFill.style.width = `${decks.length ? Math.round((done / decks.length) * 100) : 0}%`;
     badge.textContent = done > 0 ? (extrasPrefs.arNums ? toArDigits(`${done}/${decks.length}`) : `${done}/${decks.length}`) : '';
   }
 
@@ -4114,6 +4155,13 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (menu) { menu.style.animation = 'none'; void menu.offsetWidth; menu.style.animation = ''; }
       window.hisnApplyHomePane(true);
       window.scrollTo({ top: 0 });
+    });
+  }
+  const goAthkarCard = document.getElementById('goAthkarCard');
+  if (goAthkarCard && homeTabs) {
+    goAthkarCard.addEventListener('click', () => {
+      const tab = homeTabs.querySelector('.home-tab[data-pane="athkar"]');
+      if (tab) tab.click();
     });
   }
   window.hisnApplyHomePane(typeof state !== 'undefined' && state.tab === 'home');
