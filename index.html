@@ -1013,6 +1013,20 @@
     .key-ico { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; }
     .welcome-sub { margin: -4px 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
 
+    /* Mashrabiya lattice behind the header, fading out */
+    :root, [data-theme="light"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%232F4F42' stroke-opacity='0.16' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23C69B46' fill-opacity='0.45'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+    [data-theme="mid"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%231F342B' stroke-opacity='0.18' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%238E6A20' fill-opacity='0.45'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+    [data-theme="dark"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%239BC2B1' stroke-opacity='0.1' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23D4AF62' fill-opacity='0.35'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+    [data-theme="amoled"] { --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%2386B8A2' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z'/%3E%3Cpath d='M14 6L22 14L14 22L6 14Z'/%3E%3C/g%3E%3Cg fill='%23D6B265' fill-opacity='0.32'%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='28' r='1.6'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+    body::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 340px;
+      background-image: var(--lattice); background-size: 28px 28px; background-position: center top;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
+      pointer-events: none; z-index: 0;
+    }
+    .app { position: relative; z-index: 1; }
+
   </style>
 </head>
 <body>
