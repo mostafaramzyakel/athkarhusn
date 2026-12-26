@@ -3856,5 +3856,138 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
 })();
 </script>
 
+<script>
+/* ===== Extra (added): sunrise in the prayer strip + richer "now" card ===== */
+(() => {
+  if (typeof tickPrayerCountdown !== 'function' || typeof getActiveCoords !== 'function') return;
+  const TIMES_KEY = 'hisn_extra_times_v1';
+  const AYAT = [{"t": "فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ", "r": "البقرة: ١٥٢"}, {"t": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ", "r": "البقرة: ١٨٦"}, {"t": "ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ", "r": "الرعد: ٢٨"}, {"t": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا", "r": "الشرح: ٥"}, {"t": "إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا", "r": "الشرح: ٦"}, {"t": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ", "r": "الزمر: ٥٣"}, {"t": "وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ", "r": "آل عمران: ١٣٩"}, {"t": "وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ إِنَّ ٱلَّذِينَ يَسۡتَكۡبِرُونَ عَنۡ عِبَادَتِي سَيَدۡخُلُونَ جَهَنَّمَ دَاخِرِينَ", "r": "غافر: ٦٠"}, {"t": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا", "r": "الأحزاب: ٤١"}, {"t": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ", "r": "البقرة: ١٥٣"}, {"t": "وَٱصۡبِرۡ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ", "r": "هود: ١١٥"}, {"t": "إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَواْ وَّٱلَّذِينَ هُم مُّحۡسِنُونَ", "r": "النحل: ١٢٨"}, {"t": "وَٱلَّذِينَ جَٰهَدُواْ فِينَا لَنَهۡدِيَنَّهُمۡ سُبُلَنَاۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلۡمُحۡسِنِينَ", "r": "العنكبوت: ٦٩"}, {"t": "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ", "r": "الضحى: ٥"}, {"t": "قُلۡ إِنَّ صَلَاتِي وَنُسُكِي وَمَحۡيَايَ وَمَمَاتِي لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ", "r": "الأنعام: ١٦٢"}, {"t": "فَقُلۡتُ ٱسۡتَغۡفِرُواْ رَبَّكُمۡ إِنَّهُۥ كَانَ غَفَّارٗا", "r": "نوح: ١٠"}, {"t": "وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلۡخَٰشِعِينَ", "r": "البقرة: ٤٥"}, {"t": "وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ وَلَئِن كَفَرۡتُمۡ إِنَّ عَذَابِي لَشَدِيدٞ", "r": "إبراهيم: ٧"}, {"t": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱصۡبِرُواْ وَصَابِرُواْ وَرَابِطُواْ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُفۡلِحُونَ", "r": "آل عمران: ٢٠٠"}, {"t": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ", "r": "الذاريات: ٥٦"}, {"t": "إِنَّ ٱللَّهَ وَمَلَـٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِيِّۚ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ صَلُّواْ عَلَيۡهِ وَسَلِّمُواْ تَسۡلِيمًا", "r": "الأحزاب: ٥٦"}, {"t": "وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُۚ وَمَن يَتَوَكَّلۡ عَلَى ٱللَّهِ فَهُوَ حَسۡبُهُۥٓۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمۡرِهِۦۚ قَدۡ جَعَلَ ٱللَّهُ لِكُلِّ شَيۡءٖ قَدۡرٗا", "r": "الطلاق: ٣"}, {"t": "وَأَطِيعُواْ ٱللَّهَ وَرَسُولَهُۥ وَلَا تَنَٰزَعُواْ فَتَفۡشَلُواْ وَتَذۡهَبَ رِيحُكُمۡۖ وَٱصۡبِرُوٓاْۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ", "r": "الأنفال: ٤٦"}, {"t": "يَٰبَنِيَّ ٱذۡهَبُواْ فَتَحَسَّسُواْ مِن يُوسُفَ وَأَخِيهِ وَلَا تَاْيۡـَٔسُواْ مِن رَّوۡحِ ٱللَّهِۖ إِنَّهُۥ لَا يَاْيۡـَٔسُ مِن رَّوۡحِ ٱللَّهِ إِلَّا ٱلۡقَوۡمُ ٱلۡكَٰفِرُونَ", "r": "يوسف: ٨٧"}, {"t": "قَالَ رَبِّ ٱشۡرَحۡ لِي صَدۡرِي", "r": "طه: ٢٥"}, {"t": "وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ", "r": "البقرة: ٢٠١"}, {"t": "رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ", "r": "آل عمران: ٨"}, {"t": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا", "r": "الفرقان: ٧٤"}, {"t": "وَٱخۡفِضۡ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحۡمَةِ وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا", "r": "الإسراء: ٢٤"}, {"t": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبٗا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ", "r": "الأنبياء: ٨٧"}];
+  const AR_D = '٠١٢٣٤٥٦٧٨٩';
+  const arNumsOn = () => { try { return !!JSON.parse(localStorage.getItem('hisn_extras_prefs_v1') || '{}').arNums; } catch { return false; } };
+  const num = (s) => arNumsOn() ? String(s).replace(/\d/g, (d) => AR_D[d]) : String(s);
+  const toMin = (hhmm) => { const m = String(hhmm || '').match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const fromMin = (m) => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const fmt = (hhmm) => num(format12hArabic(hhmm));
+  const cd = (sec) => { sec = Math.max(0, Math.floor(sec)); const h = String(Math.floor(sec / 3600)).padStart(2, '0'), m = String(Math.floor(sec % 3600 / 60)).padStart(2, '0'), s = String(sec % 60).padStart(2, '0'); return num(`${h}:${m}:${s}`); };
+
+  /* styles */
+  const st = document.createElement('style');
+  st.textContent = `
+    .now-card { flex-wrap: wrap; }
+    .now-extra { width: 100%; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .now-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .now-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; padding: 4px 10px; border-radius: 99px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .now-chip b { color: var(--sage-dark); font-weight: 700; }
+    .now-chip.gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold-text); }
+    .now-chip.gold b { color: var(--gold-text); }
+    .now-ayah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.05rem * var(--dhikr-scale)); line-height: 1.9; color: var(--ink); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; }
+    .now-ayah small { display: block; font-family: 'Tajawal', sans-serif; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  `;
+  document.head.appendChild(st);
+
+  /* extra timings (sunrise, midnight, last third) from the same AlAdhan source & method */
+  let extra = null, fetching = false;
+  try { extra = JSON.parse(localStorage.getItem(TIMES_KEY) || 'null'); } catch {}
+  function keyNow() { const c = getActiveCoords(); return `${getLocalDateKey()}_${c.lat}_${c.lng}`; }
+  async function loadExtraTimes() {
+    const key = keyNow();
+    if ((extra && extra.key === key) || fetching) return;
+    fetching = true;
+    try {
+      const c = getActiveCoords(), d = new Date();
+      const url = `https://api.aladhan.com/v1/timings/${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}?latitude=${encodeURIComponent(c.lat)}&longitude=${encodeURIComponent(c.lng)}&method=5`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('aladhan');
+      const t = ((await res.json()) || {}).data?.timings || {};
+      const clean = (v) => String(v || '').trim().split(' ')[0];
+      extra = { key, sunrise: clean(t.Sunrise), midnight: clean(t.Midnight), lastthird: clean(t.Lastthird) };
+      try { localStorage.setItem(TIMES_KEY, JSON.stringify(extra)); } catch {}
+    } catch {} finally { fetching = false; if (typeof lastStripKey !== 'undefined') lastStripKey = ''; tickPrayerCountdown(); }
+  }
+
+  /* sunrise chip in the prayer strip (after Fajr) */
+  function addSunriseChip() {
+    const strip = els.prayerTimesStrip;
+    if (!strip || !extra || !extra.sunrise || !strip.children.length) return;
+    if (!strip.querySelector('.pt-chip.sunrise')) {
+      const chip = document.createElement('div');
+      chip.className = 'pt-chip sunrise';
+      chip.innerHTML = '<span class="pt-name">الشروق</span><span class="pt-time"></span>';
+      chip.querySelector('.pt-time').textContent = fmt(extra.sunrise);
+      const first = strip.children[0];
+      first.after(chip);
+    }
+    strip.classList.add('has-sunrise');
+  }
+
+  /* richer now card */
+  function nowInfo() {
+    const t = (prayerCache && prayerCache.timings) || null;
+    if (!t) return null;
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), secOfDay = m * 60 + now.getSeconds();
+    const fajr = toMin(t.Fajr), dhuhr = toMin(t.Dhuhr), isha = toMin(t.Isha);
+    const sunrise = extra ? toMin(extra.sunrise) : null, last = extra ? toMin(extra.lastthird) : null;
+    const chips = [];
+
+    // next prayer + countdown
+    const isFri = now.getDay() === 5;
+    let next = null;
+    for (const p of PRAYER_LIST) { const pm = toMin(t[p.key]); if (pm != null && pm * 60 > secOfDay) { next = { ar: (p.key === 'Dhuhr' && isFri) ? 'الجمعة' : p.ar, m: pm }; break; } }
+    if (!next && fajr != null) next = { ar: 'الفجر', m: fajr + 1440 };
+    if (next) chips.push({ html: `🕌 <b>${next.ar}</b> ${fmt(fromMin(next.m))} · بعد ${cd(next.m * 60 - secOfDay)}` });
+
+    // context of the moment
+    if (sunrise != null && fajr != null && m >= fajr && m < sunrise) {
+      chips.push({ gold: 1, html: `🌅 الشروق ${fmt(extra.sunrise)} · بعد ${cd(sunrise * 60 - secOfDay)}` });
+    } else if (sunrise != null && m >= sunrise && m < sunrise + 15) {
+      chips.push({ gold: 1, html: `☀️ يبدأ وقت الضحى ${fmt(fromMin(sunrise + 15))}` });
+    } else if (sunrise != null && dhuhr != null && m >= sunrise + 15 && m < dhuhr - 10) {
+      chips.push({ gold: 1, html: `☀️ <b>وقت الضحى</b> حتى ${fmt(fromMin(dhuhr - 10))}` });
+    }
+    if (last != null && fajr != null) {
+      const inLast = last < fajr ? (m >= last && m < fajr) : (m >= last || m < fajr);
+      if (inLast) chips.push({ gold: 1, html: `🌙 <b>الآن الثلث الأخير من الليل</b> · وقت القيام والدعاء` });
+      else if ((isha != null && m >= isha) || m < last) chips.push({ html: `🌙 القيام: الثلث الأخير يبدأ ${fmt(extra.lastthird)}` });
+    }
+    if (isFri && m < toMin(t.Maghrib)) chips.push({ gold: 1, html: '📖 يوم الجمعة: سورة الكهف والإكثار من الصلاة على النبي ﷺ' });
+    else if (now.getDay() === 4 && m >= toMin(t.Maghrib)) chips.push({ html: '📖 ليلة الجمعة: سورة الكهف والصلاة على النبي ﷺ' });
+    return chips;
+  }
+
+  function dayOfYear(d = new Date()) { return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+
+  function renderNowExtra() {
+    const card = document.querySelector('.now-card');
+    if (!card) return;
+    let box = card.querySelector('.now-extra');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'now-extra';
+      box.innerHTML = '<div class="now-chips"></div><div class="now-ayah"><span class="now-ayah-text"></span><small class="now-ayah-ref"></small></div>';
+      card.appendChild(box);
+    }
+    const chips = nowInfo() || [];
+    const html = chips.map((c) => `<span class="now-chip${c.gold ? ' gold' : ''}">${c.html}</span>`).join('');
+    const chipsEl = box.querySelector('.now-chips');
+    if (chipsEl.innerHTML !== html) chipsEl.innerHTML = html;
+    chipsEl.style.display = chips.length ? '' : 'none';
+    const a = AYAT[dayOfYear() % AYAT.length];
+    const tEl = box.querySelector('.now-ayah-text');
+    const txt = `﴿${a.t}﴾`;
+    if (tEl.textContent !== txt) { tEl.textContent = txt; box.querySelector('.now-ayah-ref').textContent = `آية اليوم · ${a.r}`; }
+  }
+
+  const _origTick = tickPrayerCountdown;
+  tickPrayerCountdown = function () {
+    _origTick();
+    try { addSunriseChip(); renderNowExtra(); if (!extra || extra.key !== keyNow()) loadExtraTimes(); } catch {}
+  };
+
+  renderNowExtra();
+  loadExtraTimes();
+  if (state.tab === 'home') tickPrayerCountdown();
+})();
+</script>
+
 </body>
 </html>
