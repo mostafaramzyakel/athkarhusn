@@ -4316,42 +4316,59 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   }
   syncSubReset();
 
-  /* 12) Audio: Mishary (full sections) + Minshawi (Quran verses) + speed */
+  /* 12) Audio: Hamad Al-Durayhim (each dhikr) + Mishary (full sections) + Minshawi (Quran) + speed */
   const SURAH_AYAHS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
   const SURAH_START = SURAH_AYAHS.reduce((acc, n, i) => { acc.push(i === 0 ? 0 : acc[i - 1] + SURAH_AYAHS[i - 1]); return acc; }, []);
+  const MISHARY_BASE = 'https://archive.org/download/makkah-live.-net-athkar-01/';
+  const MISHARY_FILES = { wake: 'MakkahLive.Net_athkar_01.mp3', morning: 'MakkahLive.Net_athkar_03.mp3', evening: 'MakkahLive.Net_athkar_04.mp3', sleep: 'MakkahLive.Net_athkar_11.mp3' };
   const SECTION_TRACKS = {
-    morning: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_03.mp3', title: 'أذكار الصباح كاملة' },
-    evening: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_04.mp3', title: 'أذكار المساء كاملة' },
-    wake: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_01.mp3', title: 'أذكار الاستيقاظ كاملة' },
-    sleep: { url: 'https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_11.mp3', title: 'أذكار النوم كاملة' }
+    morning: { file: 'morning', title: 'أذكار الصباح كاملة' },
+    evening: { file: 'evening', title: 'أذكار المساء كاملة' },
+    wake: { file: 'wake', title: 'أذكار الاستيقاظ كاملة' },
+    sleep: { file: 'sleep', title: 'أذكار النوم كاملة' }
   };
+  /* Each dhikr read by Hamad Al-Durayhim (Hisn al-Muslim), from github.com/YousefAsalya/Islamic-Pro-azkar-API (/audio/{n}.mp3) */
+  const DHIKR_AUDIO_BASE = 'https://cdn.jsdelivr.net/gh/YousefAsalya/Islamic-Pro-azkar-API@main/audio/';
+  const DHIKR_AUDIO_ALT = 'https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/';
+  const DHIKR_AUDIO = {"5": 77, "6": 77, "31": 89, "32": 89, "7": 78, "8": 78, "9": 79, "10": 80, "11": 80, "12": 81, "13": 81, "14": 82, "15": 83, "16": 84, "17": 85, "18": 86, "19": 87, "20": 88, "21": 90, "22": 90, "23": 94, "24": 95, "25": 97, "26": 91, "27": 92, "28": 98, "29": 96, "101": 19, "104": 20, "105": 20, "102": 20, "103": 21, "106": 21, "201": 66, "202": 66, "208": 67, "209": 68, "203": 69, "204": 69, "205": 69, "206": 69, "214": 72, "207": 59, "301": 105, "302": 104, "303": 106, "304": 106, "305": 106, "309": 102, "310": 103, "311": 108, "312": 111, "313": 107, "314": 109, "401": 1, "402": 3, "403": 2, "501": 16, "502": 17, "503": 18, "504": 18, "601": 12, "602": 13, "603": 15, "701": 22, "702": 23, "703": 53, "704": 25, "705": 26, "801": 178, "802": 178, "803": 180, "804": 182, "805": 176, "901": 10, "902": 11, "1001": 206, "1002": 207, "1003": 217, "1004": 216, "1101": 122, "1102": 124, "1103": 123, "1104": 121, "1105": 125, "1106": 128, "1201": 196, "1202": 188, "1203": 193, "1204": 5, "1205": 147, "1206": 148, "1207": 172, "1208": 173, "1209": 74};
+  /* Quran parts: full surahs play as one file; passages play verse by verse without gaps */
   const QURAN_PARTS = {
-    1: [[2, 255, 255]], 2: [[112, 1, 4]], 3: [[113, 1, 5]], 4: [[114, 1, 6]], 30: [[2, 285, 286]],
-    210: [[2, 255, 255]], 211: [[112, 1, 4]], 212: [[113, 1, 5]], 213: [[114, 1, 6]],
-    306: [[112, 1, 4], [113, 1, 5], [114, 1, 6]], 307: [[2, 255, 255]], 308: [[2, 285, 286]],
-    315: [[67, 1, 30]], 404: [[3, 190, 200]]
+    1: [[2, 255, 255]], 2: [[112]], 3: [[113]], 4: [[114]], 30: [[2, 285, 286]],
+    210: [[2, 255, 255]], 211: [[112]], 212: [[113]], 213: [[114]],
+    306: [[112], [113], [114]], 307: [[2, 255, 255]], 308: [[2, 285, 286]],
+    315: [[67]], 404: [[3, 190, 200]]
   };
   const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75];
   const SPEED_KEY = 'hisn_audio_speed_v1';
   const ICON_PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
   const pad3 = (n) => String(n).padStart(3, '0');
-  const ayahTracks = (parts) => {
+  function quranTracks(parts) {
     const out = [];
     parts.forEach(([sura, from, to]) => {
+      if (from == null) {
+        out.push({ src: `https://cdn.islamic.network/quran/audio-surah/128/ar.minshawi/${sura}.mp3`, alt: `https://server10.mp3quran.net/minsh/${pad3(sura)}.mp3` });
+        return;
+      }
       for (let a = from; a <= to; a += 1) {
         const g = SURAH_START[sura - 1] + a;
-        out.push({ src: `https://cdn.islamic.network/quran/audio/128/ar.minshawi/${g}.mp3`, alt: `https://everyayah.com/data/Minshawy_Murattal_128kbps/${pad3(sura)}${pad3(a)}.mp3` });
+        out.push({ src: `https://cdn.islamic.network/quran/audio/128/ar.minshawi/${g}.mp3`, alt: `https://everyayah.com/data/Minshawy_Murattal_128kbps/${pad3(sura)}${pad3(a)}.mp3`, verse: true });
       }
     });
     return out;
-  };
+  }
+  function dhikrClip(id) {
+    const n = DHIKR_AUDIO[id];
+    return n ? { src: `${DHIKR_AUDIO_BASE}${n}.mp3`, alt: `${DHIKR_AUDIO_ALT}${n}.mp3` } : null;
+  }
 
-  const player = new Audio();
-  player.preload = 'none';
+  const players = [new Audio(), new Audio()];
+  players.forEach((p) => { p.preload = 'none'; });
+  let cur = 0;
+  const player = () => players[cur];
   let speed = 1;
   try { const v = Number(localStorage.getItem(SPEED_KEY)); if (SPEEDS.includes(v)) speed = v; } catch {}
-  let queue = [], qIndex = 0, playKey = null, usedAlt = false, seeking = false;
+  let queue = [], qIndex = 0, playKey = null, usedAlt = false, seeking = false, playItemKey = null;
 
   const apEl = document.getElementById('audioPlayer');
   const apPlay = document.getElementById('apPlayBtn');
@@ -4366,98 +4383,155 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   const sectionLabel = document.getElementById('sectionAudioLabel');
   const dhikrBox = document.getElementById('dhikrAudio');
   const dhikrBtn = document.getElementById('dhikrAudioBtn');
+  const dhikrVoice = dhikrBox ? dhikrBox.querySelector('.audio-voice') : null;
+  const dhikrBtnLabel = dhikrBtn ? dhikrBtn.querySelector('span') : null;
 
-  const fmtT = (sec) => { if (!isFinite(sec) || sec < 0) sec = 0; const m = Math.floor(sec / 60), s2 = Math.floor(sec % 60); const t = `${m}:${String(s2).padStart(2, '0')}`; return extrasPrefs.arNums ? toArDigits(t) : t; };
+  const nfmt = (v) => (extrasPrefs.arNums ? toArDigits(v) : String(v));
+  const fmtT = (sec) => { if (!isFinite(sec) || sec < 0) sec = 0; const m = Math.floor(sec / 60), s2 = Math.floor(sec % 60); return nfmt(`${m}:${String(s2).padStart(2, '0')}`); };
   const speedLabel = () => `${String(speed).replace(/\.0$/, '')}×`;
 
-  function setPlayingUI() {
-    const playing = !player.paused && !player.ended;
-    if (apPlay) apPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-    if (apSpeed) apSpeed.textContent = extrasPrefs.arNums ? toArDigits(speedLabel()) : speedLabel();
-    const tab = typeof state !== 'undefined' ? state.tab : '';
-    if (sectionBtn) sectionBtn.classList.toggle('playing', playing && playKey === `section:${tab}`);
-    const item = currentItem();
-    if (dhikrBtn) dhikrBtn.classList.toggle('playing', playing && item && playKey === `quran:${item.id}`);
-  }
-  function showPlayer(show) {
-    if (apEl) apEl.classList.toggle('hidden', !show);
-    document.body.classList.toggle('has-player', Boolean(show));
-  }
-  function loadCurrent() {
-    const it = queue[qIndex];
-    if (!it) return;
-    usedAlt = false;
-    player.src = it.src;
-    player.playbackRate = speed;
-    if (apSub) apSub.textContent = queue.length > 1 ? `آية ${extrasPrefs.arNums ? toArDigits(qIndex + 1) : qIndex + 1} من ${extrasPrefs.arNums ? toArDigits(queue.length) : queue.length}` : apSub.dataset.voice || '';
-  }
-  function startQueue(key, items, title, voice) {
-    if (playKey === key && queue.length) { togglePlay(); return; }
-    playKey = key; queue = items; qIndex = 0;
-    if (apTitle) apTitle.textContent = title;
-    if (apSub) apSub.dataset.voice = voice;
-    showPlayer(true);
-    if (apEl) apEl.classList.add('ap-loading');
-    loadCurrent();
-    player.play().catch(() => { showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'); if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
-  }
-  function togglePlay() {
-    if (!queue.length) return;
-    if (player.paused) player.play().catch(() => showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'));
-    else player.pause();
-  }
-  function stopAll() {
-    player.pause(); player.removeAttribute('src'); player.load();
-    queue = []; qIndex = 0; playKey = null;
-    showPlayer(false); setPlayingUI();
-  }
   function currentItem() {
     if (typeof state === 'undefined' || state.tab === 'home' || state.tab === 'counter') return null;
     const list = getEntries(state.tab);
     return list[(state.indexByTab && state.indexByTab[state.tab]) || 0] || null;
   }
+  const itemKey = () => { const it = currentItem(); return it && !els.dhikrCard.classList.contains('hidden') ? `${state.tab}:${it.id}` : `${state.tab}:-`; };
 
-  player.addEventListener('playing', () => { player.playbackRate = speed; if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
-  player.addEventListener('pause', setPlayingUI);
-  player.addEventListener('waiting', () => { if (apEl) apEl.classList.add('ap-loading'); });
-  player.addEventListener('loadedmetadata', () => { player.playbackRate = speed; });
-  player.addEventListener('timeupdate', () => {
-    if (!seeking && apSeek && player.duration) apSeek.value = String(Math.round((player.currentTime / player.duration) * 1000));
-    if (apTime) apTime.textContent = `${fmtT(player.currentTime)} / ${fmtT(player.duration)}`;
-  });
-  player.addEventListener('ended', () => {
-    if (qIndex < queue.length - 1) { qIndex += 1; loadCurrent(); player.play().catch(() => {}); }
-    else { if (apSeek) apSeek.value = '0'; player.currentTime = 0; setPlayingUI(); }
-  });
-  player.addEventListener('error', () => {
-    const it = queue[qIndex];
-    if (it && it.alt && !usedAlt) { usedAlt = true; player.src = it.alt; player.playbackRate = speed; player.play().catch(() => {}); return; }
-    if (apEl) apEl.classList.remove('ap-loading');
-    if (queue.length) showToast('تعذّر تحميل الصوت — تأكد من الاتصال بالإنترنت.');
+  function setPlayingUI() {
+    const p = player();
+    const playing = queue.length > 0 && !p.paused && !p.ended;
+    if (apPlay) apPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    if (apSpeed) apSpeed.textContent = nfmt(speedLabel());
+    const tab = typeof state !== 'undefined' ? state.tab : '';
+    if (sectionBtn) sectionBtn.classList.toggle('playing', playing && playKey === `section:${tab}`);
+    const item = currentItem();
+    if (dhikrBtn) dhikrBtn.classList.toggle('playing', playing && item && playKey === `dhikr:${tab}:${item.id}`);
+  }
+  function showPlayer(show) {
+    if (apEl) apEl.classList.toggle('hidden', !show);
+    document.body.classList.toggle('has-player', Boolean(show));
+  }
+  function segTimes(it, p) {
+    const start = it.start || 0;
+    const end = it.end || p.duration || 0;
+    return { start, end, len: Math.max(0, end - start) };
+  }
+  function preloadNext() {
+    const nx = queue[qIndex + 1];
+    if (!nx || !queue[qIndex].verse) return;
+    const other = players[1 - cur];
+    if (other.dataset.src !== nx.src) { other.dataset.src = nx.src; other.src = nx.src; other.preload = 'auto'; other.load(); }
+  }
+  function startItem(i) {
+    qIndex = i;
+    const it = queue[i];
+    if (!it) return;
+    const other = players[1 - cur];
+    if (other.dataset.src === it.src && i > 0) { player().pause(); cur = 1 - cur; }
+    const p = player();
+    usedAlt = false;
+    if (p.dataset.src !== it.src) { p.dataset.src = it.src; p.src = it.src; }
+    p.playbackRate = speed;
+    if (it.start) { try { p.currentTime = it.start; } catch {} }
+    if (apSub) apSub.textContent = queue.length > 1 && queue[0].verse ? `آية ${nfmt(i + 1)} من ${nfmt(queue.length)}` : (apSub.dataset.voice || '');
+    p.play().catch(() => { showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'); if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
+    preloadNext();
+  }
+  function startQueue(key, items, title, voice) {
+    if (playKey === key && queue.length) { togglePlay(); return; }
+    players.forEach((p) => p.pause());
+    playKey = key; queue = items; playItemKey = itemKey();
+    if (apTitle) apTitle.textContent = title;
+    if (apSub) apSub.dataset.voice = voice;
+    showPlayer(true);
+    if (apEl) apEl.classList.add('ap-loading');
+    startItem(0);
+  }
+  function togglePlay() {
+    if (!queue.length) return;
+    const p = player();
+    if (p.paused) {
+      const it = queue[qIndex];
+      if (it && it.end && p.currentTime >= it.end - 0.2) { try { p.currentTime = it.start || 0; } catch {} }
+      p.play().catch(() => showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'));
+    } else p.pause();
+  }
+  function stopAll() {
+    players.forEach((p) => { p.pause(); p.removeAttribute('src'); delete p.dataset.src; p.load(); });
+    queue = []; qIndex = 0; playKey = null; playItemKey = null;
+    showPlayer(false); setPlayingUI();
+  }
+  function finishQueue() {
+    const p = player();
+    p.pause();
+    qIndex = 0;
+    if (apSeek) apSeek.value = '0';
+    const it = queue[0];
+    if (queue.length === 1 && it) { try { p.currentTime = it.start || 0; } catch {} }
     setPlayingUI();
+  }
+
+  players.forEach((p, idx) => {
+    p.addEventListener('playing', () => { if (idx !== cur) return; p.playbackRate = speed; if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
+    p.addEventListener('pause', () => { if (idx === cur) setPlayingUI(); });
+    p.addEventListener('waiting', () => { if (idx === cur && apEl) apEl.classList.add('ap-loading'); });
+    p.addEventListener('loadedmetadata', () => {
+      p.playbackRate = speed;
+      const it = queue[qIndex];
+      if (idx === cur && it && it.start && p.currentTime < it.start - 0.5) { try { p.currentTime = it.start; } catch {} }
+    });
+    p.addEventListener('timeupdate', () => {
+      if (idx !== cur || !queue.length) return;
+      const it = queue[qIndex];
+      if (!it) return;
+      const { start, end, len } = segTimes(it, p);
+      if (it.end && p.currentTime >= end) { if (qIndex < queue.length - 1) startItem(qIndex + 1); else finishQueue(); return; }
+      const pos = Math.max(0, p.currentTime - start);
+      if (!seeking && apSeek && len) apSeek.value = String(Math.round((pos / len) * 1000));
+      if (apTime) apTime.textContent = `${fmtT(pos)} / ${fmtT(len)}`;
+    });
+    p.addEventListener('ended', () => {
+      if (idx !== cur) return;
+      if (qIndex < queue.length - 1) startItem(qIndex + 1); else finishQueue();
+    });
+    p.addEventListener('error', () => {
+      if (idx !== cur || !queue.length) return;
+      const it = queue[qIndex];
+      if (it && it.alt && !usedAlt) { usedAlt = true; p.dataset.src = it.alt; p.src = it.alt; p.playbackRate = speed; p.play().catch(() => {}); return; }
+      if (apEl) apEl.classList.remove('ap-loading');
+      showToast('تعذّر تحميل الصوت — تأكد من الاتصال بالإنترنت.');
+      setPlayingUI();
+    });
   });
 
   if (apPlay) apPlay.addEventListener('click', togglePlay);
   if (apClose) apClose.addEventListener('click', stopAll);
   if (apSpeed) apSpeed.addEventListener('click', () => {
     speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
-    player.playbackRate = speed;
+    players.forEach((p) => { p.playbackRate = speed; });
     try { localStorage.setItem(SPEED_KEY, String(speed)); } catch {}
     setPlayingUI();
   });
   if (apSeek) {
     apSeek.addEventListener('input', () => { seeking = true; });
-    apSeek.addEventListener('change', () => { if (player.duration) player.currentTime = (Number(apSeek.value) / 1000) * player.duration; seeking = false; });
+    apSeek.addEventListener('change', () => {
+      const p = player(); const it = queue[qIndex];
+      if (it) { const { start, len } = segTimes(it, p); if (len) p.currentTime = start + (Number(apSeek.value) / 1000) * len; }
+      seeking = false;
+    });
   }
   if (sectionBtn) sectionBtn.addEventListener('click', () => {
     const tr = SECTION_TRACKS[state.tab];
-    if (tr) startQueue(`section:${state.tab}`, [{ src: tr.url }], tr.title, 'الشيخ مشاري العفاسي');
+    if (tr) startQueue(`section:${state.tab}`, [{ src: MISHARY_BASE + MISHARY_FILES[tr.file] }], tr.title, 'الشيخ مشاري العفاسي');
   });
   if (dhikrBtn) dhikrBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const item = currentItem();
-    const parts = item && QURAN_PARTS[item.id];
-    if (parts) startQueue(`quran:${item.id}`, ayahTracks(parts), item.title, 'الشيخ محمد صديق المنشاوي');
+    if (!item) return;
+    const parts = QURAN_PARTS[item.id];
+    if (parts) { startQueue(`dhikr:${state.tab}:${item.id}`, quranTracks(parts), item.title, 'الشيخ محمد صديق المنشاوي'); return; }
+    const clip = dhikrClip(item.id);
+    if (clip) startQueue(`dhikr:${state.tab}:${item.id}`, [clip], item.title, 'حمد الدريهم');
   });
 
   function syncAudioUI() {
@@ -4470,7 +4544,13 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (tr && sectionLabel) sectionLabel.textContent = `استمع ل${tr.title}`;
     }
     const item = currentItem();
-    if (dhikrBox) dhikrBox.classList.toggle('hidden', !(inDeck && showingCard && item && QURAN_PARTS[item.id]));
+    const isQuran = item && QURAN_PARTS[item.id];
+    const clip = item && !isQuran ? dhikrClip(item.id) : null;
+    if (dhikrBox) dhikrBox.classList.toggle('hidden', !(inDeck && showingCard && item && (isQuran || clip)));
+    if (dhikrVoice) dhikrVoice.textContent = isQuran ? 'الشيخ محمد صديق المنشاوي' : 'بصوت حمد الدريهم';
+    if (dhikrBtnLabel) dhikrBtnLabel.textContent = isQuran ? 'استمع للتلاوة' : 'استمع للذكر';
+    // close the player when moving to another dhikr or section
+    if (queue.length && playItemKey && itemKey() !== playItemKey) stopAll();
     setPlayingUI();
   }
   if (typeof window.hisnExtrasRefresh === 'function') {
@@ -4479,8 +4559,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   }
   if ('mediaSession' in navigator) {
     try {
-      navigator.mediaSession.setActionHandler('play', () => player.play());
-      navigator.mediaSession.setActionHandler('pause', () => player.pause());
+      navigator.mediaSession.setActionHandler('play', () => player().play());
+      navigator.mediaSession.setActionHandler('pause', () => player().pause());
     } catch {}
   }
   syncAudioUI();
