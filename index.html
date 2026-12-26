@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="حصن">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#2F4F42">
   <meta name="description" content="أذكار الصباح والمساء بتصميم هادئ وإشعارات يومية">
 
@@ -259,6 +259,9 @@
     html, body {
       margin: 0; padding: 0; min-height: 100%;
       background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--cream) 55%, var(--cream-deep) 100%);
+      html, body {
+  background-color: var(--cream);
+}
       color: var(--ink);
       font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -880,6 +883,16 @@
 .prayer-times-strip.has-sunrise { grid-template-columns: repeat(6, 1fr); }
 /* Fix Settings extras stacking horizontally */
 
+[data-theme="light"] body::before,
+[data-theme="mid"] body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: env(safe-area-inset-top);
+  background: var(--sage-btn);
+  z-index: 100;
+  pointer-events: none;
+}
 
   </style>
 </head>
