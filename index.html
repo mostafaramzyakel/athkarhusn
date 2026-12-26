@@ -878,6 +878,8 @@
 }
 .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .prayer-times-strip.has-sunrise { grid-template-columns: repeat(6, 1fr); }
+/* Fix Settings extras stacking horizontally */
+
 
   </style>
 </head>
@@ -1180,6 +1182,7 @@
             <div class="pref-sub">نقرة هادئة عند العد ونغمة لطيفة عند اكتمال الذكر</div>
           </div>
           <input type="checkbox" id="tapSoundToggle">
+          </label>
           <label class="pref-row">
   <div>
     <div class="pref-title">الانتقال التلقائي</div>
@@ -1224,16 +1227,8 @@
     <option value="aswan">أسوان</option>
   </select>
 </div>
-<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
-  <div class="setting-label" style="margin-bottom:0;">نسخة احتياطية للتقدم والسلسلة</div>
-  <div class="backup-row">
-    <button type="button" class="btn btn-secondary" id="exportBackupBtn">تصدير JSON</button>
-    <button type="button" class="btn btn-secondary" id="importBackupBtn">استيراد JSON</button>
-  </div>
-  <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden">
-</div>
 
-        </label>
+
       </div>
     </div>
   </div>
