@@ -158,7 +158,8 @@ export default async function handler(req, res) {
   }
 
   const auth = isAuthorized(req);
-  if (!auth.ok) {
+   if (!auth.ok) {
+    if (auth.status >= 500) console.error('send-athkar auth error:', auth.message);
     return res.status(auth.status).json({ error: auth.message });
   }
 
@@ -169,21 +170,23 @@ export default async function handler(req, res) {
     });
   }
 
-  const publicKey = process.env.VAPID_PUBLIC_KEY;
-  const privateKey = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || 'mailto:admin@athkarhusn.vercel.app';
+  const publicKey = (process.env.VAPID_PUBLIC_KEY || '').trim();
+  const privateKey = (process.env.VAPID_PRIVATE_KEY || '').trim();
+  const subject = (process.env.VAPID_SUBJECT || 'mailto:admin@athkarhusn.vercel.app').trim();
 
   if (!publicKey || !privateKey) {
+    console.error('send-athkar: missing VAPID keys');
     return res.status(503).json({ error: 'VAPID keys are not configured.' });
   }
   if (!isRedisConfigured()) {
+    console.error('send-athkar: Upstash Redis not configured');
     return res.status(503).json({ error: 'Upstash Redis is not configured.' });
   }
 
-  webpush.setVapidDetails(subject, publicKey, privateKey);
-
   try {
+    webpush.setVapidDetails(subject, publicKey, privateKey);
     const records = await loadAllSubscriptions();
+
     const isPrayer = PRAYER_TYPES.has(type);
     let sent = 0;
     let skipped = 0;
