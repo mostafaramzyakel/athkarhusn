@@ -975,7 +975,10 @@
     }
 
     /* Now Card: live info + ayah of the day */
-    .now-card { flex-wrap: wrap; }
+    .now-card { flex-wrap: wrap; cursor: default; }
+    .now-card:active { transform: none; }
+    .now-cta { border: none; cursor: pointer; font-family: inherit; transition: transform 0.12s ease; }
+    .now-cta:active { transform: scale(0.95); }
     .now-extra { width: 100%; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
     .now-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .now-chips:empty { display: none; }
@@ -1058,17 +1061,17 @@
     </div>
 
     <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار">
-        <button type="button" class="now-card" id="smartNowCard">
+        <div class="now-card" id="smartNowCard">
     <div>
       <span class="now-eyebrow" id="smartNowEyebrow">الوقت الآن</span>
       <span class="now-title" id="smartNowTitle">أذكار الصباح</span>
     </div>
-    <span class="now-cta">ابدأ</span>
+    <button type="button" class="now-cta" id="smartNowCta">ابدأ</button>
     <div class="now-extra">
       <div class="now-chips" id="nowChips"></div>
       <div class="now-ayah"><span id="nowAyahText"></span><small id="nowAyahRef"></small></div>
     </div>
-  </button>
+  </div>
       <div class="prayer-card" id="prayerCard" aria-label="الصلاة القادمة والتاريخ الهجري">
         <div class="prayer-top">
           <div class="prayer-next-info">
@@ -3547,9 +3550,9 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     renderNowExtra();
   }
 
-  const nowCardEl = document.querySelector('.now-card');
-  if (nowCardEl) {
-    nowCardEl.addEventListener('click', () => {
+  const nowCtaEl = document.querySelector('.now-card .now-cta');
+  if (nowCtaEl) {
+    nowCtaEl.addEventListener('click', () => {
       if (typeof state !== 'undefined' && typeof render === 'function') {
         state.tab = currentNowTarget;
         if (typeof saveState === 'function') saveState();
