@@ -25,6 +25,8 @@ Ready-to-deploy Athkar Progressive Web App configured with:
     ├── config.js
     ├── subscribe.js
     ├── unsubscribe.js
+    ├── _messages.js
+    ├── check-prayer-times.js
     └── send-athkar.js
 ```
 
@@ -54,15 +56,20 @@ Ready-to-deploy Athkar Progressive Web App configured with:
 3. Tap **Share → Add to Home Screen** — it will appear as **حصن**.
 4. Open **حصن** from the Home Screen, tap the **bell icon**, and tap **تفعيل إشعارات الصباح والمساء**.
 
-## Schedule Morning & Evening Push (Egypt Time)
+## Schedule Notifications (one cron job)
 
-Create two free cron jobs on **cron-job.org** with timezone set to **`Africa/Cairo`**:
+All notifications (أذكار الصباح، أذكار المساء، مواقيت الصلاة، الإقامة) are now scheduled per user by `api/check-prayer-times.js`, using each user's own location and the minutes they chose in **الإعدادات → مواعيد إشعارات الأذكار** (defaults: 20 min after Fajr, 15 min after Asr).
 
-- **Morning (e.g. 6:00 AM daily)**
-  - URL: `https://athkarhusn.vercel.app/api/send-athkar?type=morning`
-  - Header: `Authorization: Bearer <YOUR_CRON_SECRET>`
-- **Evening (e.g. 5:30 PM daily)**
-  - URL: `https://athkarhusn.vercel.app/api/send-athkar?type=evening`
-  - Header: `Authorization: Bearer <YOUR_CRON_SECRET>`
+Create **one** cron job on **cron-job.org**:
+
+- URL: `https://athkarhusn.vercel.app/api/check-prayer-times`
+- Schedule: **every 5 minutes**
+- Header: `Authorization: Bearer <YOUR_CRON_SECRET>`
+
+Delete the old fixed-time jobs that call `/api/send-athkar?type=morning` and `?type=evening`, otherwise users get the reminder twice.
+
+Test without sending anything: call `https://athkarhusn.vercel.app/api/check-prayer-times?dry=1` with the same header. The response shows each place's prayer times and what would be sent right now.
+
+`/api/send-athkar?type=morning` still works for sending a manual broadcast to everyone.
 
 Clicking a Morning notification opens `/?mode=morning` directly; clicking an Evening notification opens `/?mode=evening`.

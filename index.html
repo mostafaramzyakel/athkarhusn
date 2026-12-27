@@ -1182,6 +1182,11 @@
     @keyframes speakPulse { 0% { opacity: 0.7; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.25); } }
     .dhikr-audio .audio-voice { font-size: 0.72rem; }
 
+    /* Athkar notification timing (settings) */
+    .athkar-time-box { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--virtue-bg); }
+    .athkar-time-row .iqama-prayer-name { display: flex; flex-direction: column; line-height: 1.3; }
+    .athkar-time-row .iqama-prayer-name small { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -1235,8 +1240,8 @@
         <button class="icon-btn" id="resetBtn" title="إعادة البدء" aria-label="إعادة البدء">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
-        <button class="icon-btn" id="openAppearanceBtn" title="المظهر والقراءة" aria-label="المظهر والقراءة">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <button class="icon-btn" id="openAppearanceBtn" title="الإعدادات" aria-label="الإعدادات">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
         <button class="icon-btn" id="openNotifBtn" title="التنبيهات اليومية" aria-label="التنبيهات اليومية">
           <span class="status-dot" id="notifDot"></span>
@@ -1484,7 +1489,7 @@
   <div class="overlay" id="appearanceOverlay" role="dialog" aria-modal="true" aria-labelledby="appearanceHeading">
     <div class="sheet">
       <div class="sheet-head">
-        <h3 id="appearanceHeading">المظهر والقراءة</h3>
+        <h3 id="appearanceHeading">الإعدادات</h3>
         <button class="icon-btn" id="closeAppearanceBtn" aria-label="إغلاق">✕</button>
       </div>
 
@@ -1574,6 +1579,26 @@
     <option value="aswan">أسوان</option>
   </select>
 </div>
+
+      <div class="athkar-time-box" id="athkarTimeBox">
+        <div class="setting-label" style="margin-bottom:0;">مواعيد إشعارات الأذكار</div>
+        <p class="iqama-hint">يصلك تنبيه الأذكار بعد الأذان بالمدة التي تختارها، حسب مواقيت الصلاة في موقعك.</p>
+        <div class="iqama-row athkar-time-row" data-kind="morning">
+          <span class="iqama-prayer-name">أذكار الصباح<small>بعد الفجر</small></span>
+          <div class="iqama-ctrl-group">
+            <select class="iqama-select" aria-label="موعد إشعار أذكار الصباح بعد الفجر"><option value="0">مع الأذان</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونصف</option><option value="custom">عدد مخصص</option></select>
+            <input type="number" min="1" max="240" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق مخصصة بعد الفجر">
+          </div>
+        </div>
+        <div class="iqama-row athkar-time-row" data-kind="evening">
+          <span class="iqama-prayer-name">أذكار المساء<small>بعد العصر</small></span>
+          <div class="iqama-ctrl-group">
+            <select class="iqama-select" aria-label="موعد إشعار أذكار المساء بعد العصر"><option value="0">مع الأذان</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونصف</option><option value="custom">عدد مخصص</option></select>
+            <input type="number" min="1" max="240" inputmode="numeric" class="iqama-custom-input hidden" placeholder="دقيقة" aria-label="دقائق مخصصة بعد العصر">
+          </div>
+        </div>
+        <p class="iqama-hint" id="athkarTimeNote"></p>
+      </div>
 
 
       </div>
@@ -1913,6 +1938,17 @@
       isha: 15
     };
     const IQAMA_PRESETS = [5, 10, 15, 20, 25, 30];
+    const DEFAULT_ATHKAR_DELAYS = { morning: 20, evening: 15 };
+    const ATHKAR_PRESETS = [0, 5, 10, 15, 20, 30, 45, 60, 90];
+    function sanitizeAthkarDelays(input) {
+      const src = input && typeof input === 'object' ? input : {};
+      const out = {};
+      for (const [k, fallback] of Object.entries(DEFAULT_ATHKAR_DELAYS)) {
+        const v = Number(src[k]);
+        out[k] = Number.isFinite(v) && v >= 0 ? Math.min(240, Math.round(v)) : fallback;
+      }
+      return out;
+    }
 
     function sanitizeIqamaDelays(input) {
       const out = {};
@@ -2109,6 +2145,7 @@
         iqamaNotifs: false,
         iqamaDelays: { ...DEFAULT_IQAMA_DELAYS },
         iqamaCustom: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
+        athkarDelays: { ...DEFAULT_ATHKAR_DELAYS },
         location: null, indexByTab: {}, counts: {}
       };
       try {
@@ -2126,6 +2163,7 @@
             iqamaNotifs: Boolean(parsed.iqamaNotifs),
             iqamaDelays,
             iqamaCustom,
+            athkarDelays: sanitizeAthkarDelays(parsed.athkarDelays),
             location: parsed.location || null
           };
         }
@@ -2136,6 +2174,7 @@
           iqamaNotifs: Boolean(parsed.iqamaNotifs),
           iqamaDelays,
           iqamaCustom,
+          athkarDelays: sanitizeAthkarDelays(parsed.athkarDelays),
           location: parsed.location || null,
           tab: tabFromUrl || savedTab,
           indexByTab: { ...(parsed.indexByTab || {}) },
@@ -3425,6 +3464,7 @@
     prayerNotifs: Boolean(state.prayerNotifs),
     iqamaNotifs: Boolean(state.iqamaNotifs),
     iqamaDelays: sanitizeIqamaDelays(state.iqamaDelays),
+    athkarDelays: sanitizeAthkarDelays(state.athkarDelays),
     location
   })
 });
@@ -4630,6 +4670,91 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   }
   setInterval(() => { if (!document.hidden) { try { syncAfterSalah(); } catch {} } }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { syncAfterSalah(); } catch {} } });
+
+  /* 14) Morning / evening athkar notification timing */
+  function athkarNote() {
+    const note = document.getElementById('athkarTimeNote');
+    if (!note) return;
+    const d = sanitizeAthkarDelays(state.athkarDelays);
+    const tm = (typeof prayerCache !== 'undefined' && prayerCache && prayerCache.timings) || null;
+    const at = (base, add) => { const m = parseHHMM(base); if (m == null) return ''; const t = (m + add) % 1440; return format12hArabic(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`); };
+    let txt = tm ? `اليوم: أذكار الصباح ${at(tm.Fajr, d.morning)} · أذكار المساء ${at(tm.Asr, d.evening)}` : '';
+    if (!currentSub) txt += (txt ? ' — ' : '') + 'فعّل الإشعارات من زر التنبيهات 🔔 ليصلك التذكير.';
+    note.textContent = extrasPrefs.arNums ? toArDigits(txt) : txt;
+  }
+  function syncAthkarTimeUI() {
+    const d = sanitizeAthkarDelays(state.athkarDelays);
+    state.athkarDelays = d;
+    document.querySelectorAll('.athkar-time-row').forEach((row) => {
+      const kind = row.dataset.kind;
+      const sel = row.querySelector('select');
+      const inp = row.querySelector('input');
+      const custom = state.athkarCustom && state.athkarCustom[kind] ? true : !ATHKAR_PRESETS.includes(d[kind]);
+      sel.value = custom ? 'custom' : String(d[kind]);
+      inp.classList.toggle('hidden', !custom);
+      if (custom && document.activeElement !== inp) inp.value = String(d[kind]);
+    });
+    athkarNote();
+  }
+  async function saveAthkarTiming() {
+    saveState();
+    athkarNote();
+    if (currentSub) await enablePush('تم حفظ مواعيد إشعارات الأذكار.');
+    else showToast('تم الحفظ — فعّل الإشعارات ليصلك التذكير.');
+  }
+  document.querySelectorAll('.athkar-time-row').forEach((row) => {
+    const kind = row.dataset.kind;
+    const sel = row.querySelector('select');
+    const inp = row.querySelector('input');
+    sel.addEventListener('change', () => {
+      state.athkarCustom = { ...(state.athkarCustom || {}) };
+      if (sel.value === 'custom') {
+        state.athkarCustom[kind] = true;
+        inp.classList.remove('hidden');
+        inp.value = String(sanitizeAthkarDelays(state.athkarDelays)[kind] || 25);
+        inp.focus(); inp.select();
+        return;
+      }
+      state.athkarCustom[kind] = false;
+      state.athkarDelays = { ...sanitizeAthkarDelays(state.athkarDelays), [kind]: Number(sel.value) };
+      syncAthkarTimeUI();
+      saveAthkarTiming();
+    });
+    inp.addEventListener('change', () => {
+      const n = Math.round(Number(inp.value));
+      if (!Number.isFinite(n) || n < 1) { syncAthkarTimeUI(); return; }
+      state.athkarDelays = { ...sanitizeAthkarDelays(state.athkarDelays), [kind]: Math.min(240, n) };
+      inp.value = String(state.athkarDelays[kind]);
+      saveAthkarTiming();
+    });
+  });
+  // Keep the server copy of this device's settings fresh (once a day, silently)
+  async function silentSubscriptionSync() {
+    try {
+      if (!currentSub) return;
+      const today = getDateKey();
+      if (localStorage.getItem('hisn_sub_sync_v1') === today) return;
+      const r = await fetch('/api/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subscription: currentSub,
+          lang: state.notifLang,
+          prayerNotifs: Boolean(state.prayerNotifs),
+          iqamaNotifs: Boolean(state.iqamaNotifs),
+          iqamaDelays: sanitizeIqamaDelays(state.iqamaDelays),
+          athkarDelays: sanitizeAthkarDelays(state.athkarDelays),
+          location: state.location || { lat: 31.2001, lng: 29.9187, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo', isDefault: true }
+        })
+      });
+      if (r.ok) localStorage.setItem('hisn_sub_sync_v1', today);
+    } catch {}
+  }
+  window.addEventListener('load', () => setTimeout(silentSubscriptionSync, 4000));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(silentSubscriptionSync, 1500); });
+
+  const openSettingsBtn = document.getElementById('openAppearanceBtn');
+  if (openSettingsBtn) openSettingsBtn.addEventListener('click', syncAthkarTimeUI);
+  syncAthkarTimeUI();
 
   /* Init */
   if (extrasPrefs.wakeLock) syncWakeLock();
