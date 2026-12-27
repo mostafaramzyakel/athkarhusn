@@ -1187,6 +1187,13 @@
     .athkar-time-row .iqama-prayer-name { display: flex; flex-direction: column; line-height: 1.3; }
     .athkar-time-row .iqama-prayer-name small { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
 
+    /* Iqama countdown in the prayer card */
+    .iqama-countdown { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; background: var(--prayer-chip-active); border: 1px solid var(--prayer-chip-border); color: var(--prayer-ink); font-size: 0.84rem; font-weight: 500; }
+    .iqama-countdown b { color: #E8D5A8; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: auto; font-size: 0.95rem; }
+    .iq-dot { width: 8px; height: 8px; border-radius: 50%; background: #E8D5A8; flex-shrink: 0; }
+    .iq-dot.live { background: #8AD7AD; animation: iqPulse 1.2s ease-in-out infinite; }
+    @keyframes iqPulse { 50% { opacity: 0.35; } }
+
   </style>
 </head>
 <body>
@@ -1294,6 +1301,7 @@
             </button>
           </div>
         </div>
+        <div class="iqama-countdown hidden" id="iqamaCountdown"></div>
         <div class="prayer-dates">
           <span class="hijri-date" id="hijriDateText">جاري تحميل التاريخ...</span>
           <span id="gregDateText"></span>
@@ -3802,8 +3810,10 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     return numStr(`${String(Math.floor(sec / 3600)).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`);
   }
 
+  let sunriseRefetched = false;
   function getDayTimes() {
     const tm = (typeof prayerCache !== 'undefined' && prayerCache && prayerCache.timings) ? prayerCache.timings : {};
+    if (tm.Fajr && !tm.Sunrise && !sunriseRefetched && typeof refreshPrayerCard === 'function') { sunriseRefetched = true; setTimeout(() => refreshPrayerCard(true), 0); }
     return {
       fajr: parseHHMM(tm.Fajr) ?? (4 * 60 + 30),
       sunrise: parseHHMM(tm.Sunrise),
@@ -3821,6 +3831,26 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     return T.lastthird < T.fajr ? (nowMin >= T.lastthird && nowMin < T.fajr) : (nowMin >= T.lastthird || nowMin < T.fajr);
   }
 
+  const PRAYER_DONE_MINS = 15;   // time for the prayer itself after the iqama
+  const AFTER_SALAH_MINS = 20;   // how long "أذكار بعد الصلاة" is suggested
+  function getPrayerPhase(T, nowMin) {
+    const delays = sanitizeIqamaDelays(typeof state !== 'undefined' ? state.iqamaDelays : null);
+    const isFri = new Date().getDay() === 5;
+    const names = { fajr: 'الفجر', dhuhr: isFri ? 'الجمعة' : 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+    const nowSec = nowMin * 60 + new Date().getSeconds();
+    for (const k of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
+      const a = T[k];
+      if (a == null) continue;
+      const since = ((nowMin - a) % 1440 + 1440) % 1440;
+      const iq = delays[k];
+      if (since < iq) return { k, name: names[k], phase: 'adhan', toIqamaSec: (a + iq) * 60 - nowSec + (nowMin < a ? 1440 * 60 : 0) };
+      if (since < iq + PRAYER_DONE_MINS) return { k, name: names[k], phase: 'prayer' };
+      if (since < iq + PRAYER_DONE_MINS + AFTER_SALAH_MINS) return { k, name: names[k], phase: 'after' };
+    }
+    return null;
+  }
+  window.hisnPrayerPhase = () => getPrayerPhase(getDayTimes(), new Date().getHours() * 60 + new Date().getMinutes());
+
   function getNowRecommendation() {
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -3828,11 +3858,12 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const isFri = now.getDay() === 5;
     const names = { fajr: 'الفجر', dhuhr: isFri ? 'الجمعة' : 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
 
-    // Right after a prayer (about 10–35 minutes after the adhan)
-    for (const k of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
-      if (nowMin >= T[k] + 10 && nowMin < T[k] + 35 && hasTab('after_salah') && !isDeckDone('after_salah')) {
-        return { tab: 'after_salah', eyebrow: `بعد صلاة ${names[k]}`, title: 'أذكار بعد الصلاة', cta: 'ابدأ الآن' };
-      }
+    // Prayer phases: adhan → iqama → prayer (+15 min) → أذكار بعد الصلاة (20 min)
+    const ph = getPrayerPhase(T, nowMin);
+    if (ph) {
+      if (ph.phase === 'adhan') return { tab: hasTab('adhan') ? 'adhan' : 'after_salah', eyebrow: 'حان الآن وقت الصلاة', title: `صلاة ${ph.name} · الإقامة بعد ${fmtCountdown(ph.toIqamaSec).replace(/^(?:00|٠٠):/, '')}`, cta: 'أذكار الأذان' };
+      if (ph.phase === 'prayer') return { tab: 'after_salah', eyebrow: 'تُقام الصلاة الآن', title: `صلاة ${ph.name}`, cta: 'أذكار بعد الصلاة' };
+      if (ph.phase === 'after' && hasTab('after_salah') && !isDeckDone('after_salah')) return { tab: 'after_salah', eyebrow: `بعد صلاة ${ph.name}`, title: 'أذكار بعد الصلاة', cta: 'ابدأ الآن' };
     }
     // Morning athkar: Fajr → Dhuhr
     if (nowMin >= T.fajr && nowMin < T.dhuhr) {
@@ -3884,7 +3915,21 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     return chips;
   }
 
+  function renderIqamaCountdown() {
+    const el = document.getElementById('iqamaCountdown');
+    if (!el) return;
+    const T = getDayTimes();
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const ph = T.real ? getPrayerPhase(T, nowMin) : null;
+    let html = '';
+    if (ph && ph.phase === 'adhan') html = `<span class="iq-dot"></span>إقامة صلاة ${ph.name} بعد <b dir="ltr">${fmtCountdown(ph.toIqamaSec).replace(/^(?:00|٠٠):/, '')}</b>`;
+    else if (ph && ph.phase === 'prayer') html = `<span class="iq-dot live"></span>تُقام صلاة ${ph.name} الآن`;
+    el.classList.toggle('hidden', !html);
+    if (el.innerHTML !== html) el.innerHTML = html;
+  }
+
   function renderNowExtra() {
+    renderIqamaCountdown();
     const chipsEl = document.getElementById('nowChips');
     if (chipsEl) {
       const html = getNowChips().map((c) => `<span class="now-chip${c.gold ? ' gold' : ''}">${c.html}</span>`).join('');
