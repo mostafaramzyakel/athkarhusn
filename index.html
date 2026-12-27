@@ -1187,6 +1187,28 @@
     .athkar-time-row .iqama-prayer-name { display: flex; flex-direction: column; line-height: 1.3; }
     .athkar-time-row .iqama-prayer-name small { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
 
+    /* Dhikr dropdown inside each section */
+    .dhikr-picker { position: relative; }
+    .dhikr-picker.open { z-index: 42; }
+    .dp-btn {
+      position: relative; z-index: 2; width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--sage-dark);
+      font-family: inherit; font-size: 0.92rem; font-weight: 700; text-align: right; padding: 10px 12px; border-radius: 14px;
+      cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .dhikr-picker.open .dp-btn { border-color: var(--sage); }
+    .dp-num { flex-shrink: 0; min-width: 1.9em; padding: 2px 7px; border-radius: 99px; background: var(--gold-tint); color: var(--gold-text); font-size: 0.78rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .dp-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dp-chevron { flex-shrink: 0; color: var(--muted); transition: transform 0.2s ease; }
+    .dhikr-picker.open .dp-chevron { transform: rotate(180deg); }
+    .dp-backdrop { display: none; position: fixed; inset: 0; z-index: 1; border: none; padding: 0; background: transparent; cursor: default; }
+    .dhikr-picker.open .dp-backdrop { display: block; }
+    .dp-panel {
+      display: none; position: absolute; z-index: 2; top: calc(100% + 6px); left: 0; right: 0; overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch; padding: 8px; background: var(--card); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26);
+    }
+    .dhikr-picker.open .dp-panel { display: flex; }
+    .dp-panel .list-item { flex-shrink: 0; }
+
     /* Iqama countdown in the prayer card */
     .iqama-countdown { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; background: var(--prayer-chip-active); border: 1px solid var(--prayer-chip-border); color: var(--prayer-ink); font-size: 0.84rem; font-weight: 500; }
     .iqama-countdown b { color: #E8D5A8; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: auto; font-size: 0.95rem; }
@@ -1361,6 +1383,16 @@
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
+    </div>
+
+    <div class="dhikr-picker hidden" id="dhikrPicker">
+      <button type="button" class="dp-backdrop" id="dhikrPickerBackdrop" tabindex="-1" aria-hidden="true"></button>
+      <button type="button" class="dp-btn" id="dhikrPickerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dhikrPickerList" title="اختر ذكراً من القسم">
+        <span class="dp-num" id="dhikrPickerNum">1</span>
+        <span class="dp-title" id="dhikrPickerTitle"></span>
+        <svg class="dp-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dp-panel dhikr-list" id="dhikrPickerList"></div>
     </div>
 
     <main class="stage">
@@ -2339,6 +2371,12 @@
       closeListBtn: document.getElementById('closeListBtn'),
       listOverlay: document.getElementById('listOverlay'),
       dhikrList: document.getElementById('dhikrList'),
+      dhikrPicker: document.getElementById('dhikrPicker'),
+      dhikrPickerBackdrop: document.getElementById('dhikrPickerBackdrop'),
+      dhikrPickerBtn: document.getElementById('dhikrPickerBtn'),
+      dhikrPickerNum: document.getElementById('dhikrPickerNum'),
+      dhikrPickerTitle: document.getElementById('dhikrPickerTitle'),
+      dhikrPickerList: document.getElementById('dhikrPickerList'),
       openAppearanceBtn: document.getElementById('openAppearanceBtn'),
       closeAppearanceBtn: document.getElementById('closeAppearanceBtn'),
       appearanceOverlay: document.getElementById('appearanceOverlay'),
@@ -2930,6 +2968,8 @@
 
     function render(animateDir = null) {
       clearTimeout(advanceTimer);
+      closeDhikrPicker();
+      els.dhikrPicker.classList.add('hidden');
       const tab = state.tab;
       const isHome = tab === 'home';
       const catMeta = CATEGORIES.find((c) => c.id === tab);
@@ -2937,7 +2977,7 @@
       els.homeMenu.classList.toggle('hidden', !isHome);
       if (window.hisnApplyHomePane) window.hisnApplyHomePane(isHome);
       els.subHeader.classList.toggle('hidden', isHome);
-      els.openListBtn.classList.toggle('hidden', isHome);
+      els.openListBtn.classList.toggle('hidden', tab !== 'counter');
       els.resetBtn.classList.add('hidden');
 
       if (isHome) {
@@ -2986,6 +3026,9 @@
         els.dhikrCard.classList.add('hidden');
         els.navBar.classList.add('hidden');
         els.doneCard.classList.remove('hidden');
+        els.dhikrPicker.classList.remove('hidden');
+        els.dhikrPickerNum.textContent = '✓';
+        els.dhikrPickerTitle.textContent = 'اختر ذكراً من القسم';
         els.doneSwitchBtn.classList.remove('hidden');
 
         if (tab === 'morning') {
@@ -3002,6 +3045,7 @@
       els.doneCard.classList.add('hidden');
       els.dhikrCard.classList.remove('hidden');
       els.navBar.classList.remove('hidden');
+      els.dhikrPicker.classList.remove('hidden');
 
       const updateCardContent = () => {
         const item = entries[idx];
@@ -3011,6 +3055,8 @@
         els.periodBadge.textContent = formatPeriodLabel(item.period);
         els.repeatBadge.textContent = formatRepeatLabel(item.target);
         els.dhikrTitle.textContent = item.title;
+        els.dhikrPickerNum.textContent = String(idx + 1);
+        els.dhikrPickerTitle.textContent = item.title;
 
         if (item.bismillah) {
           els.bismillahText.textContent = item.bismillah;
@@ -3150,11 +3196,11 @@
 };
 
 
-    function renderJumpList() {
+    function fillDhikrList(container, onPick) {
       const tab = state.tab;
       const entries = getEntries(tab);
       const currentIdx = state.indexByTab[tab] || 0;
-      els.dhikrList.innerHTML = '';
+      container.innerHTML = '';
       entries.forEach((item, i) => {
         const c = getCount(tab, item.id);
         const done = c >= item.target;
@@ -3163,9 +3209,30 @@
         btn.type = 'button';
         btn.className = `list-item${i === currentIdx ? ' current' : ''}${done ? ' completed' : ''}`;
         btn.innerHTML = `<span class="list-item-main">${buildMiniWidgetHTML(ratio, done ? '✓' : `${c}/${item.target}`, true)}<span class="list-title">${i + 1}. ${item.title}</span></span>`;
-        btn.addEventListener('click', () => { els.listOverlay.classList.remove('open'); goToIndex(i); });
-        els.dhikrList.appendChild(btn);
+        btn.addEventListener('click', () => { onPick(); tapLockUntil = 0; goToIndex(i); });
+        container.appendChild(btn);
       });
+    }
+
+    function renderJumpList() {
+      fillDhikrList(els.dhikrList, () => els.listOverlay.classList.remove('open'));
+    }
+
+    /* Dropdown: jump to any dhikr in the open section */
+    function closeDhikrPicker() {
+      els.dhikrPicker.classList.remove('open');
+      els.dhikrPickerBtn.setAttribute('aria-expanded', 'false');
+    }
+    function openDhikrPicker() {
+      clearTimeout(advanceTimer);
+      fillDhikrList(els.dhikrPickerList, closeDhikrPicker);
+      if (window.hisnPickerNums) window.hisnPickerNums();
+      const room = window.innerHeight - els.dhikrPickerBtn.getBoundingClientRect().bottom - 22 - (document.body.classList.contains('has-player') ? 78 : 0);
+      els.dhikrPickerList.style.maxHeight = `${Math.max(220, room)}px`;
+      els.dhikrPicker.classList.add('open');
+      els.dhikrPickerBtn.setAttribute('aria-expanded', 'true');
+      const current = els.dhikrPickerList.querySelector('.current');
+      if (current) els.dhikrPickerList.scrollTop = Math.max(0, current.offsetTop - 60);
     }
 
     /* Event Listeners */
@@ -3271,6 +3338,10 @@
       if (state.tab === 'counter') { renderSavedCountersList(); els.countersOverlay.classList.add('open'); }
       else { renderJumpList(); els.listOverlay.classList.add('open'); }
     });
+    els.dhikrPickerBtn.addEventListener('click', () => {
+      if (els.dhikrPicker.classList.contains('open')) closeDhikrPicker(); else openDhikrPicker();
+    });
+    els.dhikrPickerBackdrop.addEventListener('click', closeDhikrPicker);
     els.closeListBtn.addEventListener('click', () => els.listOverlay.classList.remove('open'));
     els.listOverlay.addEventListener('click', (e) => { if (e.target === els.listOverlay) els.listOverlay.classList.remove('open'); });
 
@@ -3319,6 +3390,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.dhikrPicker.classList.contains('open')) { closeDhikrPicker(); els.dhikrPickerBtn.focus(); return; }
       if (
         els.notifOverlay.classList.contains('open') ||
         els.listOverlay.classList.contains('open') ||
@@ -4272,6 +4344,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     });
   }
 
+  window.hisnPickerNums = () => els.dhikrPickerList.querySelectorAll('.mini-val, .list-title').forEach(applyNums);
+
   /* 8) Master refresh hook called from render() */
   window.hisnExtrasRefresh = function () {
     renderNowCard();
@@ -4288,6 +4362,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       applyNums(els.counterNum);
       applyNums(els.counterTarget);
       applyNums(els.navIndex);
+      applyNums(els.dhikrPickerNum);
       applyNums(els.repeatBadge);
 
       if (els.counterCard) {
