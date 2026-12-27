@@ -433,7 +433,7 @@
     .counter-btn {
       position: relative; width: 112px; height: 112px; border: none; background: transparent;
       cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center;
-      user-select: none; touch-action: manipulation; transition: transform 0.1s ease;
+      user-select: none; -webkit-user-select: none; touch-action: none; transition: transform 0.1s ease;
     }
     .counter-btn:active { transform: scale(0.92); }
     .tap-ripple-host::after {
@@ -634,7 +634,7 @@
     .free-tap-btn {
       position: relative; width: clamp(180px, 50vw, 224px); height: clamp(180px, 50vw, 224px);
       border: none; background: transparent; cursor: pointer; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center; user-select: none; touch-action: manipulation;
+      display: inline-flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: none;
       transition: transform 0.1s ease;
     }
     .free-tap-btn:active { transform: scale(0.94); }
@@ -1302,6 +1302,7 @@
           </div>
         </div>
         <div class="iqama-countdown hidden" id="iqamaCountdown"></div>
+        <div class="iqama-countdown hidden" id="sunriseCountdown"></div>
         <div class="prayer-dates">
           <span class="hijri-date" id="hijriDateText">جاري تحميل التاريخ...</span>
           <span id="gregDateText"></span>
@@ -1418,7 +1419,7 @@
           <p id="doneSubtitle">أتممت أذكارك بحمد الله. جعلها الله في ميزان حسناتك وحصناً لقلبك ويومك.</p>
           <div class="done-actions">
             <button class="btn btn-primary" id="doneResetBtn" type="button">إعادة الأذكار</button>
-            <button class="btn btn-secondary" id="doneSwitchBtn" type="button">الانتقال إلى أذكار المساء</button>
+            <button class="btn btn-secondary" id="doneSwitchBtn" type="button">العودة إلى قائمة الأذكار</button>
           </div>
         </div>
       </article>
@@ -2989,16 +2990,10 @@
 
         if (tab === 'morning') {
           els.doneSubtitle.textContent = 'أتممت أذكار الصباح بحمد الله. جعل الله يومك مباركاً مطمئناً.';
-          els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار المساء';
-          els.doneSwitchBtn.dataset.next = 'evening';
         } else if (tab === 'evening') {
           els.doneSubtitle.textContent = 'أتممت أذكار المساء بحمد الله. جعل الله ليلتك هادئة آمنة.';
-          els.doneSwitchBtn.textContent = 'الانتقال إلى أذكار الصباح';
-          els.doneSwitchBtn.dataset.next = 'morning';
         } else {
           els.doneSubtitle.textContent = `أتممت ${catMeta ? catMeta.title : 'هذا القسم'} بحمد الله.`;
-          els.doneSwitchBtn.textContent = 'العودة للقائمة الرئيسية';
-          els.doneSwitchBtn.dataset.next = 'home';
         }
         if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
         return;
@@ -3082,7 +3077,19 @@
       render(dir);
     }
 
+    /* After a dhikr completes, extra fast taps are ignored briefly so they don't count on the next one */
+    let tapLockUntil = 0;
+    function isCardSliding() {
+      return els.dhikrCard.classList.contains('slide-out-left') || els.dhikrCard.classList.contains('slide-out-right');
+    }
+    function canCountNow() {
+      if (performance.now() < tapLockUntil || isCardSliding()) return true;
+      const item = getEntries(state.tab)[state.indexByTab[state.tab] || 0];
+      return Boolean(item) && getCount(state.tab, item.id) < item.target;
+    }
+
     function handleCountTap() {
+      if (performance.now() < tapLockUntil || isCardSliding()) return;
       const tab = state.tab;
       const entries = getEntries(tab);
       const idx = state.indexByTab[tab] || 0;
@@ -3099,6 +3106,7 @@
       const nextVal = current + 1;
       const hitTarget = nextVal >= item.target;
       setCount(tab, item.id, nextVal);
+      if (hitTarget) tapLockUntil = performance.now() + (item.target > 1 ? 850 : 300);
       if (isTabComplete(tab)) recordStreakCompletion(tab);
       if (navigator.vibrate) navigator.vibrate(hitTarget ? 25 : 10);
       playTapSound(hitTarget);
@@ -3124,6 +3132,7 @@
     }
 
     window.hisnUndoDhikr = function () {
+  tapLockUntil = 0;
   if (typeof advanceTimer !== 'undefined') clearTimeout(advanceTimer);
   const tab = state.tab;
   const entries = getEntries(tab);
@@ -3202,23 +3211,60 @@
     });
 
     els.toggleEnBtn.addEventListener('click', () => { state.showEn = !state.showEn; saveState(); render(); });
-    els.counterBtn.addEventListener('click', handleCountTap);
-        els.dhikrCard.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, input, select, textarea, label')) return;
-      if (els.dhikrCard.classList.contains('slide-out-left') || els.dhikrCard.classList.contains('slide-out-right')) return;
-      const sel = window.getSelection();
-      if (sel && sel.toString().trim().length > 0) return;
-      handleCountTap();
-    });
-
-    els.prevBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'));
-    els.nextBtn.addEventListener('click', () => goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'));
+    /* Fast taps: the circle counts the moment a finger lands (every finger); the card counts when a still tap lifts.
+       The click that follows is ignored, except for keyboard / screen readers and for moving on from a finished dhikr. */
+    const TAP_SKIP = 'button, a, input, select, textarea, label';
+    const hasTextSelection = () => { const sel = window.getSelection(); return Boolean(sel && sel.toString().trim()); };
+    function bindFastCircle(el, onTap, canCount) {
+      let consumed = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        consumed = canCount();
+        if (consumed) onTap();
+      });
+      el.addEventListener('click', (e) => {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (consumed && e.detail !== 0) return;
+        onTap();
+      });
+    }
+    function bindFastSurface(el, onTap, canCount) {
+      const downs = new Map();
+      let consumed = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button || e.target.closest(TAP_SKIP)) return;
+        downs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), hadSel: hasTextSelection() });
+      });
+      el.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest(TAP_SKIP)) e.preventDefault(); });
+      el.addEventListener('pointercancel', (e) => downs.delete(e.pointerId));
+      el.addEventListener('pointerup', (e) => {
+        const d = downs.get(e.pointerId);
+        downs.delete(e.pointerId);
+        if (!d) return;
+        consumed = true;
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
+        if (d.hadSel) { window.getSelection().removeAllRanges(); return; }
+        if (performance.now() - d.t > 450 && hasTextSelection()) return;
+        consumed = canCount();
+        if (consumed) onTap();
+      });
+      el.addEventListener('click', (e) => {
+        if (e.target.closest(TAP_SKIP) || (consumed && e.detail !== 0)) return;
+        onTap();
+      });
+    }
+    bindFastCircle(els.counterBtn, handleCountTap, canCountNow);
+    bindFastSurface(els.dhikrCard, handleCountTap, canCountNow);
+    els.prevBtn.addEventListener('click', () => { tapLockUntil = 0; goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'); });
+    els.nextBtn.addEventListener('click', () => { tapLockUntil = 0; goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'); });
     els.resetBtn.addEventListener('click', () => { if (state.tab === 'counter') handleFreeReset(); else resetCurrentTab(); });
     els.doneResetBtn.addEventListener('click', resetCurrentTab);
     els.doneSwitchBtn.addEventListener('click', () => {
-      const next = els.doneSwitchBtn.dataset.next;
-      if (!next) return;
-      state.tab = next; state.showDoneForTab = null; saveState(); render();
+      // back to the athkar menu (home → «الأذكار» tab)
+      state.tab = 'home'; state.showDoneForTab = null; saveState(); render();
+      const athkarTab = document.querySelector('.home-tab[data-pane="athkar"]');
+      if (athkarTab) athkarTab.click();
+      window.scrollTo({ top: 0 });
     });
 
     els.openListBtn.addEventListener('click', () => {
@@ -3228,12 +3274,8 @@
     els.closeListBtn.addEventListener('click', () => els.listOverlay.classList.remove('open'));
     els.listOverlay.addEventListener('click', (e) => { if (e.target === els.listOverlay) els.listOverlay.classList.remove('open'); });
 
-    els.freeTapBtn.addEventListener('click', handleFreeTap);
-        els.counterCard.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, input, select, textarea, label')) return;
-      handleFreeTap();
-    });
-
+    bindFastCircle(els.freeTapBtn, handleFreeTap, () => true);
+    bindFastSurface(els.counterCard, handleFreeTap, () => true);
     els.freeMinusBtn.addEventListener('click', handleFreeMinus);
     els.freeResetBtn.addEventListener('click', handleFreeReset);
     els.freeLabelInput.addEventListener('input', () => {
@@ -3897,12 +3939,10 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (!T.real) return [];
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    const nowSec = nowMin * 60 + now.getSeconds();
     const isFri = now.getDay() === 5;
     const chips = [];
     if (T.sunrise != null) {
-      if (nowMin >= T.fajr && nowMin < T.sunrise) chips.push({ gold: true, html: `🌅 الشروق ${fmtTime(T.sunrise)} · بعد ${fmtCountdown(T.sunrise * 60 - nowSec)}` });
-      else if (nowMin >= T.sunrise && nowMin < T.sunrise + 15) chips.push({ gold: true, html: `☀️ يبدأ وقت الضحى ${fmtTime(T.sunrise + 15)}` });
+      if (nowMin >= T.sunrise && nowMin < T.sunrise + 15) chips.push({ gold: true, html: `☀️ يبدأ وقت الضحى ${fmtTime(T.sunrise + 15)}` });
       else if (nowMin >= T.sunrise + 15 && nowMin < T.dhuhr - 10) chips.push({ gold: true, html: `☀️ <b>وقت الضحى</b> حتى ${fmtTime(T.dhuhr - 10)}` });
     }
     if (nowMin >= T.asr && nowMin < T.maghrib) chips.push({ gold: true, html: `🌇 أذكار المساء حتى المغرب ${fmtTime(T.maghrib)}` });
@@ -3928,8 +3968,25 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (el.innerHTML !== html) el.innerHTML = html;
   }
 
+  const SUNRISE_NOTE_MINS = 15;   // how long "أشرقت الشمس" stays after sunrise
+  function renderSunriseCountdown() {
+    const el = document.getElementById('sunriseCountdown');
+    if (!el) return;
+    const T = getDayTimes();
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    let html = '';
+    if (T.real && T.sunrise != null) {
+      if (nowMin >= T.fajr && nowMin < T.sunrise) html = `<span class="iq-dot"></span>الشروق ${fmtTime(T.sunrise)} · بعد <b dir="ltr">${fmtCountdown(T.sunrise * 60 - nowMin * 60 - now.getSeconds())}</b>`;
+      else if (nowMin >= T.sunrise && nowMin < T.sunrise + SUNRISE_NOTE_MINS) html = `<span class="iq-dot live"></span>أشرقت الشمس ${fmtTime(T.sunrise)}`;
+    }
+    el.classList.toggle('hidden', !html);
+    if (el.innerHTML !== html) el.innerHTML = html;
+  }
+
   function renderNowExtra() {
     renderIqamaCountdown();
+    renderSunriseCountdown();
     const chipsEl = document.getElementById('nowChips');
     if (chipsEl) {
       const html = getNowChips().map((c) => `<span class="now-chip${c.gold ? ' gold' : ''}">${c.html}</span>`).join('');
@@ -4247,7 +4304,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   let lastTouchEnd = 0;
   document.addEventListener('touchend', (e) => {
     const t = Date.now();
-    if (t - lastTouchEnd < 300 && !e.target.closest('input, textarea, select')) e.preventDefault();
+    if (t - lastTouchEnd < 300 && !e.target.closest('button, a, label, summary, input, textarea, select')) e.preventDefault();
     lastTouchEnd = t;
   }, { passive: false });
   document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
@@ -4479,7 +4536,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   const player = () => players[cur];
   let speed = 1;
   try { const v = Number(localStorage.getItem(SPEED_KEY)); if (SPEEDS.includes(v)) speed = v; } catch {}
-  let queue = [], qIndex = 0, playKey = null, usedAlt = false, seeking = false, playItemKey = null;
+  let queue = [], qIndex = 0, playKey = null, usedAlt = false, seeking = false, playItemKey = null, playIsQuran = false, playFinished = false;
 
   const apEl = document.getElementById('audioPlayer');
   const apPlay = document.getElementById('apPlayBtn');
@@ -4533,7 +4590,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (other.dataset.src !== nx.src) { other.dataset.src = nx.src; other.src = nx.src; other.preload = 'auto'; other.load(); }
   }
   function startItem(i) {
-    qIndex = i;
+    qIndex = i; playFinished = false;
     const it = queue[i];
     if (!it) return;
     const other = players[1 - cur];
@@ -4547,10 +4604,10 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     p.play().catch(() => { showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'); if (apEl) apEl.classList.remove('ap-loading'); setPlayingUI(); });
     preloadNext();
   }
-  function startQueue(key, items, title, voice) {
+  function startQueue(key, items, title, voice, isQuran = false) {
     if (playKey === key && queue.length) { togglePlay(); return; }
     players.forEach((p) => p.pause());
-    playKey = key; queue = items; playItemKey = itemKey();
+    playKey = key; queue = items; playItemKey = itemKey(); playIsQuran = isQuran;
     if (apTitle) apTitle.textContent = title;
     if (apSub) apSub.dataset.voice = voice;
     showPlayer(true);
@@ -4561,6 +4618,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (!queue.length) return;
     const p = player();
     if (p.paused) {
+      playFinished = false;
       const it = queue[qIndex];
       if (it && it.end && p.currentTime >= it.end - 0.2) { try { p.currentTime = it.start || 0; } catch {} }
       p.play().catch(() => showToast('تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت.'));
@@ -4568,10 +4626,12 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   }
   function stopAll() {
     players.forEach((p) => { p.pause(); p.removeAttribute('src'); delete p.dataset.src; p.load(); });
-    queue = []; qIndex = 0; playKey = null; playItemKey = null;
+    queue = []; qIndex = 0; playKey = null; playItemKey = null; playIsQuran = false; playFinished = false;
     showPlayer(false); setPlayingUI();
   }
   function finishQueue() {
+    if (playIsQuran && itemKey() !== playItemKey) { stopAll(); return; }
+    playFinished = true;
     const p = player();
     p.pause();
     qIndex = 0;
@@ -4639,7 +4699,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const item = currentItem();
     if (!item) return;
     const parts = QURAN_PARTS[item.id];
-    if (parts) { startQueue(`dhikr:${state.tab}:${item.id}`, quranTracks(parts), item.title, 'الشيخ محمد صديق المنشاوي'); return; }
+    if (parts) { startQueue(`dhikr:${state.tab}:${item.id}`, quranTracks(parts), item.title, 'الشيخ محمد صديق المنشاوي', true); return; }
     const clip = dhikrClip(item.id);
     if (clip) startQueue(`dhikr:${state.tab}:${item.id}`, clip, item.title, 'حمد الدريهم');
   });
@@ -4659,8 +4719,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (dhikrBox) dhikrBox.classList.toggle('hidden', !(inDeck && showingCard && item && (isQuran || clip)));
     if (dhikrVoice) dhikrVoice.textContent = isQuran ? 'الشيخ محمد صديق المنشاوي' : 'بصوت حمد الدريهم';
     if (dhikrBtn) { const lbl = isQuran ? 'استمع للتلاوة' : 'استمع للذكر'; dhikrBtn.setAttribute('aria-label', lbl); dhikrBtn.title = lbl; }
-    // close the player when moving to another dhikr or section
-    if (queue.length && playItemKey && itemKey() !== playItemKey) stopAll();
+    // close the player when moving to another dhikr or section; Quran keeps playing anywhere until it ends or is closed
+    if (queue.length && playItemKey && itemKey() !== playItemKey && !(playIsQuran && !playFinished)) stopAll();
     setPlayingUI();
   }
   if (typeof window.hisnExtrasRefresh === 'function') {
