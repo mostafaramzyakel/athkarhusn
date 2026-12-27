@@ -15,6 +15,19 @@ const DEFAULT_IQAMA_DELAYS = {
   isha: 15
 };
 
+const DEFAULT_ATHKAR_DELAYS = { morning: 20, evening: 15 };
+
+function sanitizeAthkarDelays(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const out = {};
+  for (const [k, fallback] of Object.entries(DEFAULT_ATHKAR_DELAYS)) {
+    const raw = src[k];
+    const v = raw !== null && raw !== undefined && raw !== '' ? Number(raw) : NaN;
+    out[k] = Number.isFinite(v) && v >= 0 ? Math.min(240, Math.round(v)) : fallback;
+  }
+  return out;
+}
+
 function isValidSubscription(sub) {
   if (!sub || typeof sub !== 'object') return false;
   if (typeof sub.endpoint !== 'string') return false;
@@ -88,6 +101,7 @@ export default async function handler(req, res) {
   const prayerNotifs = Boolean(body.prayerNotifs);
   const iqamaNotifs = Boolean(body.iqamaNotifs);
   const iqamaDelays = sanitizeIqamaDelays(body.iqamaDelays);
+  const athkarDelays = sanitizeAthkarDelays(body.athkarDelays);
   const location = sanitizeLocation(body.location);
 
   if (!isValidSubscription(subscription)) {
@@ -108,6 +122,7 @@ export default async function handler(req, res) {
       prayerNotifs,
       iqamaNotifs,
       iqamaDelays,
+      athkarDelays,
       location,
       updatedAt: new Date().toISOString()
     });
@@ -117,6 +132,7 @@ export default async function handler(req, res) {
       prayerNotifs,
       iqamaNotifs,
       iqamaDelays,
+      athkarDelays,
       location
     });
   } catch (err) {
