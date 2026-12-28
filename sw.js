@@ -1,4 +1,7 @@
-const CACHE_NAME = 'hisn-athkar-v3';
+const CACHE_NAME = 'hisn-athkar-v4';
+// Quran text and the recitation checker: kept across app updates, never cleaned up here
+const QURAN_CACHE = 'hisn-quran-v1';
+const keep = (name) => name === CACHE_NAME || name === QURAN_CACHE || name.startsWith('tilawa-models');
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -19,7 +22,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => !keep(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -40,17 +43,32 @@ self.addEventListener('fetch', (event) => {
   // Never cache API endpoints
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML / navigation so deployments show up quickly
-  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+  // Quran files are versioned, so the saved copy always wins. The large models are saved by the checker itself.
+  if (url.pathname.startsWith('/quran/')) {
+    if (url.pathname.endsWith('.onnx')) return;
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone));
-          return res;
-        })
-        .catch(() => caches.match('/index.html'))
+      caches.open(QURAN_CACHE).then((cache) => cache.match(url.pathname).then((hit) => hit || fetch(request).then((res) => {
+        if (res.status === 200 && !(res.headers.get('content-type') || '').includes('text/html')) cache.put(url.pathname, res.clone());
+        return res;
+      })))
     );
+    return;
+  }
+
+  // Network-first for HTML so updates show up quickly, but a slow network never leaves a blank screen:
+  // after 2.5 seconds the saved copy opens and the new one is stored for the next time
+  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+    const fresh = fetch(request).then((res) => {
+      if (res.status === 200) {
+        const clone = res.clone();
+        return caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone)).catch(() => {}).then(() => res);
+      }
+      return res;
+    });
+    const saved = () => caches.match('/index.html');
+    const slow = new Promise((resolve) => setTimeout(resolve, 2500)).then(saved);
+    event.waitUntil(fresh.catch(() => {}));
+    event.respondWith(Promise.race([fresh.catch(saved), slow.then((hit) => hit || fresh)]).then((res) => res || Response.error()));
     return;
   }
 
