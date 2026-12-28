@@ -409,9 +409,9 @@
 
     .dhikr-title { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--sage-dark); text-align: center; }
     .dhikr-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 4px 0; }
-    .bismillah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.15rem * var(--dhikr-scale)); color: var(--gold); text-align: center; line-height: 1.85; }
+    .bismillah { font-family: 'Amiri', 'Amiri Quran', Georgia, serif; font-size: calc(1.15rem * var(--dhikr-scale)); color: var(--gold); text-align: center; line-height: 1.85; }
     .arabic-text {
-      font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      font-family: 'Amiri', 'Amiri Quran', Georgia, serif;
       font-size: calc(clamp(1.38rem, 4.4vw, 1.82rem) * var(--dhikr-scale));
       line-height: 2.18; color: var(--ink); text-align: center; margin: 0; max-width: 100%;
     }
@@ -553,7 +553,7 @@
     .font-step-btn:active { transform: scale(0.94); }
     .font-scale-val { min-width: 48px; text-align: center; font-weight: 700; color: var(--sage-dark); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
     .font-preview {
-      font-family: 'Amiri', Georgia, serif; text-align: center; color: var(--ink);
+      font-family: 'Amiri', 'Amiri Quran', Georgia, serif; text-align: center; color: var(--ink);
       font-size: calc(1.3rem * var(--dhikr-scale)); line-height: 2; padding: 6px 4px 2px;
       border-top: 1px solid var(--border);
     }
@@ -990,7 +990,7 @@
     .now-chip b { color: var(--sage-dark); font-weight: 700; }
     .now-chip.gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold-text); }
     .now-chip.gold b { color: var(--gold-text); }
-    .now-ayah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.05rem * var(--dhikr-scale)); line-height: 1.9; color: var(--ink); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; }
+    .now-ayah { font-family: 'Amiri', 'Amiri Quran', Georgia, serif; font-size: calc(1.05rem * var(--dhikr-scale)); line-height: 1.9; color: var(--ink); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; }
     .now-ayah small { display: block; font-family: var(--ui); font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
 
     /* Zoom lock */
@@ -1298,7 +1298,7 @@
     .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .row-title { font-size: 0.92rem; font-weight: 700; color: var(--sage-dark); line-height: 1.35; }
     .row-sec { flex-shrink: 0; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--sage-tint); color: var(--sage); }
-    .row-ar { font-family: 'Amiri', Georgia, serif; font-size: 1rem; line-height: 1.9; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .row-ar { font-family: 'Amiri', 'Amiri Quran', Georgia, serif; font-size: 1rem; line-height: 1.9; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
     /* ===== Favourites ===== */
     .fav-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1592,20 +1592,77 @@
     @media (max-width: 370px) { .reader-audio .ap-speed { display: none; } .sheet-tools { gap: 3px; } .sheet-tools .icon-btn { width: 36px; height: 36px; padding: 0; justify-content: center; } #ayahHeading { font-size: 0.98rem; } }
     @media (max-width: 370px) { .q-rubs { grid-template-columns: repeat(4, 1fr); } .juz-grid { grid-template-columns: repeat(6, 1fr); } .ap-speed { min-width: 38px; padding: 7px 3px; } .qd-btn { font-size: 0.68rem; } }
 
+    /* ===== Quran home ===== */
+    .quran-pane { gap: 12px; }
+    #homeMenu[data-pane="quran"] .search-box { border-radius: 26px; }
+    .qh { position: relative; border-radius: 26px; overflow: hidden; color: #FFF6E2; background: radial-gradient(120% 130% at 0% 0%, #3B7562 0%, #21503F 45%, #143A2E 100%); box-shadow: 0 10px 28px rgba(18, 52, 42, 0.26); }
+    .qh::before { content: ''; position: absolute; inset: 0; opacity: 0.13; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23F2D9A2'%3E%3Cpath d='M19 19h26v26H19zM32 13.6l18.4 18.4L32 50.4 13.6 32zM32 0v13.6M32 50.4V64M0 32h13.6M50.4 32H64'/%3E%3C/svg%3E"); -webkit-mask-image: linear-gradient(to left, transparent 25%, #000); mask-image: linear-gradient(to left, transparent 25%, #000); }
+    [dir="ltr"] .qh::before { -webkit-mask-image: linear-gradient(to right, transparent 25%, #000); mask-image: linear-gradient(to right, transparent 25%, #000); }
+    .qh-main { position: relative; width: 100%; display: flex; flex-direction: column; align-items: stretch; padding: 16px 18px 16px; border: none; background: none; color: inherit; font-family: inherit; text-align: start; cursor: pointer; }
+    .qh-top, .qh-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qh-eye { font-size: 0.8rem; color: #F0D79F; font-weight: 500; }
+    .qh-pct { font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: rgba(255, 246, 226, 0.13); }
+    .qh-name { font-family: 'Amiri', 'Amiri Quran', Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.6; }
+    [dir="ltr"] .qh-name { font-family: var(--ui); font-size: 1.5rem; margin-top: 4px; }
+    .qh-ayah { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.1rem; line-height: 2.15; color: rgba(255, 246, 226, 0.9); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-align: right; }
+    .qh-bar { height: 5px; margin: 12px 0 12px; border-radius: 9px; background: rgba(255, 246, 226, 0.17); overflow: hidden; }
+    .qh-bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #F4DDA6, #D9A94F); }
+    .qh-foot span { font-size: 0.8rem; opacity: 0.88; }
+    .qh-foot b { padding: 8px 20px; border-radius: 99px; background: #F1D597; color: #1B3D31; font-size: 0.88rem; }
+    .qh-main:active .qh-foot b { transform: scale(0.96); }
+    .qh-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .qh-acts button { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; padding: 12px 2px 10px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--shadow-sm); color: var(--ink); font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .qh-acts i { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--sage-tint); color: var(--sage); }
+    .qh-acts button:nth-child(2) i { background: var(--sage-btn); color: var(--sage-btn-ink); }
+    .qh-acts button:active { background: var(--sage-tint); }
+    .qh-often { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+    .qh-often::-webkit-scrollbar { display: none; }
+    .qh-often button { flex: none; min-height: 38px; padding: 0 17px; border: 1px solid var(--gold-border); border-radius: 99px; background: var(--card); color: var(--ink); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .qh-often .is-now { background: var(--gold-tint); color: var(--gold-text); }
+    .q-save { border-radius: 20px; }
+    .q-seg { border-radius: 99px; } .q-seg button { border-radius: 99px; min-height: 40px; }
+    .q-list { border-radius: 24px; }
+    .q-num { position: relative; width: 42px; height: 42px; border: none; border-radius: 0; background: none; z-index: 0; }
+    .q-num::before, .q-num::after { content: ''; position: absolute; z-index: -1; inset: 6px; border: 1.2px solid var(--gold-border); border-radius: 5px; background: var(--gold-tint); }
+    .q-num::before { transform: rotate(45deg); } .q-num::after { background: none; }
+    .q-row { padding-block: 13px; }
+    .q-side svg { box-sizing: content-box; width: 15px; height: 15px; padding: 9px; border-radius: 50%; background: var(--sage-tint); }
+    .q-side { width: 56px; }
+
+    /* ===== Leaving the reader ===== */
+    #qExitBtn { flex-direction: column; gap: 1px; }
+    #qExitBtn span { font-size: 0.62rem; font-weight: 700; line-height: 1.1; }
+    html[lang="en"] #qExitBtn svg { transform: none; }
+
     /* ===== Opening screen ===== */
-    .splash { position: fixed; inset: 0; z-index: 300; overflow: hidden; background: #0B2233; animation: spGone 0.5s ease 6s forwards; }
+    .splash { position: fixed; inset: 0; z-index: 300; overflow: hidden; background: #12352D; animation: spGone 0.5s ease 6s forwards; }
     .splash.is-out { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
     .sp-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .splash { --k1: #16324A; --k2: #4B6E86; --k3: #EBAF83; --k4: #F9D594; --h1: #3F7B6A; --h2: #27574A; --h3: #143A31; }
+    .splash.is-dusk { --k1: #14213F; --k2: #5A4B78; --k3: #D9795F; --k4: #F3B26E; --h1: #4A5B6B; --h2: #2C4350; --h3: #152B33; }
+    .sk1 { stop-color: var(--k1); } .sk2 { stop-color: var(--k2); } .sk3 { stop-color: var(--k3); } .sk4 { stop-color: var(--k4); }
+    .hl1 { fill: var(--h1); } .hl2 { fill: var(--h2); } .hl3 { fill: var(--h3); }
+    .sp-line { stroke-dasharray: 1; animation: spDraw 1s cubic-bezier(0.5, 0, 0.2, 1) both; } .sp-line.two { animation-delay: 0.12s; }
     .sp-sun { animation: spRise 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    .sp-stars { animation: spStars 1.5s ease both; }
-    .sp-text { position: absolute; inset: 24% 20px auto; text-align: center; color: #FFF6E0; }
-    .sp-name { font-family: 'Amiri', Georgia, serif; font-weight: 700; font-size: clamp(2.6rem, 13vw, 3.8rem); line-height: 1.5; }
-    .sp-ayah { margin: 6px 0 2px; font-family: 'Amiri', Georgia, serif; font-size: 1.4rem; line-height: 2; }
-    .sp-ref { font-size: 0.82rem; opacity: 0.85; }
-    @keyframes spRise { from { transform: translateY(150px); } to { transform: none; } }
-    @keyframes spStars { from { opacity: 1; } to { opacity: 0.35; } }
+    .is-dusk .sp-sun { animation-name: spSet; }
+    .sp-stars { animation: spStars 1.4s ease both; } .is-dusk .sp-stars { animation-direction: reverse; }
+    .sp-gem { transform-box: fill-box; transform-origin: center; animation: spGem 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s both; }
+    .sp-name { animation: spWrite 0.85s cubic-bezier(0.4, 0, 0.3, 1) 0.3s both; }
+    .sp-name-en { display: none; font: 600 27px var(--ui); animation: spUp 0.6s ease 0.35s both; }
+    .is-en .sp-name { display: none; } .is-en .sp-name-en { display: block; }
+    .sp-ayah { animation: spUp 0.6s ease 0.8s both; }
+    .sp-load { animation: spUp 0.5s ease 0.5s both; }
+    .sp-bar { transform-box: fill-box; transform-origin: right; animation: spLoad 1.5s cubic-bezier(0.3, 0.2, 0.3, 1) 0.4s both; } .is-en .sp-bar { transform-origin: left; }
+    @keyframes spDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes spRise { from { transform: translateY(80px); } to { transform: none; } }
+    @keyframes spSet { from { transform: translateY(-34px); } to { transform: translateY(14px); } }
+    @keyframes spStars { from { opacity: 1; } to { opacity: 0.25; } }
+    @keyframes spGem { from { transform: scale(0) rotate(-45deg); } to { transform: none; } }
+    @keyframes spWrite { from { clip-path: inset(-30px 0 -30px 100%); } to { clip-path: inset(-30px -10px -30px -10px); } }
+    @keyframes spUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes spLoad { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes spGone { to { opacity: 0; visibility: hidden; } }
-    @media (prefers-reduced-motion: reduce) { .sp-sun, .sp-stars { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .sp-scene * { animation: none !important; } }
 
     /* ===== Full-screen page ===== */
     #qSafe { position: fixed; visibility: hidden; pointer-events: none; width: 0; height: 0; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
@@ -1721,6 +1778,14 @@
     .ml-foot span, .ml-top span { unicode-bidi: plaintext; }
     html[lang="en"] .reading-quran .sub-header .reader-title .active-cat-title { font-family: inherit; font-size: 1rem; }
     html[lang="en"] .reading-quran .reader-title { padding-inline: 40px; }
+    .reading-quran .sub-header, .reading-quran:not(.page-view) .sub-header { grid-template-columns: 50px minmax(0, 1fr) 50px 50px; gap: 9px; }
+    .reading-quran #qExitBtn { grid-column: 4; border: none; border-radius: 50%; background: var(--glass); box-shadow: var(--float); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .reading-quran .sub-header :is(#qIndexBtn, #qViewBtn, #qExitBtn) { width: 50px; height: 50px; }
+    .reading-quran .sub-header .back-home-btn, .reading-quran #qMarkBtn { display: none !important; }
+    .reading-quran .reader-title, html[lang="en"] .reading-quran .reader-title { min-height: 50px; padding: 4px 12px; }
+    .q-busy.reading-quran .sub-header { grid-template-columns: minmax(0, 1fr) 50px; }
+    .q-busy.reading-quran .sub-header > #qExitBtn { grid-column: 2 !important; }
+    .qd-btn[aria-pressed="true"] svg path { fill: var(--gold); stroke: var(--gold); }
     .ml-top, .ml-foot { position: relative; z-index: 60; }
     .page-view.reader-audio #apSub { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding-block: 3px; margin-block: -3px; }
     .reading-quran :is(.sub-header, .quran-dock, .audio-player) * { touch-action: manipulation; }
@@ -1835,26 +1900,38 @@
 </head>
 <body>
   <div class="splash" id="splash" role="status" aria-label="بُكرةً وأصيلا">
-    <svg class="sp-scene" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <script>(function () { var h = new Date().getHours(); document.getElementById('splash').className += h >= 3 && h < 12 ? ' is-dawn' : ' is-dusk'; if (document.documentElement.lang === 'en') document.getElementById('splash').className += ' is-en'; })();</script>
+    <svg class="sp-scene" viewBox="0 -58 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <linearGradient id="spSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2233"/><stop offset=".42" stop-color="#1C4A5A"/><stop offset=".62" stop-color="#6E7F86"/><stop offset=".76" stop-color="#D9A07A"/><stop offset=".9" stop-color="#F6C27C"/></linearGradient>
-        <radialGradient id="spGlow"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".95"/><stop offset=".4" stop-color="#FFDFA0" stop-opacity=".45"/><stop offset="1" stop-color="#FFCF90" stop-opacity="0"/></radialGradient>
-        <linearGradient id="spHillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#1A473D"/></linearGradient>
-        <linearGradient id="spHillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4A41"/><stop offset="1" stop-color="#0F2B26"/></linearGradient>
+        <linearGradient id="spSky" x1="0" y1="0" x2="0" y2="1"><stop class="sk1" offset="0"/><stop class="sk2" offset=".5"/><stop class="sk3" offset=".78"/><stop class="sk4" offset="1"/></linearGradient>
+        <radialGradient id="spGlow"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD998" stop-opacity=".5"/><stop offset="1" stop-color="#FFC98A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spHalo"><stop offset="0" stop-color="#E9C98A" stop-opacity=".2"/><stop offset="1" stop-color="#E9C98A" stop-opacity="0"/></radialGradient>
+        <pattern id="spStars" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40.0 15.0L47.3 22.3L57.7 22.3L57.7 32.7L65.0 40.0L57.7 47.3L57.7 57.7L47.3 57.7L40.0 65.0L32.7 57.7L22.3 57.7L22.3 47.3L15.0 40.0L22.3 32.7L22.3 22.3L32.7 22.3ZM0.0 -12.0L3.5 -8.5L8.5 -8.5L8.5 -3.5L12.0 -0.0L8.5 3.5L8.5 8.5L3.5 8.5L0.0 12.0L-3.5 8.5L-8.5 8.5L-8.5 3.5L-12.0 0.0L-8.5 -3.5L-8.5 -8.5L-3.5 -8.5ZM80.0 -12.0L83.5 -8.5L88.5 -8.5L88.5 -3.5L92.0 -0.0L88.5 3.5L88.5 8.5L83.5 8.5L80.0 12.0L76.5 8.5L71.5 8.5L71.5 3.5L68.0 0.0L71.5 -3.5L71.5 -8.5L76.5 -8.5ZM0.0 68.0L3.5 71.5L8.5 71.5L8.5 76.5L12.0 80.0L8.5 83.5L8.5 88.5L3.5 88.5L0.0 92.0L-3.5 88.5L-8.5 88.5L-8.5 83.5L-12.0 80.0L-8.5 76.5L-8.5 71.5L-3.5 71.5ZM80.0 68.0L83.5 71.5L88.5 71.5L88.5 76.5L92.0 80.0L88.5 83.5L88.5 88.5L83.5 88.5L80.0 92.0L76.5 88.5L71.5 88.5L71.5 83.5L68.0 80.0L71.5 76.5L71.5 71.5L76.5 71.5ZM40 15V0M40 65V80M15 40H0M65 40H80" fill="none" stroke="#E9CF9B" stroke-width=".8"/></pattern>
+        <linearGradient id="spFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+        <mask id="spMask"><rect width="400" height="860" fill="url(#spFade)"/></mask>
+        <clipPath id="spArch"><path d="M92 470V262C92 176 146 122 200 78C254 122 308 176 308 262V470Z"/></clipPath>
       </defs>
-      <rect width="400" height="860" fill="url(#spSky)"/>
-      <g class="sp-stars" fill="#FFF4D2"><circle cx="70" cy="120" r="1.8"/><circle cx="142" cy="66" r="1.3"/><circle cx="330" cy="150" r="1.7"/><circle cx="286" cy="70" r="1.2"/><circle cx="48" cy="236" r="1.2"/><circle cx="360" cy="262" r="1.4"/><circle cx="210" cy="120" r="1"/></g>
-      <g class="sp-sun"><circle cx="200" cy="690" r="190" fill="url(#spGlow)"/><circle cx="200" cy="690" r="58" fill="#FFF4D2"/></g>
-      <path d="M0 716C86 664 150 716 220 710S330 668 400 690V860H0Z" fill="url(#spHillA)"/>
-      <path d="M0 764C94 730 156 782 236 768S350 742 400 756V860H0Z" fill="url(#spHillB)"/>
+      <rect x="-400" y="-400" width="1200" height="1660" fill="#12352D"/>
+      <rect x="-400" y="-400" width="1200" height="1660" fill="url(#spStars)" opacity=".11"/>
+      <circle cx="200" cy="300" r="330" fill="url(#spHalo)"/>
+      <g clip-path="url(#spArch)">
+        <rect x="80" y="60" width="240" height="420" fill="url(#spSky)"/>
+        <g class="sp-stars" fill="#FFF4D2"><circle cx="150" cy="190" r="1.5"/><circle cx="246" cy="176" r="1.8"/><circle cx="200" cy="132" r="1.4"/><circle cx="122" cy="246" r="1.2"/><circle cx="278" cy="236" r="1.3"/><circle cx="186" cy="226" r="1"/></g>
+        <g class="sp-sun"><circle cx="200" cy="372" r="120" fill="url(#spGlow)"/><circle cx="200" cy="372" r="33" fill="#FFF3D0"/></g>
+        <path class="hl1" d="M80 392C122 366 160 392 206 388S282 362 330 380V480H80Z"/>
+        <path class="hl2" d="M80 420C130 398 172 430 222 420S290 402 330 414V480H80Z"/>
+        <path class="hl3" d="M80 450C140 434 190 456 240 446S300 438 330 444V480H80Z"/>
+      </g>
+      <path class="sp-line" pathLength="1" d="M92 470V262C92 176 146 122 200 78C254 122 308 176 308 262V470Z" fill="none" stroke="#E6C584" stroke-width="2.6" stroke-linejoin="round"/>
+      <path class="sp-line two" pathLength="1" d="M80 482V260C80 168 138 110 200 60C262 110 320 168 320 260V482Z" fill="none" stroke="#E6C584" stroke-width="1" stroke-linejoin="round" opacity=".6"/>
+      <path class="sp-gem" d="M200.0 31.0L202.6 33.6L206.4 33.6L206.4 37.4L209.0 40.0L206.4 42.6L206.4 46.4L202.6 46.4L200.0 49.0L197.4 46.4L193.6 46.4L193.6 42.6L191.0 40.0L193.6 37.4L193.6 33.6L197.4 33.6Z" fill="#E6C584"/>
+      <g class="sp-name"><path transform="translate(71.5 580) scale(.68)" d="M46.2 -20Q47 -13.8 45.3 -13.3Q43.9 -12.8 43 -16Q38.5 -30.3 23.4 -39.3L22.3 -36.9Q20.7 -33.6 16.4 -36.5L7.7 -42.5Q5.1 -44.2 5.1 -46.7L4.9 -57.4Q4.9 -59.8 6.4 -60.6Q8 -61.5 10.3 -60.4Q43.5 -43.2 46.2 -20ZM51.2 -65.6 54.4 -69.7Q56.7 -72.8 57 -66.8Q59.1 -32.6 61.8 -22.1Q64.5 -11.5 69.5 -10.4Q73.6 -9.4 72.6 -1.9Q72.1 1.5 69.1 1.5Q59.9 1.5 56.7 -10Q55 -16.2 54.1 -25.1Q53.7 -29.6 53.5 -32.2Q53.2 -34.9 53.1 -35.6Q50.7 -13.7 40.8 -1.7Q36.5 3.3 30.3 4.5Q26.1 5.3 22 5.8Q17.9 6.3 13.8 6.5Q12.1 6.5 11.9 5.3Q11.7 4 12.9 3.6Q36.9 -4.9 43.8 -17.3Q47.5 -24.5 49 -37.5Q49.8 -44 50.1 -49Q50.4 -53.9 50.3 -57.3Q50.1 -64.2 51.2 -65.6ZM87.3 -14.5Q90.4 -10.7 93.5 -10.4Q96.3 -10.1 96.7 -8.4Q97 -7.2 96.7 -4.2Q96.6 -2.7 96.2 -1.7Q95.9 -0.6 95.6 0.1Q95 1.5 93.5 1.5Q87.9 1.5 82.7 -4.9Q76.5 1.5 69.1 1.5Q67 1.5 66.4 -1.2L65.5 -5.3Q65.2 -6.9 66.3 -8.6Q67.4 -10.4 69.1 -10.5Q81 -11.4 83.7 -16.4Q84.6 -17.9 85.6 -17.9Q87.1 -17.9 87.1 -16.2Q87.1 -15.4 87.2 -15Q87.3 -14.6 87.3 -14.5ZM85.2 6Q85.8 5.2 86.9 5.5Q88.9 6.2 90.8 7.3Q92.7 8.4 94.3 9.8Q95.1 10.6 94.6 11.6L89.8 19.2Q89 20.3 88 19.4Q87.6 19 86.3 18.1Q84.9 17.3 82.7 16L79.4 21.4Q78.7 22.4 77.6 21.6Q77.1 21.2 75.3 20.1Q73.4 19 70.3 17.1Q69.2 16.5 70 15.4L74.8 8.2Q75.4 7.4 76.5 7.7Q79.5 8.7 82.1 10.6ZM101.1 -7.5Q98 1.6 93.5 1.5Q92 1.5 91.1 -0.5Q89.3 -4.8 90.3 -7.4Q91.3 -10 93.2 -10.4Q98.5 -11.4 101.9 -17.4Q103.1 -19.5 104.8 -19.5Q106.6 -19.5 108 -17.2Q110.4 -13.2 118.2 -10.6Q120.7 -13.4 122.7 -15.4Q124.7 -17.5 126.2 -18.8Q139.2 -30 145.8 -30Q149.6 -30 154.2 -26.3Q157.8 -23.3 157.1 -19Q156.4 -14.7 153.6 -9.8Q150.9 -5 149.6 -4Q139.9 3 126.1 3Q120.8 3 114.7 1.6Q113.4 4.3 112.7 7.8Q112.1 10.1 110.2 9.5Q108.2 8.9 108.7 6.4Q108.9 5.2 109.5 3.6Q110 2 110.7 0Q105.8 -1.6 101.1 -7.5ZM150.5 -12.8Q144.7 -17.1 137.5 -16.7Q132.1 -16.4 123 -9.4Q125.6 -9.3 129.3 -9.5Q133.1 -9.7 138 -10.1Q148 -11 150.5 -12.8ZM174.4 -69.2Q176.4 -73.5 177 -67.2L179.4 -42.8Q182.4 -10 178 -1.5Q177 0.3 176.1 0Q175.1 -0.3 175.2 -4.8Q175.3 -8.6 174.4 -17.4Q173.5 -26.1 171.7 -39.6L169.6 -56.2Q169.3 -58.3 170.2 -60.3ZM182.6 -80.5Q177.3 -79.5 175 -78.7Q172.7 -77.9 166.7 -75.3Q164.9 -74.5 163.9 -76Q162.5 -78.3 166.9 -81.3Q164 -83.1 163.5 -85.4Q162.7 -89.8 167.1 -95.8Q171.5 -101.9 176.6 -101.4Q180.3 -101.1 180 -97.5Q179.9 -95.7 179.5 -94.5Q179 -93.2 178.5 -92.4Q177.3 -90.7 177 -90.5Q175.6 -89.5 174.5 -91Q173.4 -92.6 171.9 -92.7Q170.3 -92.8 169.5 -91.9Q168.8 -91 169.5 -90.3Q172.6 -87.4 178.8 -87.2Q179.9 -87.2 181.8 -87.6Q182.9 -87.8 183.6 -88Q184.3 -88.1 184.8 -88.1Q185.8 -88.1 186.5 -87.1Q187 -86.2 186.7 -85.3Q184.6 -81 182.6 -80.5ZM203.2 -20.4Q207.1 -31.1 211.8 -31Q215.3 -30.9 218.1 -26.4Q220.7 -22.1 221.2 -16.5Q221.7 -11 219.4 -1.8Q217.2 7.3 210.7 15.1Q204.2 22.9 199.8 23.3Q196.2 23.8 189.2 22.3Q185.8 21.6 183.2 20.9Q180.5 20.1 178.8 19.4Q177.7 18.9 178 17.7Q178.3 16.4 179.9 16.7Q185.9 17.6 194.2 15.7Q198.3 14.8 206.2 7.9Q210.2 4.4 212.7 1.7Q215.1 -1.1 215.8 -3.3Q215.7 -3.8 215.5 -4.6Q215.2 -5.3 214.9 -6.2Q210.7 -0.8 204.8 -3.5Q198.1 -6.5 203.2 -20.4ZM212.7 -15.7Q209.8 -20.4 206.5 -16.1Q209 -13.3 212.7 -15.7ZM281.4 -101.8Q283.2 -103 284.3 -102.7Q285.5 -102.4 284.7 -100.1L283.6 -97Q283 -95.3 281.7 -94.4L264.2 -83.6Q263.2 -83 262.1 -83.2Q261 -83.4 261.3 -85.3L261.6 -87.2Q261.9 -88.9 263.6 -90ZM281 -111.8Q282.6 -112.8 283.6 -112.5Q284.6 -112.2 284.2 -110.2L283.5 -107.6Q282.9 -105.7 281.1 -104.6L263.4 -94.3Q261.3 -93.2 260.4 -93.6Q259.3 -94.1 260.2 -96.2L261.1 -98.1Q261.8 -99.7 262.9 -100.4ZM270.8 -33.7Q273.4 -35.4 276.5 -33.6Q283.4 -29.6 285.8 -23.2Q288.2 -16.8 286.6 -10Q283.4 3.7 272.4 3.9Q264.6 3.9 262.6 -1.7Q260.6 -7.4 263 -16Q265.5 -24.9 269.7 -30.6Q269.9 -33.2 270.8 -33.7ZM281.7 -12.2Q278 -18 271.9 -18.2Q269.2 -18.4 268 -16.1Q264.7 -10.1 273.2 -10.1Q278.7 -10.1 281.7 -12.2ZM276.6 -61.7Q277.2 -62.5 278.3 -62.2Q280.3 -61.5 282.2 -60.4Q284.1 -59.3 285.7 -57.9Q286.5 -57.1 286 -56.1L281.2 -48.5Q280.4 -47.4 279.4 -48.3Q279 -48.7 277.6 -49.6Q276.3 -50.4 274.1 -51.7L270.8 -46.3Q270.1 -45.3 269 -46.1Q268.5 -46.5 266.6 -47.6Q264.8 -48.7 261.7 -50.6Q260.6 -51.2 261.4 -52.3L266.2 -59.5Q266.8 -60.3 267.9 -60Q270.9 -59 273.5 -57.1ZM317 -14.6Q317.6 -14.6 320.7 -13Q323.8 -11.4 322 0.3Q321.1 5.6 319 10.7Q316.9 15.6 313.9 19.4Q310.8 23.2 307 25.8Q302.6 28.9 299.9 28.6Q293.7 27.6 284.7 21.4Q283.3 20.3 283.6 19.3Q283.9 18.1 285.6 18.4Q288.7 18.9 291.3 19.1Q293.9 19.2 296.1 18.8Q300.5 18 307 13.6Q313.7 9.1 316 3.8Q316.2 2.3 314.3 -0.2Q312.4 -2.7 312.8 -4.2L315 -13.3Q315.3 -14.6 317 -14.6ZM371.1 -77.9 368.8 -71.5Q368.2 -69.9 366.4 -69.5Q346 -64.5 333.1 -60.5Q320.3 -56.6 315 -53.7Q319.2 -50.4 325.8 -43.9Q332.4 -37.3 341.4 -27.4Q346.9 -21.4 349.8 -18.2Q352.7 -15.1 353 -14.8Q356.2 -11.6 359.3 -10.5Q363.7 -8.9 361.9 -1.4Q361.2 1.3 359 1.5Q353.5 1.5 344.5 -9.9Q341.4 -13.8 338.8 -16.7Q336.2 -19.6 334.1 -21.5Q336.4 1.5 320.8 1.5Q318.7 1.5 317.6 -2.1Q314.9 -11.1 318 -12.9Q319.1 -13.6 320.5 -13.1Q325.8 -11.4 329.8 -13.8Q329.2 -19.5 323 -28.2Q319.9 -32.6 315.9 -36.9Q311.8 -41.1 307 -45.3Q306.5 -50.9 307 -53Q308 -56.6 310.5 -60.1Q312.2 -62.7 315.1 -64.6Q317.9 -66.5 321.7 -68Q333.9 -72.6 345.5 -75.9Q357.1 -79.1 368 -80.9Q372.4 -81.7 371.1 -77.9ZM368 -115.4Q370.2 -115.7 371.6 -113.4Q374.2 -109.3 371.8 -102.9Q372.4 -102.6 372.8 -102.4Q373.2 -102.2 373.5 -102Q375.5 -101.1 374.5 -99L373.3 -96.8Q372.5 -95.3 371.3 -95.7Q369.9 -96.2 368.7 -96.9Q365.3 -92.5 361.5 -89.2Q357.6 -85.8 353.2 -83.6Q350.5 -82.4 349.5 -84.3Q348.4 -86.3 351.3 -87.8Q359.8 -92.8 364.8 -99Q357.9 -102.9 359.7 -107.3Q362.8 -114.5 368 -115.4ZM367.4 -105Q367.4 -106.8 366.8 -107.4Q366.5 -107.7 366.1 -107.9Q365.8 -108.1 365.5 -108.3Q364.8 -108.7 364.1 -107.5Q364.6 -106.4 367.4 -105ZM364 -21.3 366.9 -27.5Q368.4 -30.8 369.5 -28.8Q374.4 -20.5 371.8 -9.4Q369.3 1.5 358.9 1.5Q356.9 1.5 356 -1.9Q355.6 -3.6 355.4 -5Q355.2 -6.3 355.2 -7.3Q355.2 -9.3 357.3 -10.2Q358.1 -10.5 358.9 -10.5Q364.5 -10.4 367.3 -12.8Q366.7 -15.5 365 -17.3Q363.1 -19.4 364 -21.3ZM365 10.8Q365.6 10 366.7 10.3Q368.7 11 370.6 12.1Q372.4 13.2 374 14.6Q374.8 15.4 374.3 16.4L369.5 24Q368.8 25 367.7 24.2Q366.7 23.4 360.5 19.7Q359.4 19 360.1 18Z" fill="#FFF3D6"/></g>
+      <text class="sp-name-en" x="200" y="574" text-anchor="middle" fill="#FFF3D6">Bukratan wa Aseela</text>
+      <g class="sp-ayah"><path transform="translate(100.9 646) scale(.5)" d="M27.4 -11.9Q27.9 -8.9 27.2 -8.3Q26.5 -7.7 26.2 -9.2Q23.8 -17.9 14.3 -23.7Q13.4 -24.2 13.1 -23.7L12.5 -22.5Q12.2 -22 11.9 -22Q11.5 -21.9 10.3 -22.6L5.1 -26.2Q3.9 -27.1 3.9 -28.1L3.8 -34.4Q3.8 -35.1 4.6 -35.5Q5.3 -35.8 6.1 -35.5Q25.5 -25.1 27.4 -11.9ZM34.5 -59.5Q35.3 -60.1 35.7 -59.9Q36 -59.8 35.7 -59L35.2 -57.4Q34.9 -56.5 34.3 -56.1L24.8 -50.3Q23.8 -49.7 23.9 -50.8L24.1 -51.8Q24.2 -52.6 24.9 -53.1ZM34.3 -64.9Q35.8 -65.8 35.5 -64.4L35.1 -63Q34.8 -62.1 34 -61.6L24.4 -56Q22.6 -55 23.3 -56.6L23.8 -57.6Q23.9 -58 24.1 -58.2Q24.2 -58.5 24.5 -58.7ZM30.8 -38 32.5 -40.5Q33.5 -42.1 33.7 -39.8Q34.5 -28.9 35.2 -22Q36 -15.1 36.8 -12.1Q38.3 -6.2 41.5 -5.4Q43.2 -4.9 42.7 -1.3Q42.5 0 41.5 0Q36.3 0 34.6 -6.2Q34.1 -8 33.7 -10.6Q33.2 -13.1 32.9 -16.5Q32.5 -19.9 32.3 -21.7Q32 -23.5 32 -23.8Q31.9 -24 31.9 -24.1Q31.8 -24.2 31.7 -24.2Q31.6 -24.3 31.3 -21.5Q29.8 -7.8 23.9 -1.6Q21.3 1 18 1.9Q14.4 2.7 12 3.1Q9.6 3.5 8.5 3.4Q8.2 3.4 8.2 2.9Q8.2 2.6 8.5 2.5Q10.5 1.7 13 0.4Q15.5 -1 18.6 -2.8Q24.8 -6.6 26.5 -10Q28.8 -14.5 29.7 -22.3Q30.2 -26.2 30.4 -29.1Q30.5 -32 30.5 -33.7Q30.4 -35.5 30.5 -36.6Q30.6 -37.7 30.8 -38ZM56.1 -5.4Q57.2 -5.1 57.2 -4.7Q57.4 -4.3 57.2 -3.3Q56.8 0 56.1 0Q52.9 0 49.6 -3.7Q46.9 -0.4 41.5 0Q40.9 0 40.7 -0.9L40.2 -3.4Q40 -4 40.4 -4.7Q40.8 -5.3 41.5 -5.4Q48.1 -5.9 50.3 -9.4Q50.6 -9.8 51.2 -9.8Q51.7 -9.8 51.7 -9.3Q51.7 -8.8 51.8 -8.6Q53.8 -5.9 56.1 -5.4ZM51.3 4.3Q51.4 4.1 51.8 4.1Q52.8 4.6 53.8 5.1Q54.7 5.6 55.6 6.4Q55.8 6.6 55.6 6.8L53 11Q52.9 11.2 52.6 10.9Q52.4 10.7 51.6 10.2Q50.9 9.8 49.5 9L47.5 12.2Q47.3 12.4 46.9 12.1Q46.7 11.9 45.8 11.3Q44.8 10.7 43.1 9.7Q42.9 9.6 43.1 9.4L45.7 5.5Q45.8 5.3 46.1 5.3Q47 5.6 47.8 6.1Q48.7 6.6 49.4 7.1ZM81.6 19.6Q82.9 18.7 82.6 20.1L82 21.8Q81.8 22.5 80.8 23.1L70.3 29.2Q69.4 29.7 69.4 28.7V27.8Q69.4 27.3 70.3 26.5ZM87.5 -17.1Q89.2 -17.1 91.9 -15.1Q94.6 -13.2 94.2 -11.2Q93.8 -9.2 92.3 -6.4Q90.7 -3.5 90.1 -3.1Q84.6 1 75.7 1Q73.9 1 72.2 0.7Q70.6 0.5 69 0.1Q68.5 0.7 67.4 5Q67.2 5.9 66.2 5.5Q65.3 5.2 65.3 4.2Q65.5 3.1 65.9 1.9Q66.2 0.6 66.8 -0.8Q63.7 -2.1 61.9 -4.3Q61.3 -5 60.9 -5Q60.5 -5 60.2 -4.2Q58.5 0 56.1 0Q55.8 0 55.4 -0.7Q54.5 -2.9 54.9 -4Q55.4 -5.2 56.1 -5.4Q59.2 -6.1 61.3 -10Q61.7 -10.8 62.6 -10.8Q63.5 -10.8 64 -9.9Q65.9 -6.9 70.4 -5.6Q73 -8.5 75.4 -10.6Q82.8 -17 87.5 -17.1ZM90.1 -8Q86.7 -11.1 82.4 -10.7Q80.8 -10.6 77.4 -8.4Q75.7 -7.3 74.6 -6.5Q73.4 -5.6 72.8 -5Q76.3 -4.4 82.6 -5.2Q88.9 -5.9 90.1 -7.4Q90.4 -7.7 90.1 -8ZM106.9 -68.8Q107.9 -69.5 107.9 -68.6L107.9 -66.5Q107.9 -65.7 107.3 -65.3Q105.1 -64.2 103 -63.2Q100.9 -62.2 98.9 -61.3Q97.7 -60.8 97.4 -61Q97.1 -61.1 97.1 -61.5V-62.8Q97.1 -63.2 97.7 -63.5Q101.2 -65.6 103.5 -67Q105.8 -68.3 106.9 -68.8ZM104 -40.2Q105.3 -43.1 105.7 -40.3L107 -25.6Q109.3 -5.8 106.5 -0.4Q106.1 0.3 105.8 -0.1Q105.6 -0.4 105.6 -1.1Q105.7 -6.1 104.9 -12.4Q104.9 -12.7 103.6 -23.8L102.3 -34.7Q102.2 -35.9 102.5 -36.7ZM109.5 -48.7Q107.9 -48.4 106.7 -48.2Q105.5 -47.9 104.9 -47.7Q104.2 -47.5 103 -46.9Q101.7 -46.4 99.8 -45.6Q99.1 -45.2 98.7 -45.8Q98 -46.9 101 -48.8Q98.8 -49.9 98.5 -51.3Q98 -53.8 100.6 -57.2Q103.1 -60.7 105.9 -60.4Q107.7 -60.2 107.5 -58.4Q107.3 -56.5 106.4 -55.3Q105.6 -54.1 105 -55Q104.3 -56 103.2 -56.1Q102 -56.2 101.3 -55.4Q100.6 -54.5 101.4 -53.8Q103.4 -52 107.3 -51.8Q107.6 -51.8 108 -51.9Q108.5 -52 109.1 -52.1Q109.7 -52.3 110.2 -52.3Q110.6 -52.4 110.8 -52.4Q111.4 -52.4 111.5 -52Q111.7 -51.7 111.6 -51.4Q110.4 -48.9 109.5 -48.7ZM129.1 -59.9Q130.4 -60.8 130.1 -59.4L129.5 -57.7Q129.4 -57 128.3 -56.4L117.8 -50.3Q116.9 -49.8 116.9 -50.8V-51.7Q116.9 -52.2 117.8 -53ZM122.2 -11.6Q124.3 -17.5 127.1 -17.4Q128.8 -17.4 130.3 -15Q131.1 -13.8 131.5 -12.5Q131.9 -11.2 132.2 -9.7Q132.7 -6.7 131.3 -1.3Q129.9 4 126 8.5Q122 13 119.7 13.2Q117.3 13.4 113.3 12.8Q111.4 12.5 109.9 12.1Q108.5 11.8 107.6 11.4Q107 11.1 107 10.7Q107.2 10.2 107.8 10.3Q112.5 11 116.8 10Q118 9.7 119.8 8.5Q121.7 7.3 124.1 5.2Q126.5 3.1 127.9 1.3Q129.4 -0.4 129.8 -1.9Q129.5 -4.4 129.1 -4.6Q126.8 -1.1 123.2 -2.9Q119.7 -4.7 122.2 -11.6ZM127.6 -9.4Q125.9 -12.2 123.9 -9.7Q125.4 -8 127.6 -9.4ZM168.5 -59.5Q169.4 -60.1 169.7 -59.9Q170 -59.8 169.7 -59L169.2 -57.4Q169 -56.5 168.3 -56.1L158.9 -50.3Q157.8 -49.7 157.9 -50.8L158.1 -51.8Q158.3 -52.6 158.9 -53.1ZM168.4 -64.9Q169.9 -65.8 169.5 -64.4L169.1 -63Q168.8 -62.1 168 -61.6L158.4 -56Q156.7 -55 157.3 -56.6L157.8 -57.6Q157.9 -58 158.1 -58.2Q158.3 -58.5 158.6 -58.7ZM163 -19.6Q164 -20.2 165.5 -19.4Q169.3 -17.2 170.9 -13.6Q172.6 -10.1 171.7 -6.4Q170.9 -2.8 168.7 -0.7Q166.4 1.4 163.4 1.4Q159.4 1.6 158 -1.4Q156.7 -4.4 158 -9.2Q159.2 -14 162.6 -17.9Q162.7 -18.1 162.7 -18.7Q162.7 -19.4 163 -19.6ZM168.7 -6.7Q169.4 -7.2 168.4 -8.5Q165.6 -11.9 163.1 -11.8Q161.8 -11.8 160.9 -10.1Q160 -8.3 160.3 -7.4Q160.8 -5.2 163.7 -5.2Q166.8 -5.2 168.7 -6.7ZM166.1 -36.4Q166.3 -36.5 166.6 -36.5Q167.6 -36.1 168.6 -35.5Q169.6 -35 170.4 -34.3Q170.6 -34 170.5 -33.8L167.9 -29.6Q167.8 -29.5 167.4 -29.8Q167.2 -29.9 166.5 -30.4Q165.7 -30.8 164.3 -31.6L162.3 -28.4Q162.1 -28.2 161.8 -28.5Q161.5 -28.7 160.6 -29.3Q159.7 -29.9 158 -30.9Q157.7 -31 157.9 -31.2L160.6 -35.2Q160.7 -35.3 161 -35.3Q161.9 -35 162.7 -34.5Q163.5 -34 164.2 -33.5ZM186.1 -59.9Q187.4 -60.8 187 -59.4L186.5 -57.7Q186.3 -57 185.3 -56.4L174.8 -50.3Q173.8 -49.8 173.8 -50.8V-51.7Q173.8 -52.2 174.8 -53ZM190.2 -7.9Q190.4 -7.9 190.9 -7.6Q191.2 -7.4 192.1 -7Q194.2 -6.2 193 -1.4Q192.7 -0.2 192.6 0Q192.4 3 190.9 6.1Q188.3 11.6 183.7 14.8Q181.2 16.4 180.1 16.3Q176.9 15.9 171.1 12.5Q170.6 12.2 170.7 11.9Q170.8 11.5 171.2 11.5L175.6 12.1Q176 12.2 176.7 12.1Q177.4 12.1 178.3 12.1Q180.3 11.9 184.4 9Q188.5 6.2 190.1 2.5Q190.4 0.8 188.9 -1.1Q188.3 -1.8 188.5 -2.3L189.8 -7.7Q189.8 -7.9 190.2 -7.9ZM196.8 -59Q199.2 -63.4 203 -60.5Q205.4 -58.6 205.6 -56Q205.8 -52.8 203.6 -51.2Q202 -50.2 199.7 -50.3Q194.9 -50.7 195.8 -56.3Q196 -57.1 196.2 -57.8Q196.5 -58.4 196.8 -59ZM203.2 -54.5Q204.9 -55 203.1 -56.8Q201.8 -58.1 199.9 -58.1Q197.7 -58.2 197.6 -56.2Q197.6 -54.9 198.5 -54.5Q200.6 -53.8 203.2 -54.5ZM221.6 -46.7 220.4 -43.2Q220.3 -42.7 219.7 -42.5Q206.1 -39.2 198 -36.7Q189.9 -34.1 187.4 -32.3Q188.6 -31.5 190.2 -30.1Q191.7 -28.8 193.6 -27Q195.5 -25.2 198.2 -22.4Q200.8 -19.6 204.2 -15.8Q207.7 -12.1 209.4 -10.2Q211.1 -8.3 211.1 -8.3Q213.3 -6.1 215.3 -5.5Q217.1 -4.9 216.2 -1.1Q216 0 215.4 0Q212.6 0 209.3 -3.8Q205.1 -8.8 202.7 -11.6Q200.3 -14.4 199.6 -14.9Q200.9 -4.6 197.9 -1.4Q196.6 0 192.5 0Q191.6 0 190.9 -3.2Q190.2 -6.4 191.3 -7Q191.6 -7.2 192 -7Q195.6 -5.8 198.5 -7.9Q198.4 -11.5 194.2 -17.3Q192.2 -20.2 189.7 -22.8Q187.3 -25.5 184.4 -27.9Q184.2 -30.8 184.4 -31.9Q184.7 -33.1 186.4 -35.5L187 -36.3Q187.9 -38.3 200.9 -42.6Q210.2 -45.6 221 -47.6Q222.1 -47.8 221.6 -46.7ZM220.7 -66.7Q221.5 -66.8 222.2 -65.8Q223.6 -63.7 222.2 -60.2Q222.7 -60 222.9 -59.8Q223.2 -59.6 223.4 -59.5Q224.2 -59.2 223.7 -58.4L223.1 -57.3Q222.8 -56.8 222.4 -56.9Q221.8 -57.1 220.9 -57.6Q217.1 -52.7 212.4 -50.3Q211.4 -49.8 211 -50.5Q210.6 -51.3 211.7 -51.9Q216.6 -54.7 219.5 -58.4Q217.9 -59.3 217.2 -59.9Q215.9 -61.1 216.5 -62.6Q218 -66.3 220.7 -66.7ZM220.1 -63.2Q218.9 -64.3 218.2 -63.1Q217.9 -62.8 218.4 -62.3Q218.9 -61.7 220.7 -60.9Q220.9 -62.6 220.1 -63.2ZM218.9 -12.7 220.6 -16.4Q221.1 -17.5 221.7 -16.4Q222.9 -14.2 223.1 -11.6Q223.4 -9 222.6 -5.9Q221.2 0 215.3 0Q214.7 0 214.1 -3.1Q213.8 -4.6 214.4 -5.2Q214.7 -5.5 215.3 -5.4Q218.9 -5.2 220.7 -7.3Q220.8 -7.4 220.7 -7.7Q220.3 -9.4 219.1 -11.2Q218.6 -11.9 218.9 -12.7ZM219.4 6.7Q219.5 6.5 219.8 6.6Q222.2 7.4 224.1 9.1Q224.3 9.4 224.2 9.6L221.3 14.2Q221.2 14.5 220.7 14.1Q220.5 13.9 219.5 13.3Q218.5 12.6 216.5 11.5Q216.2 11.3 216.4 11.1ZM256.9 -66.7Q257.7 -66.8 258.4 -65.8Q259.7 -63.7 258.4 -60.2Q258.8 -60 259.1 -59.8Q259.4 -59.6 259.6 -59.5Q260.3 -59.2 259.9 -58.4L259.3 -57.3Q259 -56.8 258.5 -56.9Q257.9 -57.1 257.1 -57.6Q253.3 -52.7 248.6 -50.3Q247.6 -49.8 247.2 -50.5Q246.8 -51.3 247.9 -51.9Q252.8 -54.7 255.7 -58.4Q254.1 -59.3 253.4 -59.9Q252.1 -61.1 252.7 -62.6Q254.2 -66.3 256.9 -66.7ZM256.3 -63.2Q255.1 -64.3 254.3 -63.1Q254.1 -62.8 254.6 -62.3Q255.1 -61.7 256.9 -60.9Q257.1 -62.6 256.3 -63.2ZM253.7 -19.6Q254.7 -20.2 256.2 -19.4Q260 -17.2 261.7 -13.6Q263.3 -10.1 262.4 -6.4Q261.7 -2.8 259.4 -0.7Q257.1 1.4 254.2 1.4Q250.1 1.6 248.8 -1.4Q247.4 -4.4 248.7 -9.2Q250 -14 253.3 -17.9Q253.4 -18.1 253.4 -18.7Q253.4 -19.4 253.7 -19.6ZM259.4 -6.7Q260.2 -7.2 259.1 -8.5Q256.3 -11.9 253.8 -11.8Q252.5 -11.8 251.6 -10.1Q250.7 -8.3 251 -7.4Q251.5 -5.2 254.5 -5.2Q257.5 -5.2 259.4 -6.7ZM285.9 0.7Q284 11.3 274.6 15.6Q273.4 16.1 272.2 16.5Q271.1 16.8 270.1 16.9Q267.9 17 262.4 13.2Q261.7 12.7 262 12.3Q262.2 11.9 262.8 12.2Q267.8 14.8 275.3 10.4Q281.8 6.8 284.1 0.3Q284.1 0.1 283.9 0Q279.5 -0.1 277.5 -1.2Q275.4 -2.4 275.9 -5.9Q276 -6.3 276.1 -6.8Q276.2 -7.2 276.4 -7.7Q277.7 -11.5 280.1 -12.8Q282.6 -14.2 284.3 -11.9Q286 -9.5 286.3 -5.4Q286.5 -5.4 286.7 -5.4Q286.9 -5.5 287.2 -5.5Q288.1 -5.5 288.2 -4.1Q288.4 -2.8 288.1 -1.4Q287.7 0 287.2 0H286Q286 0.2 285.9 0.7ZM283 -6.1Q281.8 -8.6 280.1 -8.5Q279.1 -8.3 278.5 -7.6Q278.2 -7.2 278.6 -6.7Q279.6 -5.5 282.8 -5.6Q283.1 -5.6 283 -6.1ZM307.9 -66.7Q308.8 -66.8 309.4 -65.8Q310.8 -63.7 309.4 -60.2Q309.9 -60 310.2 -59.8Q310.4 -59.6 310.7 -59.5Q311.4 -59.2 311 -58.4L310.4 -57.3Q310.1 -56.8 309.6 -56.9Q309 -57.1 308.2 -57.6Q304.4 -52.7 299.6 -50.3Q298.7 -49.8 298.3 -50.5Q297.8 -51.3 299 -51.9Q303.8 -54.7 306.7 -58.4Q305.2 -59.3 304.4 -59.9Q303.2 -61.1 303.8 -62.6Q305.3 -66.3 307.9 -66.7ZM307.3 -63.2Q306.1 -64.3 305.4 -63.1Q305.2 -62.8 305.6 -62.3Q306.2 -61.7 307.9 -60.9Q308.2 -62.6 307.3 -63.2ZM295.4 -18.7Q296.8 -18.8 304.1 -15.8Q308 -14.3 313.1 -13.6Q318.3 -12.8 322.8 -13.4Q323.7 -13.6 323.4 -12.5Q322.8 -10 322.1 -8.3Q322 -7.9 321.4 -7.9Q319.9 -8 318.6 -8.1Q317.3 -8.2 316.2 -8.2Q315.4 -6.5 317.7 -5.8Q320 -5 323.7 -5.4Q326.1 -5.6 324.8 -1.3Q324.5 -0.1 323.7 0Q321.4 0.3 319.6 0.2Q317.7 0.1 316.2 -0.4Q312.2 -1.9 313.7 -7Q313.8 -7.4 313.9 -7.7Q313.9 -8 314 -8.1Q311.2 -7.9 308.4 -7.4Q305.5 -6.9 302.5 -6Q301.3 -5.6 299.4 -4.8Q297.4 -4 294.8 -2.6Q289.4 0 287.1 0Q286.3 0 285.8 -1.2Q285.4 -2.3 285.7 -3.7Q286 -5.2 287.1 -5.4Q289.7 -5.9 291.8 -6.4Q293.8 -7 295.4 -7.7Q297.4 -8.6 298.7 -9.2Q300.1 -9.8 301 -10Q301.7 -10.2 301.6 -10.5Q301.6 -10.7 301.1 -10.9Q296.6 -12.8 293.9 -13.1Q291.3 -13.4 289 -12.1Q288.5 -11.8 288.1 -11.9Q287.6 -11.9 287.8 -12.8Q289.3 -18.4 295.4 -18.7ZM335.7 19.6Q337 18.7 336.7 20.1L336.1 21.8Q335.9 22.5 334.9 23.1L324.4 29.2Q323.5 29.7 323.5 28.7V27.8Q323.5 27.3 324.4 26.5ZM333.1 -56.8Q333.2 -57.9 333.8 -57.8Q334.5 -57.7 334.4 -56.8Q334.3 -54.3 333.5 -52.5Q332.5 -50.5 330.8 -50.3Q329.7 -50.2 328.7 -51.5Q328.4 -50.9 327.9 -50.4Q327.4 -50 326.9 -49.7Q325.6 -49 324.5 -49.6Q321.7 -50.7 323.9 -56.3Q324.2 -57.1 324.9 -56.8Q325.4 -56.6 325.2 -55.8Q324.4 -53 325.9 -52.7Q327.7 -52.6 328.8 -56.6Q329 -57.5 329.5 -57.3Q330.2 -57.2 330 -56.6Q329.6 -54.2 331.2 -54.2Q332.8 -54.2 333.1 -56.8ZM338.3 -5.4Q339.4 -5.1 339.5 -4.7Q339.6 -4.3 339.5 -3.3Q339.1 0 338.3 0Q335.1 0 331.9 -3.7Q329.1 -0.4 323.7 0Q323.1 0 322.9 -0.9L322.4 -3.4Q322.3 -4 322.7 -4.7Q323 -5.3 323.7 -5.4Q330.3 -5.9 332.6 -9.4Q332.9 -9.8 333.4 -9.8Q334 -9.8 334 -9.3Q334 -8.8 334.1 -8.6Q336.1 -5.9 338.3 -5.4ZM330.4 6.7Q330.5 6.5 330.8 6.6Q333.2 7.4 335.1 9.1Q335.3 9.4 335.2 9.6L332.3 14.2Q332.2 14.5 331.7 14.1Q331.5 13.9 330.5 13.3Q329.5 12.6 327.5 11.5Q327.2 11.3 327.4 11.1ZM361.9 -59.9Q363.2 -60.8 362.8 -59.4L362.3 -57.7Q362.1 -57 361.1 -56.4L350.6 -50.3Q349.6 -49.8 349.6 -50.8V-51.7Q349.6 -52.2 350.6 -53ZM367.4 -17.1Q367.7 -17.4 368.1 -16.7Q368.6 -16 368.6 -13.7Q368.8 -11.3 368.2 -9.2Q367 -4.3 365.1 -4.3Q360.7 -4.1 357.6 -7.3Q355.6 -2.4 351.8 -1.4Q348.2 -0.4 344.3 -4.5Q341.2 0 338.3 0Q337.7 0 337.3 -2.6Q336.8 -5.2 338.3 -5.4Q344.2 -6.1 347.3 -11.5Q347.5 -11.8 347.8 -11.8Q348.1 -11.8 348.2 -11.5Q348.5 -11.1 347.3 -8.9Q348.3 -7.1 352.2 -7Q356.9 -6.9 359.3 -15.1Q359.5 -15.5 359.7 -15.5Q360.1 -15.5 360.2 -15.3Q360.4 -15 360.4 -14.7L359.8 -12.2Q361 -10.9 363.4 -10.1Q365.9 -9.4 366.2 -10.3Q366.6 -11.2 365.7 -13.8Q365.6 -14.2 367.4 -17.1ZM389.5 -59.9Q390.8 -60.8 390.5 -59.4L389.9 -57.7Q389.8 -57 388.7 -56.4L378.2 -50.3Q377.3 -49.8 377.3 -50.8V-51.7Q377.3 -52.2 378.2 -53ZM382.6 -11.6Q384.7 -17.5 387.5 -17.4Q389.2 -17.4 390.7 -15Q391.5 -13.8 391.9 -12.5Q392.3 -11.2 392.6 -9.7Q393.1 -6.7 391.7 -1.3Q390.3 4 386.4 8.5Q382.4 13 380.1 13.2Q377.7 13.4 373.7 12.8Q371.8 12.5 370.3 12.1Q368.9 11.8 368 11.4Q367.4 11.1 367.4 10.7Q367.6 10.2 368.2 10.3Q372.9 11 377.2 10Q378.4 9.7 380.2 8.5Q382.1 7.3 384.5 5.2Q386.9 3.1 388.3 1.3Q389.8 -0.4 390.2 -1.9Q389.9 -4.4 389.5 -4.6Q387.2 -1.1 383.6 -2.9Q380.1 -4.7 382.6 -11.6ZM388 -9.4Q386.3 -12.2 384.3 -9.7Q385.8 -8 388 -9.4Z" fill="#E6C584"/></g>
+      <g class="sp-load"><rect x="160" y="704" width="80" height="2.6" rx="1.3" fill="#fff" opacity=".16"/><rect class="sp-bar" x="160" y="704" width="80" height="2.6" rx="1.3" fill="#E6C584"/></g>
     </svg>
-    <div class="sp-text">
-      <div class="sp-name" data-en="Bukratan wa Aseela">بُكرةً وأصيلا</div>
-      <p class="sp-ayah" lang="ar" dir="rtl">وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا</p>
-      <span class="sp-ref" data-en="Al-Ahzab 42">الأحزاب ٤٢</span>
-    </div>
   </div>
-  <script>window.hisnSplashAt = performance.now(); if (document.documentElement.lang === 'en') document.querySelectorAll('#splash [data-en]').forEach(function (x) { x.textContent = x.getAttribute('data-en'); });</script>
+  <script>window.hisnSplashAt = performance.now();</script>
   <div class="app-bg" aria-hidden="true">
     <svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path class="hill-a" d="M0 120C180 40 330 30 520 92S860 150 1200 48V240H0Z"/><path class="hill-b" d="M0 168C210 96 420 180 640 146S1010 74 1200 128V240H0Z"/><path class="hill-c" d="M0 206C240 160 470 224 720 196S1060 158 1200 188V240H0Z"/></svg>
   </div>
@@ -1903,7 +1980,8 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
       <button type="button" class="icon-btn q-only" id="qMarkBtn" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-      <button type="button" class="icon-btn q-only" id="qViewBtn" aria-label="خيارات القراءة" data-en-aria-label="Reading options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.1 2.7 2.4 1 2.7-1.1 1.6 2.7-1.5 2.4v1l1.5 2.4-1.6 2.7-2.7-1.1-2.4 1L12 21.2l-1.1-2.7-2.4-1-2.7 1.1-1.6-2.7 1.5-2.4v-1L4.2 8.1l1.6-2.7 2.7 1.1 2.4-1z"/></svg></button>
+      <button type="button" class="icon-btn q-only" id="qExitBtn" aria-label="الخروج من المصحف" data-en-aria-label="Leave the Quran"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6.5 12H15"/></svg><span data-en="Exit">خروج</span></button>
+      <button type="button" class="icon-btn q-only" id="qViewBtn" aria-label="خيارات القراءة" data-en-aria-label="Reading options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button type="button" class="icon-btn aa-btn" id="aaBtn" aria-haspopup="true" aria-expanded="false" aria-controls="aaPanel" aria-label="الخط والترجمة" data-en-aria-label="Text and translation" title="الخط والترجمة" data-en-title="Text and translation">Aa</button>
       <button type="button" class="dp-backdrop aa-backdrop" id="aaBackdrop" tabindex="-1" aria-hidden="true"></button>
       <div class="aa-panel" id="aaPanel">
@@ -3328,7 +3406,6 @@
             location: parsed.location || null
           };
         }
-        const savedTab = VALID_TABS.has(parsed.tab) ? parsed.tab : 'home';
         return {
           ...fallback, ...parsed,
           prayerNotifs: Boolean(parsed.prayerNotifs),
@@ -3337,7 +3414,7 @@
           iqamaCustom,
           athkarDelays: sanitizeAthkarDelays(parsed.athkarDelays),
           location: parsed.location || null,
-          tab: tabFromUrl || savedTab,
+          tab: tabFromUrl || 'home', /* a fresh start always opens the main page; only a tapped notification goes to its section */
           indexByTab: { ...(parsed.indexByTab || {}) },
           counts: parsed.counts || {}
         };
@@ -5905,7 +5982,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   const HOME_PANE_KEY = 'hisn_home_pane_v1';
   const homeTabs = document.getElementById('homeTabs');
   let homePane = 'today';
-  try { const v = localStorage.getItem(HOME_PANE_KEY); if (['today', 'quran', 'athkar', 'fav'].includes(v)) homePane = v; } catch {}
+  /* the section a notification asked for is used once, so the next start is the main page again */
+  if (location.search) { try { history.replaceState(history.state, '', location.pathname); } catch {} }
   function setPane(v) { homePane = v; try { localStorage.setItem(HOME_PANE_KEY, v); } catch {} }
 
   window.hisnApplyHomePane = function () {
@@ -6584,20 +6662,31 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (box === pane) {
       /* where you stopped, then the things people come here for */
       const pg = pageOf(store.surah, store.ayah), started = pg > 1 || store.ayah > 1;
-      const c = document.createElement('div');
-      c.className = 'q-hero';
-      c.innerHTML = '<button type="button" class="q-hero-main"><span class="now-eyebrow"></span><span class="now-title"></span><span class="q-hero-sub"></span><span class="now-prog"><i></i></span></button><div class="q-quick"></div>';
-      c.querySelector('.now-eyebrow').textContent = started ? L('تابع من حيث توقفت', 'Continue where you stopped') : L('ابدأ القراءة', 'Start reading');
-      c.querySelector('.now-title').textContent = refText(store.surah, store.ayah);
-      c.querySelector('.q-hero-sub').textContent = L(`صفحة ${num(pg)} من ${num(604)} · الجزء ${num(juzOf(store.surah, store.ayah))}`, `Page ${num(pg)} of ${num(604)} · Juz ${num(juzOf(store.surah, store.ayah))}`);
-      c.querySelector('.now-prog i').style.width = `${(pg / 604) * 100}%`;
-      c.querySelector('.q-hero-main').addEventListener('click', () => openSurah(store.surah, store.ayah));
-      const quick = (ico, text, run) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `${ico}<span></span>`; b.lastChild.textContent = text; b.addEventListener('click', run); c.querySelector('.q-quick').appendChild(b); };
+      const c = document.createElement('section'), pct = Math.round((pg / 604) * 100);
+      c.className = 'qh';
+      c.innerHTML = '<button type="button" class="qh-main"><span class="qh-top"><span class="qh-eye"></span><span class="qh-pct"></span></span><span class="qh-name" lang="ar"></span><span class="qh-ayah" lang="ar" dir="rtl"></span><span class="qh-bar"><i></i></span><span class="qh-foot"><span></span><b></b></span></button>';
+      c.querySelector('.qh-eye').textContent = started ? L('تابع من حيث توقفت', 'Continue where you stopped') : L('ابدأ القراءة', 'Start reading');
+      c.querySelector('.qh-pct').textContent = `${num(pct)}%`;
+      c.querySelector('.qh-name').textContent = L(`سورة ${Q.s[store.surah - 1][0]}`, `Surah ${Q.s[store.surah - 1][1]}`);
+      c.querySelector('.qh-ayah').textContent = Q.s[store.surah - 1][3][store.ayah - 1];
+      c.querySelector('.qh-bar i').style.width = `${Math.max(2, pct)}%`;
+      c.querySelector('.qh-foot span').textContent = L(`الآية ${num(store.ayah)} · صفحة ${num(pg)} · الجزء ${num(juzOf(store.surah, store.ayah))}`, `Ayah ${num(store.ayah)} · Page ${num(pg)} · Juz ${num(juzOf(store.surah, store.ayah))}`);
+      c.querySelector('.qh-foot b').textContent = started ? L('تابع', 'Continue') : L('ابدأ', 'Start');
+      c.querySelector('.qh-main').addEventListener('click', () => openSurah(store.surah, store.ayah));
+      box.appendChild(c);
+      const acts = document.createElement('div');
+      acts.className = 'qh-acts';
+      const quick = (ico, text, run) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<i>${ico}</i><span></span>`; b.lastChild.textContent = text; b.addEventListener('click', run); acts.appendChild(b); };
       quick(ICO.play, L('استمع', 'Listen'), () => { openSurah(store.surah, store.ayah); openListen(); });
       quick(ICO.mic, L('سمّع', 'Recite'), () => { openSurah(store.surah, store.ayah); openSetup(store.ayah); });
       quick(ICO.hide, L('احفظ', 'Memorise'), () => { openSurah(store.surah, store.ayah); setHide(true); });
-      quick(ICO.find, L('صفحة…', 'Go to…'), openPager);
-      box.appendChild(c);
+      quick(ICO.index, L('انتقل', 'Go to'), openPager);
+      box.appendChild(acts);
+      /* surahs people open often; Al-Kahf comes first on Fridays */
+      const often = document.createElement('div'), friday = new Date().getDay() === 5;
+      often.className = 'qh-often'; often.setAttribute('role', 'group'); often.setAttribute('aria-label', L('سور يكثر فتحها', 'Often opened surahs'));
+      (friday ? [18, 36, 67, 56, 55, 32, 2] : [36, 67, 18, 56, 55, 32, 2]).forEach((n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = friday && n === 18 ? L('الكهف · الجمعة', 'Al-Kahf · Friday') : L(Q.s[n - 1][0], Q.s[n - 1][1]); if (friday && n === 18) b.className = 'is-now'; b.addEventListener('click', () => openSurah(n)); often.appendChild(b); });
+      box.appendChild(often);
       if (!store.saved && M && 'caches' in window) box.appendChild(saveCard());
       }
       const seg = document.createElement('div');
@@ -7125,7 +7214,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       return !had;
     }
     const markOnPage = () => { if (!inPages() || !cur) return store.marks.find((m) => m.s === store.surah && m.a === store.ayah); const [s, a] = Q.pages[cur - 1], [es, ea] = pageEnd(cur); return store.marks.find((m) => (m.s > s || (m.s === s && m.a >= a)) && (m.s < es || (m.s === es && m.a < ea))); };
-    function syncMarkBtn() { const on = Boolean(Q && markOnPage()), b = $('qMarkBtn'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? L('إزالة العلامة من هذه الصفحة', 'Remove the bookmark from this page') : L('ضع علامة على هذه الصفحة', 'Bookmark this page')); }
+    function syncMarkBtn() { const on = Boolean(Q && markOnPage()), b = $('qMarkBtn'), n = store.bar.indexOf('mark'); if (n >= 0 && !R && !H) $(`qb${n + 1}`).setAttribute('aria-pressed', String(on)); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? L('إزالة العلامة من هذه الصفحة', 'Remove the bookmark from this page') : L('ضع علامة على هذه الصفحة', 'Bookmark this page')); }
     $('qMarkBtn').addEventListener('click', () => {
       if (!Q || R) return;
       const m = markOnPage(), [s, a] = m ? [m.s, m.a] : [store.surah, store.ayah];
@@ -7385,7 +7474,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       listen: () => ({ ico: ICO.play, text: L('استماع', 'Listen'), run: () => openListen() }),
       tafsir: () => ({ ico: ICO.tafsir, text: L('التفسير', 'Tafsir'), run: () => openTafsir(inPages() ? cur : pageOf(store.surah, store.ayah), [store.surah, store.ayah]) }),
       index: () => ({ ico: ICO.index, text: L('الفهرس', 'Index'), run: () => openIndex() }),
-      mark: () => ({ ico: ICO.mark, text: L('علامة', 'Bookmark'), run: () => $('qMarkBtn').click() }),
+      mark: () => ({ ico: ICO.mark, text: L('علامة', 'Bookmark'), on: Boolean(Q && markOnPage()), run: () => $('qMarkBtn').click() }),
       zoom: () => ({ ico: ICO.zoom, text: store.view === 'wide' ? L('المطبوعة', 'Printed') : L('ملء الشاشة', 'Fill'), run: () => { setView(store.view === 'wide' ? 'frame' : 'wide'); syncDock(); }, off: !M }),
       night: () => { const dark = ['dark', 'black'].includes(card.dataset.paper); return { ico: ICO.night, text: dark ? L('ورق فاتح', 'Light') : L('ورق داكن', 'Dark'), run: () => { store.paper = dark ? 'white' : 'black'; persist(); syncPaper(); syncDock(); }, off: !inPages() }; },
       options: () => ({ ico: ICO.options, text: L('الخيارات', 'Options'), run: openOptions })
@@ -7499,6 +7588,8 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     idxBox.addEventListener('click', (e) => { if (e.target.closest('.q-row, .q-rubs button, .q-side') && !(store.seg === 'marks' && e.target.closest('.q-side'))) leaveFrom(); }, true);
     idxBox.addEventListener('click', (e) => { if (leftPage && e.target.closest('.q-row, .q-rubs button, .q-side')) { idxField.blur(); $('indexOverlay').classList.remove('open'); arrived(); } });
     $('qIndexBtn').addEventListener('click', () => openIndex());
+    /* leaves whatever is open: a recitation stops with its report, hiding ends, otherwise the reader closes */
+    $('qExitBtn').addEventListener('click', () => { if (R) { window.hisnStopReciting(); return; } if (H) setHide(false); els.backHomeBtn.click(); });
     $('qdFind').addEventListener('click', () => openIndex(true));
     function placeThumb(p) { thumb.textContent = num(p); thumb.style.insetInlineStart = `${((p - 1) / 603) * 100}%`; thumb.style.transform = `translateX(${((p - 1) / 603) * 100}%)`; }
     function syncNav() {
@@ -8318,7 +8409,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     const sp = document.getElementById('splash');
     if (!sp) return;
     const leave = () => { sp.classList.add('is-out'); setTimeout(() => sp.remove(), 520); };
-    requestAnimationFrame(() => setTimeout(leave, Math.max(0, 1500 - performance.now() + (window.hisnSplashAt || 0))));
+    requestAnimationFrame(() => setTimeout(leave, Math.max(0, 1900 - performance.now() + (window.hisnSplashAt || 0))));
   })();
 </script>
 </body>
