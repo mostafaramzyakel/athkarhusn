@@ -13,7 +13,12 @@ import { setupVapid, sendToRecord } from './_messages.js';
   Add ?dry=1 to see what would be sent without sending anything.
 */
 
-const WINDOW_MINS = 15; // a reminder is still sent if the check runs up to 15 min late
+// A reminder is still sent if the check runs up to this many minutes late
+const WINDOW_MINS = { athkar: 60, prayer: 30, iqama: 15 };
+const IQAMA_TTL_MINS = 15;         // an iqama reminder is useless after this
+const PRAYER_TTL_MAX_MINS = 180;   // an adhan reminder waits for an offline phone at most 3 hours
+const LOCK_SECS = 200;             // shorter than the 5-min cron, so an interrupted send is retried
+const PLACES_AT_ONCE = 12;
 const DEFAULT_LOCATION = { lat: 31.2001, lng: 29.9187, tz: 'Africa/Cairo' };
 const DEFAULT_ATHKAR_DELAYS = { morning: 20, evening: 15 };
 const DEFAULT_IQAMA_DELAYS = { fajr: 20, dhuhr: 15, asr: 15, maghrib: 10, isha: 15 };
@@ -63,13 +68,43 @@ async function getTimings(loc, dateKey) {
   const url = `https://api.aladhan.com/v1/timings/${d}-${mo}-${y}` +
     `?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lng)}` +
     `&timezonestring=${encodeURIComponent(loc.tz)}&method=5`;
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`AlAdhan HTTP ${r.status}`);
-  const t = (await r.json())?.data?.timings;
-  if (!t || !t.Fajr) throw new Error('AlAdhan returned no timings');
-  const timings = { Fajr: t.Fajr, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha };
-  try { await redisCommand(['SET', cacheKey, JSON.stringify(timings), 'EX', '172800']); } catch {}
+  let timings;
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) throw new Error(`AlAdhan HTTP ${r.status}`);
+    const t = (await r.json())?.data?.timings;
+    if (!t || !t.Fajr) throw new Error('AlAdhan returned no timings');
+    timings = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha };
+  } catch (err) {
+    // AlAdhan is down: yesterday's times are within a minute or two, better than sending nothing
+    const old = await redisCommand(['GET', cacheKey.replace(dateKey, shiftDate(dateKey, -1))]).catch(() => null);
+    if (old) return JSON.parse(old);
+    throw err;
+  }
+  try { await redisCommand(['SET', cacheKey, JSON.stringify(timings), 'EX', '259200']); } catch {}
   return timings;
+}
+
+function shiftDate(dateKey, days) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/* How long a reminder may wait for a phone that is offline, in minutes from its own time */
+function keepMins(type, at, adhan, sunrise) {
+  const until = (end, fallback) => (end != null && end > at ? end - at : fallback);
+  if (type === 'morning') return until(adhan.dhuhr, 240);
+  if (type === 'evening') return until(adhan.maghrib, 90);
+  if (type.startsWith('iqama_')) return IQAMA_TTL_MINS;
+  const next = { fajr: sunrise ?? adhan.dhuhr, dhuhr: adhan.asr, asr: adhan.maghrib, maghrib: adhan.isha, isha: null }[type];
+  return Math.min(PRAYER_TTL_MAX_MINS, until(next, PRAYER_TTL_MAX_MINS));
+}
+
+async function forEachLimited(list, limit, fn) {
+  const queue = [...list];
+  await Promise.all(Array.from({ length: Math.min(limit, queue.length) }, async () => {
+    while (queue.length) await fn(queue.shift());
+  }));
 }
 
 function normLocation(loc) {
@@ -103,17 +138,18 @@ export default async function handler(req, res) {
   const counts = { sent: 0, already_sent: 0, failed: 0, pruned: 0, due: 0 };
   const places = [];
 
-  for (const [gk, { loc, items }] of groups) {
+  await forEachLimited(groups, PLACES_AT_ONCE, async ([gk, { loc, items }]) => {
     const { dateKey, nowMins, label } = nowIn(loc.tz);
     let timings;
     try {
       timings = await getTimings(loc, dateKey);
     } catch (err) {
       results.push({ place: gk, error: String(err.message || err) });
-      continue;
+      return;
     }
     places.push({ place: gk, date: dateKey, now: label, timings, subscribers: items.length });
     const adhan = Object.fromEntries(PRAYERS.map(({ id, name }) => [id, toMins(timings[name])]));
+    const sunrise = toMins(timings.Sunrise);
 
     await Promise.all(items.map(async (item) => {
       const ad = item.athkarDelays || {};
@@ -130,20 +166,25 @@ export default async function handler(req, res) {
       for (const { type, at } of due) {
         const target = ((at % 1440) + 1440) % 1440;
         const late = (nowMins - target + 1440) % 1440;
-        if (late >= WINDOW_MINS) continue;
+        const kind = type.startsWith('iqama_') ? 'iqama' : (type === 'morning' || type === 'evening') ? 'athkar' : 'prayer';
+        const left = keepMins(type, at, adhan, sunrise) - late;
+        if (late >= WINDOW_MINS[kind] || left <= 0) continue;
         counts.due += 1;
         const entry = { type, user: item.key.slice(0, 8), place: gk, at: `${Math.floor(target / 60)}:${String(target % 60).padStart(2, '0')}` };
-        if (dry) { results.push({ ...entry, status: 'would_send' }); continue; }
-        const sentKey = `hisn:sent:${type}:${item.key}:${dateKey}`;
-        const ok = await redisCommand(['SET', sentKey, '1', 'EX', '86400', 'NX']).catch(() => null);
+        if (dry) { results.push({ ...entry, status: 'would_send', keep_for_offline_mins: left }); continue; }
+        const dueDate = nowMins < target ? shiftDate(dateKey, -1) : dateKey; // due before midnight, checked after it
+        const sentKey = `hisn:sent:${type}:${item.key}:${dueDate}`;
+        // Short lock first; it becomes a full-day mark only after the send really worked
+        const ok = await redisCommand(['SET', sentKey, 'sending', 'EX', String(LOCK_SECS), 'NX']).catch(() => null);
         if (ok !== 'OK') { counts.already_sent += 1; continue; }
-        const r = await sendToRecord(item, type);
+        const r = await sendToRecord(item, type, left * 60);
+        if (r === 'sent') await redisCommand(['SET', sentKey, '1', 'EX', '86400']).catch(() => {});
         if (r === 'failed') await redisCommand(['DEL', sentKey]).catch(() => {}); // retry on the next check
         counts[r] = (counts[r] || 0) + 1;
         results.push({ ...entry, status: r });
       }
     }));
-  }
+  });
 
   return res.status(200).json({ ok: true, dry, subscribers: subs.length, places, counts, results });
 }

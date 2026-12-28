@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>حصن — سكينة وسكون</title>
+  <title>بُكرةً وأصيلا — أذكار الصباح والمساء</title>
 
   <!-- Home Screen / PWA Meta -->
-  <meta name="application-name" content="حصن">
-  <meta name="apple-mobile-web-app-title" content="حصن">
+  <meta name="application-name" content="بكرة وأصيلا">
+  <meta name="apple-mobile-web-app-title" content="بكرة وأصيلا">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1193,6 +1193,11 @@
     .athkar-time-row .iqama-prayer-name { display: flex; flex-direction: column; line-height: 1.3; }
     .athkar-time-row .iqama-prayer-name small { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
 
+    /* App name in the header: room for tashkeel, and wraps instead of being cut */
+    .brand-text h1 { line-height: 1.45; margin-block: -3px; }
+    html[lang="en"] .brand-text h1 { font-size: 1.02rem; line-height: 1.2; margin-block: 0; white-space: normal; }
+    @media (max-width: 370px) { .brand-text h1 { font-size: 1.08rem; white-space: normal; } .brand { gap: 8px; } }
+
     /* English interface (left to right) */
     html[lang="en"] .back-home-btn svg, html[lang="en"] .go-athkar-cta svg { transform: scaleX(-1); }
 
@@ -1232,42 +1237,11 @@
     <header class="header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <defs>
-              <radialGradient id="hBg" cx="50%" cy="44%" r="68%">
-                <stop offset="0%" stop-color="#3C6050"/>
-                <stop offset="100%" stop-color="#1F342B"/>
-              </radialGradient>
-              <clipPath id="hAbove">
-                <rect x="0" y="0" width="512" height="340"/>
-              </clipPath>
-              <mask id="hMoon">
-                <rect x="0" y="0" width="512" height="512" fill="white"/>
-                <circle cx="260" cy="161" r="46" fill="black"/>
-              </mask>
-            </defs>
-            <rect width="512" height="512" fill="url(#hBg)"/>
-            <circle cx="256" cy="256" r="196" fill="none" stroke="#D4AF62" stroke-opacity="0.47" stroke-width="5"/>
-            <g stroke="#D4AF62" stroke-width="7" stroke-linecap="round">
-              <line x1="192" y1="314" x2="176" y2="308"/>
-              <line x1="207" y1="291" x2="195" y2="279"/>
-              <line x1="230" y1="276" x2="223" y2="259"/>
-              <line x1="256" y1="271" x2="256" y2="252"/>
-              <line x1="282" y1="276" x2="289" y2="259"/>
-              <line x1="305" y1="291" x2="317" y2="279"/>
-              <line x1="320" y1="314" x2="336" y2="308"/>
-            </g>
-            <circle cx="256" cy="340" r="54" fill="#D4AF62" clip-path="url(#hAbove)"/>
-            <line x1="131" y1="340" x2="381" y2="340" stroke="#F7F3EB" stroke-width="8" stroke-linecap="round"/>
-            <line x1="177" y1="365" x2="335" y2="365" stroke="#F7F3EB" stroke-opacity="0.76" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="238" cy="174" r="54" fill="#F7F3EB" mask="url(#hMoon)"/>
-            <polygon fill="#D4AF62" points="313,137 316,152 329,144 320,156 336,160 320,163 329,176 316,168 313,182 310,168 297,176 306,163 291,160 306,156 297,144 310,152"/>
-            <polygon fill="#F7F3EB" points="272,119 275,126 283,129 275,132 272,139 269,132 262,129 269,126"/>
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="brand0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2233"/><stop offset="0.3" stop-color="#1C4A5A"/><stop offset="0.5" stop-color="#6E7F86"/><stop offset="0.62" stop-color="#D9A07A"/><stop offset="0.74" stop-color="#F6C27C"/><stop offset="1" stop-color="#F6C27C"/></linearGradient><radialGradient id="brand1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3CF" stop-opacity="0.95"/><stop offset="0.4" stop-color="#FFDFA0" stop-opacity="0.45"/><stop offset="1" stop-color="#FFCF90" stop-opacity="0"/></radialGradient><linearGradient id="brand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4A41"/><stop offset="1" stop-color="#0F2B26"/></linearGradient><linearGradient id="brand3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#1A473D"/></linearGradient></defs><rect width="512" height="512" fill="url(#brand0)"/><circle cx="256" cy="352" r="170" fill="url(#brand1)"/><circle cx="256" cy="338" r="80" fill="#FFF4D2"/><path d="M0 372 C110 316 190 372 280 366 C370 360 430 318 512 344 V512H0Z" fill="url(#brand3)"/><path d="M0 420 C120 380 200 440 300 424 C390 410 450 392 512 410 V512H0Z" fill="url(#brand2)"/><path d="M290 92 a62 62 0 1 0 46 88 a50 50 0 1 1 -46 -88Z" fill="#FFF4D2"/><circle cx="146" cy="126" r="5" fill="#FFF4D2"/><circle cx="386" cy="104" r="4" fill="#FFF4D2" opacity=".8"/><circle cx="110" cy="206" r="3.5" fill="#FFF4D2" opacity=".7"/></svg>
         </div>
         <div class="brand-text">
-          <h1 data-en="Hisn">حصن</h1>
-          <span data-en="Peace and calm">سكينة وسكون</span>
+          <h1 data-en="Bukratan wa Aseela">بُكرةً وأصيلا</h1>
+          <span data-en="Morning and evening athkar">أذكار الصباح والمساء</span>
         </div>
       </div>
 
@@ -1683,14 +1657,14 @@
 
       <div class="preview-grid">
         <div class="notif-preview">
-          <img src="/icon-192.png" alt="حصن" data-en-alt="Hisn">
+          <img src="/icon-192.png" alt="بُكرةً وأصيلا" data-en-alt="Bukratan wa Aseela">
           <div>
             <strong id="prevMorningTitle">أذكار الصباح</strong>
             <span id="prevMorningBody">ابدأ يومك بالسكينة — دقائق تحفظ بها قلبك ويومك</span>
           </div>
         </div>
         <div class="notif-preview">
-          <img src="/icon-192.png" alt="حصن" data-en-alt="Hisn">
+          <img src="/icon-192.png" alt="بُكرةً وأصيلا" data-en-alt="Bukratan wa Aseela">
           <div>
             <strong id="prevEveningTitle">أذكار المساء</strong>
             <span id="prevEveningBody">اختم يومك بطمأنينة — وقت أذكار المساء</span>
@@ -1838,7 +1812,7 @@
         <button class="icon-btn" id="closeInfoBtn" aria-label="إغلاق" data-en-aria-label="Close">✕</button>
       </div>
       <div class="about-box">
-        <div class="about-title"><strong data-en="Hisn">حصن</strong><span class="about-version" id="appVersionText"></span></div>
+        <div class="about-title"><strong data-en="Bukratan wa Aseela">بُكرةً وأصيلا</strong><span class="about-version" id="appVersionText"></span></div>
         <p data-en="A calm app for morning, evening and daily athkar: mosque, prayer, sleep, waking, home, wudu, adhan, food, travel and distress, with prayer times, sunrise, the Hijri date, a free counter, a daily streak and daily reminders.">تطبيق هادئ لأذكار الصباح والمساء وأذكار اليوم والليلة: المسجد والصلاة والنوم والاستيقاظ والمنزل والوضوء والأذان والطعام والسفر والكرب، مع مواقيت الصلاة والشروق والتاريخ الهجري، والعداد الحر، وسلسلة الأيام، والتنبيهات اليومية.</p>
         <p class="about-src" data-en="Prayer times: AlAdhan (Egyptian General Authority of Survey method). Your data is saved on your device only.">مواقيت الصلاة: AlAdhan (طريقة الهيئة المصرية العامة للمساحة). البيانات محفوظة على جهازك فقط.</p>
       </div>
@@ -1852,7 +1826,7 @@
               <li data-en="Open the link in <b>Safari</b> (installing does not work inside Instagram or WhatsApp).">افتح الرابط في متصفح <b>Safari</b> (التثبيت لا يعمل من داخل إنستجرام أو واتساب).</li>
               <li data-en="Tap the <b>Share</b> button <span class='key-ico'>⬆︎</span> at the bottom of the screen (a square with an arrow).">اضغط زر <b>المشاركة</b> <span class="key-ico">⬆︎</span> أسفل الشاشة (مربع يخرج منه سهم).</li>
               <li data-en="Scroll down and choose <b>Add to Home Screen</b>.">مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
-              <li data-en="Tap <b>Add</b> at the top of the screen, then open Hisn from the Home Screen.">اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «حصن» من الشاشة الرئيسية.</li>
+              <li data-en="Tap <b>Add</b> at the top of the screen, then open the app from the Home Screen.">اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «بكرة وأصيلا» من الشاشة الرئيسية.</li>
               <li data-en="To turn on notifications, open the app from the Home Screen and tap the bell 🔔 (needs iOS 16.4 or later).">لتفعيل الإشعارات: افتح التطبيق من الشاشة الرئيسية ثم اضغط زر التنبيهات 🔔 (يتطلب iOS 16.4 أو أحدث).</li>
             </ol>
           </details>
@@ -1862,7 +1836,7 @@
               <li data-en="Open the link in <b>Chrome</b>.">افتح الرابط في متصفح <b>Chrome</b>.</li>
               <li data-en="Tap the <b>⋮</b> menu at the top right of the screen.">اضغط قائمة <b>⋮</b> أعلى يمين الشاشة.</li>
               <li data-en="Choose <b>Install app</b> or <b>Add to Home screen</b>.">اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
-              <li data-en="Tap <b>Install</b>, and Hisn will appear among your apps.">اضغط <b>«تثبيت»</b>، وسيظهر «حصن» بين تطبيقاتك.</li>
+              <li data-en="Tap <b>Install</b>, and Bukratan wa Aseela will appear among your apps.">اضغط <b>«تثبيت»</b>، وسيظهر «بكرة وأصيلا» بين تطبيقاتك.</li>
             </ol>
           </details>
         </div>
@@ -1873,7 +1847,7 @@
   <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
     <div class="sheet">
       <div class="sheet-head">
-        <h3 id="welcomeHeading" data-en="Add Hisn to your Home Screen">ثبّت «حصن» على شاشتك الرئيسية</h3>
+        <h3 id="welcomeHeading" data-en="Add Bukratan wa Aseela to your Home Screen">ثبّت «بكرة وأصيلا» على شاشتك الرئيسية</h3>
         <button class="icon-btn" id="closeWelcomeBtn" aria-label="إغلاق" data-en-aria-label="Close">✕</button>
       </div>
       <p class="welcome-sub" data-en="It opens full screen like a normal app, works offline, and sends you athkar and prayer reminders.">ليفتح كتطبيق مستقل بملء الشاشة، ويعمل دون اتصال، وتصلك تنبيهات الأذكار والصلاة.</p>
@@ -1886,7 +1860,7 @@
               <li data-en="Open the link in <b>Safari</b> (installing does not work inside Instagram or WhatsApp).">افتح الرابط في متصفح <b>Safari</b> (التثبيت لا يعمل من داخل إنستجرام أو واتساب).</li>
               <li data-en="Tap the <b>Share</b> button <span class='key-ico'>⬆︎</span> at the bottom of the screen (a square with an arrow).">اضغط زر <b>المشاركة</b> <span class="key-ico">⬆︎</span> أسفل الشاشة (مربع يخرج منه سهم).</li>
               <li data-en="Scroll down and choose <b>Add to Home Screen</b>.">مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
-              <li data-en="Tap <b>Add</b> at the top of the screen, then open Hisn from the Home Screen.">اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «حصن» من الشاشة الرئيسية.</li>
+              <li data-en="Tap <b>Add</b> at the top of the screen, then open the app from the Home Screen.">اضغط <b>«إضافة»</b> أعلى الشاشة، ثم افتح «بكرة وأصيلا» من الشاشة الرئيسية.</li>
               <li data-en="To turn on notifications, open the app from the Home Screen and tap the bell 🔔 (needs iOS 16.4 or later).">لتفعيل الإشعارات: افتح التطبيق من الشاشة الرئيسية ثم اضغط زر التنبيهات 🔔 (يتطلب iOS 16.4 أو أحدث).</li>
             </ol>
           </details>
@@ -1896,7 +1870,7 @@
               <li data-en="Open the link in <b>Chrome</b>.">افتح الرابط في متصفح <b>Chrome</b>.</li>
               <li data-en="Tap the <b>⋮</b> menu at the top right of the screen.">اضغط قائمة <b>⋮</b> أعلى يمين الشاشة.</li>
               <li data-en="Choose <b>Install app</b> or <b>Add to Home screen</b>.">اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
-              <li data-en="Tap <b>Install</b>, and Hisn will appear among your apps.">اضغط <b>«تثبيت»</b>، وسيظهر «حصن» بين تطبيقاتك.</li>
+              <li data-en="Tap <b>Install</b>, and Bukratan wa Aseela will appear among your apps.">اضغط <b>«تثبيت»</b>، وسيظهر «بكرة وأصيلا» بين تطبيقاتك.</li>
             </ol>
           </details>
         </div>
@@ -2483,7 +2457,7 @@
       const root = document.documentElement;
       root.lang = isEn() ? 'en' : 'ar';
       root.dir = isEn() ? 'ltr' : 'rtl';
-      document.title = L('حصن — سكينة وسكون', 'Hisn — Peace and calm');
+      document.title = L('بُكرةً وأصيلا — أذكار الصباح والمساء', 'Bukratan wa Aseela — Morning and evening athkar');
       document.querySelectorAll('[data-en]').forEach((el) => {
         if (el.arHtml === undefined) el.arHtml = el.innerHTML;
         el.innerHTML = isEn() ? el.dataset.en : el.arHtml;
@@ -3587,7 +3561,7 @@
 
       if (isIos() && !isStandalone()) {
         box.classList.add('warn');
-        box.textContent = L('على iPhone: لتفعيل إشعارات التطبيق، اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»، وافتح تطبيق «حصن» من الشاشة الرئيسية.', 'On iPhone: to turn on notifications, tap Share in Safari, choose Add to Home Screen, then open Hisn from the Home Screen.');
+        box.textContent = L('على iPhone: لتفعيل إشعارات التطبيق، اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»، وافتح تطبيق «بكرة وأصيلا» من الشاشة الرئيسية.', 'On iPhone: to turn on notifications, tap Share in Safari, choose Add to Home Screen, then open the app from the Home Screen.');
         els.enablePushBtn.disabled = true; els.testNotifBtn.disabled = true;
         els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
         return;
@@ -3616,7 +3590,7 @@
         els.disablePushBtn.classList.remove('hidden'); els.notifDot.classList.add('active');
       } else if (Notification.permission === 'denied') {
         box.classList.add('warn');
-        box.textContent = L('تم رفض إذن الإشعارات من إعدادات الجهاز. افتح إعدادات الهاتف ← الإشعارات ← حصن، وفعّل السماح بالإشعارات.', 'Notifications are blocked in your device settings. Open phone Settings → Notifications → Hisn and allow notifications.');
+        box.textContent = L('تم رفض إذن الإشعارات من إعدادات الجهاز. افتح إعدادات الهاتف ← الإشعارات ← بكرة وأصيلا، وفعّل السماح بالإشعارات.', 'Notifications are blocked in your device settings. Open phone Settings → Notifications → Bukratan wa Aseela and allow notifications.');
         els.enablePushBtn.disabled = true; els.testNotifBtn.disabled = true;
         els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
       } else if (!serverConfig || !serverConfig.pushConfigured) {
@@ -3631,6 +3605,18 @@
         els.enablePushBtn.disabled = false; els.testNotifBtn.disabled = false;
         els.disablePushBtn.classList.add('hidden'); els.notifDot.classList.remove('active');
       }
+    }
+
+    const PUSH_WANTED_KEY = 'hisn_push_wanted_v1';
+    function setPushWanted(on) { try { if (on) localStorage.setItem(PUSH_WANTED_KEY, '1'); else localStorage.removeItem(PUSH_WANTED_KEY); } catch {} }
+    function isPushWanted() { try { return localStorage.getItem(PUSH_WANTED_KEY) === '1'; } catch { return false; } }
+
+    /* Same place as the prayer card: chosen city, then GPS, then the default */
+    function getPushLocation() {
+      const c = getActiveCoords();
+      const tz = (c.isCity && 'Africa/Cairo') || (state.location && state.location.tz) || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
+      const hasGps = Boolean(state.location && state.location.lat != null && !state.location.isDefault);
+      return { lat: c.lat, lng: c.lng, tz, isDefault: !c.isCity && !hasGps };
     }
 
     async function enablePush(successToast = L('تم تفعيل إشعارات الصباح والمساء.', 'Morning and evening notifications are on.')) {
@@ -3649,7 +3635,8 @@
         if (!sub) {
           sub = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(serverConfig.vapidPublicKey) });
         }
-        const location = state.location || await getUserLocation(false);
+        if (!state.location && !getActiveCoords().isCity) await getUserLocation(false);
+        const location = getPushLocation();
         const saveRes = await fetch('/api/subscribe', {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -3664,6 +3651,7 @@
 });
 if (!saveRes.ok) { const err = await saveRes.json().catch(() => ({})); throw new Error(err.error || L('فشل حفظ الاشتراك', 'Could not save the subscription')); }
 currentSub = sub;
+setPushWanted(true);
 showToast(typeof successToast === 'string' ? successToast : L('تم تفعيل إشعارات الصباح والمساء.', 'Morning and evening notifications are on.'));
 await refreshPushStatus();
       } catch (err) {
@@ -3680,7 +3668,7 @@ await refreshPushStatus();
           await fetch('/api/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
           await sub.unsubscribe();
         }
-        currentSub = null; showToast(L('تم إيقاف الإشعارات.', 'Notifications are off.')); await refreshPushStatus();
+        currentSub = null; setPushWanted(false); showToast(L('تم إيقاف الإشعارات.', 'Notifications are off.')); await refreshPushStatus();
       } catch { showToast(L('حدث خطأ أثناء إيقاف الإشعارات.', 'Something went wrong while turning off notifications.')); }
     }
 
@@ -3781,7 +3769,6 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
 
       });
     }
-    els.enablePushBtn.addEventListener('click', enablePush);
     els.disablePushBtn.addEventListener('click', disablePush);
     els.testNotifBtn.addEventListener('click', sendLocalTestNotif);
     els.enablePushBtn.addEventListener('click', () => {
@@ -3958,7 +3945,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const _origGetActiveCoords = getActiveCoords;
     getActiveCoords = function () {
       const picked = CITY_COORDS[extrasPrefs.city];
-      if (picked) return picked;
+      if (picked) return { lat: picked.lat, lng: picked.lng, label: picked.label, isCity: true };
       return _origGetActiveCoords();
     };
   }
@@ -4372,6 +4359,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       writeJson(EXTRAS_KEY, extrasPrefs);
       if (typeof lastStripKey !== 'undefined') lastStripKey = '';
       if (typeof refreshPrayerCard === 'function') refreshPrayerCard(true);
+      if (currentSub) enablePush(L('تم حفظ موقعك لمواقيت الصلاة.', 'Your location for prayer times is saved.'));
     });
   }
 
@@ -5005,9 +4993,23 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   // Keep the server copy of this device's settings fresh (once a day, silently)
   async function silentSubscriptionSync() {
     try {
+      if (currentSub) setPushWanted(true);
+      let restored = false;
+      if (isPushWanted() && 'Notification' in window && Notification.permission === 'granted' && 'serviceWorker' in navigator) {
+        // the phone or browser can drop a subscription without telling the app
+        const reg = await navigator.serviceWorker.ready;
+        currentSub = await reg.pushManager.getSubscription();
+        if (!currentSub) {
+          const cfg = await fetch('/api/config', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+          if (!cfg || !cfg.vapidPublicKey) return;
+          currentSub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(cfg.vapidPublicKey) });
+          els.notifDot.classList.add('active');
+          restored = true;
+        }
+      }
       if (!currentSub) return;
       const today = getDateKey();
-      if (localStorage.getItem('hisn_sub_sync_v1') === today) return;
+      if (!restored && localStorage.getItem('hisn_sub_sync_v2') === `${today}|${currentSub.endpoint}`) return;
       const r = await fetch('/api/subscribe', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -5017,10 +5019,10 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
           iqamaNotifs: Boolean(state.iqamaNotifs),
           iqamaDelays: sanitizeIqamaDelays(state.iqamaDelays),
           athkarDelays: sanitizeAthkarDelays(state.athkarDelays),
-          location: state.location || { lat: 31.2001, lng: 29.9187, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo', isDefault: true }
+          location: getPushLocation()
         })
       });
-      if (r.ok) localStorage.setItem('hisn_sub_sync_v1', today);
+      if (r.ok) localStorage.setItem('hisn_sub_sync_v2', `${today}|${currentSub.endpoint}`);
     } catch {}
   }
   window.addEventListener('load', () => setTimeout(silentSubscriptionSync, 4000));

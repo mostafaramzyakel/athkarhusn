@@ -1,4 +1,4 @@
-import { isRedisConfigured, parseBody, saveSubscription } from './_redis.js';
+import { deleteSubscriptionByEndpoint, isRedisConfigured, loadSubscriptionByEndpoint, parseBody, saveSubscription } from './_redis.js';
 
 const DEFAULT_LOCATION = {
   lat: 31.2001,
@@ -95,7 +95,14 @@ export default async function handler(req, res) {
     });
   }
 
-  const body = parseBody(req);
+  let body = parseBody(req);
+  // The browser swapped the subscription by itself: keep the user's saved settings
+  const replaces = typeof body.replaces === 'string' && body.replaces !== body.subscription?.endpoint ? body.replaces : null;
+  if (replaces) {
+    const old = await loadSubscriptionByEndpoint(replaces).catch(() => null);
+    if (!old) return res.status(404).json({ error: 'Unknown previous subscription.' });
+    body = { ...old, subscription: body.subscription };
+  }
   const subscription = body.subscription || (body.endpoint ? body : null);
   const lang = body.lang === 'en' ? 'en' : 'ar';
   const prayerNotifs = Boolean(body.prayerNotifs);
@@ -126,6 +133,7 @@ export default async function handler(req, res) {
       location,
       updatedAt: new Date().toISOString()
     });
+    if (replaces) await deleteSubscriptionByEndpoint(replaces).catch(() => {});
     return res.status(201).json({
       ok: true,
       lang,

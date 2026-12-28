@@ -1,8 +1,8 @@
-# حصن (سكينة وسكون) — Vercel Ready PWA
+# بُكرةً وأصيلا — Vercel Ready PWA
 
 Ready-to-deploy Athkar Progressive Web App configured with:
-- **Home Screen Name:** `حصن` (`apple-mobile-web-app-title` + `manifest.json` `short_name`)
-- **Full Name:** `سكينة وسكون`
+- **Home Screen Name:** `بكرة وأصيلا` (`apple-mobile-web-app-title` + `manifest.json` `short_name`)
+- **Full Name:** `بُكرةً وأصيلا — أذكار الصباح والمساء`
 - **Icons:** Custom geometric crescent, rising-sun & star emblem (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `icon.svg`)
 - **Adhkar:** 29 authentic entries split into **Morning (الصباح)**, **Evening (المساء)**, and **All (الكل)** tabs, plus a general-purpose **Counter (عداد)** tab (`/?mode=counter`) with editable names, optional targets (`33` / `99` / `100` / custom / open), `−1` undo, safe two-tap reset, and multiple saved counters persisted across days with page-by-page navigation, counter ring, auto-advance, local daily progress saving, reset option, and optional English transliteration/translation toggle
 - **Scheduled Web Push Notifications:** Complete Vercel serverless backend (`api/config.js`, `api/subscribe.js`, `api/unsubscribe.js`, `api/send-athkar.js`) using `web-push` + Upstash Redis REST API
@@ -17,6 +17,7 @@ Ready-to-deploy Athkar Progressive Web App configured with:
 ├── package.json
 ├── .env.example
 ├── icon.svg
+├── badge.png
 ├── icon-192.png
 ├── icon-512.png
 ├── apple-touch-icon.png
@@ -53,8 +54,8 @@ Ready-to-deploy Athkar Progressive Web App configured with:
 
 1. Delete the old Home Screen icon (iOS caches the label from when it was installed).
 2. Open `https://athkarhusn.vercel.app/` in **Safari**.
-3. Tap **Share → Add to Home Screen** — it will appear as **حصن**.
-4. Open **حصن** from the Home Screen, tap the **bell icon**, and tap **تفعيل إشعارات الصباح والمساء**.
+3. Tap **Share → Add to Home Screen** — it will appear as **بكرة وأصيلا**.
+4. Open **بكرة وأصيلا** from the Home Screen, tap the **bell icon**, and tap **تفعيل إشعارات الصباح والمساء**.
 
 ## Schedule Notifications (one cron job)
 

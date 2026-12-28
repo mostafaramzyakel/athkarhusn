@@ -232,13 +232,23 @@ export function setupVapid() {
   return true;
 }
 
+const DEFAULT_TTL_SECS = 3600;
+const isTemporary = (code) => !code || code === 429 || code >= 500; // network problem or busy push service
+
 /* Sends one notification type to one stored subscription record.
+   ttlSecs: how long Google/Apple keep it for a phone that is offline; it arrives when the phone reconnects.
    Returns 'sent' | 'pruned' | 'failed'. */
-export async function sendToRecord(item, type) {
+export async function sendToRecord(item, type, ttlSecs = DEFAULT_TTL_SECS) {
   const lang = item.lang === 'en' ? 'en' : 'ar';
   const payload = JSON.stringify(MESSAGES[type][lang]);
+  const options = { TTL: Math.max(60, Math.round(ttlSecs)), urgency: 'high', topic: type, timeout: 6000 };
   try {
-    await webpush.sendNotification(item.subscription, payload, { TTL: 3600, urgency: 'high' });
+    try {
+      await webpush.sendNotification(item.subscription, payload, options);
+    } catch (err) {
+      if (!isTemporary(err?.statusCode)) throw err;
+      await webpush.sendNotification(item.subscription, payload, options); // one quick retry
+    }
     return 'sent';
   } catch (err) {
     const code = err?.statusCode;

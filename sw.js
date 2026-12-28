@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hisn-athkar-v2';
+const CACHE_NAME = 'hisn-athkar-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,7 +6,8 @@ const STATIC_ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
-  '/icon.svg'
+  '/icon.svg',
+  '/badge.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -80,11 +81,11 @@ self.addEventListener('push', (event) => {
     }
   }
 
-  const title = data.title || 'حصن';
+  const title = data.title || 'بكرة وأصيلا';
   const options = {
     body: data.body || 'وقت الأذكار — دقائق من السكينة والطمأنينة',
     icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    badge: '/badge.png',
     tag: data.tag || 'athkar-reminder',
     renotify: true,
     dir: data.dir || 'rtl',
@@ -93,6 +94,25 @@ self.addEventListener('push', (event) => {
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
+});
+
+/* The browser sometimes replaces a subscription on its own; tell the server so reminders keep coming */
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil((async () => {
+    const oldEndpoint = event.oldSubscription?.endpoint;
+    let sub = event.newSubscription || await self.registration.pushManager.getSubscription();
+    if (!sub) {
+      const key = event.oldSubscription?.options?.applicationServerKey;
+      if (!key) return; // the app itself re-subscribes the next time it is opened
+      sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    }
+    if (!oldEndpoint || sub.endpoint === oldEndpoint) return;
+    await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub, replaces: oldEndpoint })
+    });
+  })().catch(() => {}));
 });
 
 self.addEventListener('notificationclick', (event) => {

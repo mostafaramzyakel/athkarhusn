@@ -47,6 +47,11 @@ export async function saveSubscription(endpoint, record) {
   return key;
 }
 
+export async function loadSubscriptionByEndpoint(endpoint) {
+  const raw = await redisCommand(['HGET', SUBS_HASH_KEY, hashEndpoint(endpoint)]);
+  try { return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+
 export async function deleteSubscriptionByEndpoint(endpoint) {
   const key = hashEndpoint(endpoint);
   await redisCommand(['HDEL', SUBS_HASH_KEY, key]);
