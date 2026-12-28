@@ -5,6 +5,7 @@
   "type": "module",
   "description": "حصن (سكينة وسكون) - Morning & Evening Athkar PWA with Web Push notifications on Vercel",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "web-push": "^3.6.7"
   },
   "engines": {
