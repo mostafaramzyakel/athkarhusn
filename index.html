@@ -19,10 +19,10 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 
-  <!-- Fonts: Amiri (Arabic Quranic/Dhikr) & Tajawal (UI) -->
+  <!-- Fonts: Amiri for the athkar; the rest is the phone's own font on Apple devices and Vazirmatn (in /quran/) elsewhere -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Apply saved theme & font scale before paint -->
   <script>
@@ -262,7 +262,7 @@
   background-color: var(--cream);
 }
       color: var(--ink);
-      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: var(--ui);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -482,7 +482,7 @@
       color: #F7F3EB; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
-    .done-screen h2 { margin: 0; font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--sage-dark); }
+    .done-screen h2 { margin: 0; font-family: var(--ui); font-size: 1.9rem; color: var(--sage-dark); }
     .done-screen p { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.7; max-width: 380px; }
     .done-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 
@@ -991,7 +991,7 @@
     .now-chip.gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold-text); }
     .now-chip.gold b { color: var(--gold-text); }
     .now-ayah { font-family: 'Amiri', Georgia, serif; font-size: calc(1.05rem * var(--dhikr-scale)); line-height: 1.9; color: var(--ink); text-align: center; background: var(--virtue-bg); border-radius: 12px; padding: 8px 12px; }
-    .now-ayah small { display: block; font-family: 'Tajawal', sans-serif; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+    .now-ayah small { display: block; font-family: var(--ui); font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
 
     /* Zoom lock */
     html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -1377,6 +1377,10 @@
     .cat-group { scroll-margin-top: calc(env(safe-area-inset-top) + 70px); }
 
     /* ===== Quran ===== */
+    :root { --ui: 'Vazirmatn', system-ui, 'Segoe UI', sans-serif; }
+    @supports (font: -apple-system-body) { :root { --ui: -apple-system, 'Vazirmatn', sans-serif; } }
+    @font-face { font-family: 'Vazirmatn'; src: url('/quran/vazirmatn-ar-v1.woff2') format('woff2'); font-weight: 100 900; font-display: swap; size-adjust: 96%; ascent-override: 98%; descent-override: 40%; line-gap-override: 0%; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/quran/vazirmatn-en-v1.woff2') format('woff2'); font-weight: 100 900; font-display: swap; size-adjust: 96%; ascent-override: 98%; descent-override: 40%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF; }
     @font-face { font-family: 'Amiri Quran'; src: url('/quran/amiri-quran.woff2') format('woff2'); font-display: swap; }
     .home-tabs { grid-template-columns: repeat(5, 1fr); max-width: 500px; gap: 2px; }
     @media (max-width: 370px) { .home-tab { font-size: 0.66rem; } }
@@ -1397,7 +1401,7 @@
     .q-load { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
     .q-load .btn { margin-top: 12px; }
 
-    .reading-quran .sub-header .reader-title .active-cat-title { font-family: 'Amiri', Georgia, serif; font-size: 1.2rem; }
+    .reading-quran .sub-header .reader-title .active-cat-title { font-family: var(--ui); font-size: 1.08rem; }
     .reading-quran .aa-row:last-child { display: none; }
     .reading-quran .counter-hint { display: none; }
     .quran-card { padding: 18px 16px 22px; display: block; }
@@ -1455,7 +1459,7 @@
     .m-track::-webkit-scrollbar { display: none; }
     .m-slide.is-loading::before { content: ''; position: absolute; inset: 38% 0 auto; margin: auto; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--gold); animation: mSpin 0.9s linear infinite; }
     @keyframes mSpin { to { transform: rotate(360deg); } }
-    .m-miss { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--paper); font-family: 'Tajawal', system-ui, sans-serif; }
+    .m-miss { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--paper); font-family: var(--ui); }
     .m-miss p { margin: 0 0 6px; color: var(--ink); line-height: 1.8; max-width: 280px; }
     .m-miss .btn { width: auto; min-width: 200px; }
     .mw { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s ease; }
@@ -1499,11 +1503,10 @@
     .mw.playing { background: rgba(47, 130, 96, 0.2); }
     .qa.playing { background: var(--sage-tint); box-shadow: 0 0 0 3px var(--sage-tint); }
     .mw.hid { background: linear-gradient(var(--ring-track), var(--ring-track)) center 62% / calc(100% - 5px) 34% no-repeat var(--paper) !important; box-shadow: 0 0 0 1.2px var(--paper) !important; }
-    .q-name { margin: 0 0 4px; text-align: center; font-family: 'Amiri', Georgia, serif; font-size: 1.5rem; color: var(--sage-dark); }
-    .q-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-family: 'Tajawal', system-ui, sans-serif; }
+    .q-name { margin: 0 0 4px; text-align: center; font-family: var(--ui); font-size: 1.5rem; color: var(--sage-dark); }
+    .q-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-family: var(--ui); }
     .q-ends .btn:only-child { grid-column: 1 / -1; }
 
-    .quran-dock { grid-template-columns: 1fr 1fr auto 1fr 1fr; gap: 4px 2px; padding: 7px 8px max(8px, env(safe-area-inset-bottom)); }
     .qd-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 54px; padding: 4px 2px; border: none; border-radius: 14px; background: transparent; color: var(--sage-dark); font-family: inherit; font-size: 0.74rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; }
     .qd-btn:active { background: var(--sage-tint); }
     .qd-btn:disabled { opacity: 0.4; }
@@ -1555,7 +1558,7 @@
     .ayah-acts button:active { background: var(--sage-tint); }
     .tafsir-sheet { height: 86dvh; padding-bottom: 0; overflow: hidden; gap: 0; }
     .tafsir-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; margin: 0 -18px; padding: 6px 18px 18px; }
-    .tafsir-body h4 { margin: 14px 0 4px; text-align: center; font-family: 'Amiri', Georgia, serif; font-size: 1.2rem; color: var(--gold-text); }
+    .tafsir-body h4 { margin: 14px 0 4px; text-align: center; font-family: var(--ui); font-size: 1.2rem; color: var(--gold-text); }
     .t-item { padding: 12px 0 14px; border-bottom: 1px solid var(--border); }
     .t-item:last-child { border-bottom: none; }
     .t-item .t-ayah { text-align: start; }
@@ -1625,12 +1628,12 @@
     .bars-off .quran-dock { transform: translate(-50%, 105%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform 0.22s ease, opacity 0.18s ease, visibility 0s 0.22s; }
     body.reading-quran.bars-off .audio-player { bottom: max(6px, env(safe-area-inset-bottom)); }
     body.reading-quran.bars-off .toast { bottom: calc(28px + env(safe-area-inset-bottom)) !important; }
-    .quran-dock[data-n="3"] { grid-template-columns: 1fr 1fr auto 1fr; }
-    .quran-dock[data-n="2"] { grid-template-columns: 1fr auto 1fr; }
-    .quran-dock[data-n="1"] { grid-template-columns: 1fr auto; }
-    .quran-dock[data-n="0"] { grid-template-columns: auto; justify-content: center; }
-    .quran-dock[data-n="2"] #qb1 { order: -1; } .quran-dock[data-n="2"] #qb2 { order: 1; }
-    .is-reciting.quran-dock { grid-template-columns: 1fr 1fr auto 1fr 1fr !important; }
+    .qd-tools[data-n="3"] { grid-template-columns: 1fr 1fr auto 1fr; }
+    .qd-tools[data-n="2"] { grid-template-columns: 1fr auto 1fr; }
+    .qd-tools[data-n="1"] { grid-template-columns: 1fr auto; }
+    .qd-tools[data-n="0"] { grid-template-columns: auto; justify-content: center; }
+    .qd-tools[data-n="2"] #qb1 { order: -1; } .qd-tools[data-n="2"] #qb2 { order: 1; }
+    .is-reciting.quran-dock .qd-tools { grid-template-columns: 1fr 1fr auto 1fr 1fr !important; }
     .mw.pressing, .qa.pressing { background: rgba(201, 154, 46, 0.32) !important; }
     .is-mushaf, .quran-card .qa { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .is-held .mw.cur { background: rgba(200, 50, 25, 0.2) !important; box-shadow: 0 0 0 2px #C23A20 !important; animation: qHeld 0.9s ease infinite alternate; }
@@ -1638,6 +1641,90 @@
     @keyframes qHeld { to { box-shadow: 0 0 0 4px rgba(194, 58, 32, 0.45); } }
     .quran-status small { display: block; margin-top: 3px; font-size: 0.74rem; opacity: 0.9; text-decoration: underline; }
     .quran-status.can-tap { cursor: pointer; }
+
+    /* ===== Full-screen lines ===== */
+    .quran-card.is-mushaf[data-paper="warm"] { --paper: #FFFBF6; }
+    .is-mushaf[data-paper="white"] { --paper: #fff; }
+    .is-mushaf[data-paper="warm"] .m-stage img { mix-blend-mode: multiply; }
+    .m-view.is-wide { height: auto; overflow: visible; margin: auto; }
+    .is-wide .m-stage { position: relative; }
+    .m-stage > canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+    .ml { position: relative; height: var(--p); direction: ltr; }
+    .ml canvas { position: absolute; left: 0; width: 100%; pointer-events: none; }
+    .ml .mw { top: 0; height: 100%; }
+    .ml-top, .ml-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 29px; direction: rtl; font-size: 0.8rem; color: #8A6B45; font-family: var(--ui); }
+    .ml-top { grid-template-columns: auto 1fr; gap: 14px; }
+    .ml-top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ml-top span:last-child { text-align: end; }
+    .ml-foot { font-family: var(--ui); font-size: 0.72rem; }
+    .ml-foot b { min-width: 48px; padding: 1px 12px; border: 1px solid currentColor; border-radius: 99px; font-size: 0.8rem; line-height: 1.5; text-align: center; }
+    .is-mushaf:is([data-paper="dark"], [data-paper="black"]) :is(.ml-top, .ml-foot) { color: #C2A06A; }
+
+    /* ===== Floating buttons over the page ===== */
+    .reading-quran { --glass: color-mix(in srgb, var(--card) 93%, transparent); --float: 0 4px 18px rgba(30, 24, 14, 0.13), 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent); }
+    .reading-quran .sub-header, .reading-quran:not(.page-view) .sub-header { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 12px; direction: rtl; background: none; border: none; box-shadow: none; padding-inline: 14px; }
+    .reading-quran:not(.page-view) .sub-header { padding: 4px 0; border-radius: 0; }
+    .reading-quran .sub-header.hidden { display: none; }
+    .page-view .sub-header { padding: calc(env(safe-area-inset-top) + 10px) 14px 8px; pointer-events: none; }
+    .page-view:not(.bars-off):not(.head-off) .sub-header > * { pointer-events: auto; }
+    .reading-quran .sub-header > * { grid-row: 1; }
+    .reading-quran #qIndexBtn, .reading-quran #qViewBtn { width: 52px; height: 52px; border: none; border-radius: 50%; background: var(--glass); box-shadow: var(--float); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .reading-quran #qIndexBtn { grid-column: 1; } .reading-quran #qViewBtn { grid-column: 3; }
+    .reading-quran .reader-title { grid-column: 2; min-height: 52px; justify-content: center; padding: 4px 46px; border-radius: 26px; background: var(--glass); box-shadow: var(--float); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    [dir="ltr"].reading-quran .reader-title, [dir="ltr"] .reading-quran .reader-title { direction: ltr; }
+    .reading-quran .reader-title .active-cat-title::after { display: none; }
+    .reading-quran .sub-header .back-home-btn, .reading-quran #qMarkBtn { grid-column: 2; z-index: 1; align-self: center; width: 44px; height: 48px; border: none; background: none; box-shadow: none; color: var(--ink); }
+    .reading-quran .sub-header .back-home-btn { justify-self: right; } .reading-quran #qMarkBtn { justify-self: left; }
+    html[lang="en"] .reading-quran .sub-header .back-home-btn { justify-self: left; } html[lang="en"] .reading-quran #qMarkBtn { justify-self: right; }
+    .q-busy.reading-quran .sub-header { grid-template-columns: minmax(0, 1fr); } .q-busy.reading-quran :is(#qIndexBtn, #qViewBtn, #qMarkBtn) { display: none !important; } .q-busy.reading-quran .sub-header > * { grid-column: 1 !important; }
+    .quran-dock { display: flex; flex-direction: column; align-items: stretch; gap: 9px; padding: 6px 14px max(14px, env(safe-area-inset-bottom)); background: none; border: none; border-radius: 0; box-shadow: none; pointer-events: none; }
+    .quran-dock.hidden { display: none; }
+    .quran-dock > * { pointer-events: auto; }
+    .qd-tools, .qd-play, .qd-slide, .qd-round { background: var(--glass); box-shadow: var(--float); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .qd-tools { display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 30px; }
+    .qd-tools .q-strip { padding: 5px 4px 3px; }
+    .qd-btn { min-height: 48px; gap: 2px; color: var(--ink); font-weight: 500; }
+    .quran-dock .quran-mic { width: 58px; height: 58px; margin: -10px 5px -4px; box-shadow: 0 0 0 4px var(--card), 0 5px 16px rgba(30, 24, 14, 0.2); }
+    .qd-tools:has(.q-strip:not(.hidden)) .quran-mic { margin-top: 0; }
+    .qd-play { display: flex; align-items: center; height: 50px; border-radius: 25px; }
+    .qd-play.hidden, .qd-nav.hidden, .has-player .qd-play { display: none; }
+    .qd-qari { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 6px; padding: 0 20px; border: none; background: none; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 700; text-align: start; cursor: pointer; }
+    .qd-qari span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .qd-qari svg { opacity: 0.55; flex: none; }
+    .qd-go { width: 64px; height: 100%; border: none; background: none; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    [dir="rtl"] .qd-go svg { transform: none; }
+    .qd-nav { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 10px; direction: rtl; }
+    .qd-round { width: 52px; height: 52px; border: none; border-radius: 50%; color: var(--ink); font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+    .qd-round span { font-size: 0.72rem; font-weight: 700; line-height: 1; } .qd-round span:empty { display: none; }
+    .qd-round:disabled { color: color-mix(in srgb, var(--ink) 35%, transparent); }
+    .qd-slide { position: relative; height: 52px; border-radius: 26px; }
+    .qd-rail { position: absolute; inset: 15px 16px; border-radius: 11px; background: color-mix(in srgb, var(--gold) 24%, var(--card)); }
+    .qd-rail b { position: absolute; top: -1px; width: 52px; margin-inline-start: 0; height: 24px; border-radius: 12px; background: var(--ink); color: var(--card); font-size: 0.86rem; line-height: 25px; text-align: center; }
+    .qd-slide input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 12px; box-sizing: border-box; opacity: 0; cursor: pointer; touch-action: none; }
+    .qd-slide:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+    body.reading-quran .audio-player { width: calc(100% - 28px); max-width: 612px; border: none; border-radius: 28px; background: var(--glass); box-shadow: var(--float); }
+    .index-sheet { height: 90dvh; overflow: hidden; gap: 10px; padding-bottom: 0; }
+    .index-search { flex: none; width: 100%; box-sizing: border-box; height: 46px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 23px; background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 16px; }
+    #indexPane { position: relative; flex: 1; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 0 8px 20px; }
+    #indexPane > * { flex-shrink: 0; }
+    #indexPane .q-seg { position: sticky; top: 0; z-index: 3; }
+    .q-item.is-here { background: var(--gold-tint); }
+    .vibe-row { flex-wrap: wrap; } .vibe-row > div:first-child { flex-basis: 100%; }
+    .vibe-pick { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .vibe-pick button { min-height: 40px; border: 1px solid var(--border-strong); border-radius: 12px; background: transparent; color: var(--sage-dark); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .vibe-pick [aria-pressed="true"] { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); }
+    .is-wide { z-index: 0; }
+    .ml canvas { z-index: calc(40 - 2 * var(--i)); }
+    .ml .mw.hid, .is-reciting .ml .mw.out, .hide-words .ml .mw.in:not(.ok):not(.err):not(.owed):not(.hint) { z-index: calc(41 - 2 * var(--i)); }
+    /* a hidden word also hides the pause signs above it, but never the line above */
+    .ml .mw.hid, .hide-words .ml .mw.in:not(.ok):not(.err):not(.owed):not(.hint) { top: -24%; height: 132%; background-position: center 63% !important; background-size: calc(100% - 5px) 26% !important; }
+    @media (max-width: 350px) { .page-view #qMarkBtn { display: none !important; } html[lang="en"] .reading-quran .reader-title { padding-inline: 40px 12px; } }
+    .ml-foot span, .ml-top span { unicode-bidi: plaintext; }
+    html[lang="en"] .reading-quran .sub-header .reader-title .active-cat-title { font-family: inherit; font-size: 1rem; }
+    html[lang="en"] .reading-quran .reader-title { padding-inline: 40px; }
+    .ml-top, .ml-foot { position: relative; z-index: 60; }
+    .page-view.reader-audio #apSub { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding-block: 3px; margin-block: -3px; }
+    .reading-quran :is(.sub-header, .quran-dock, .audio-player) * { touch-action: manipulation; }
+    .reading-quran .qd-slide input { touch-action: none; }
 
     /* ===== Reading options ===== */
     #viewOverlay .sheet { gap: 0; }
@@ -1671,7 +1758,7 @@
     .qibla-svg { display: block; width: 100%; height: auto; overflow: visible; }
     .q-face { fill: var(--surface-soft); stroke: var(--border-strong); stroke-width: 1.5; }
     .q-ticks path { stroke: var(--muted); stroke-width: 1.6; opacity: 0.55; }
-    .q-letters text { font-family: 'Tajawal', system-ui, sans-serif; font-size: 17px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+    .q-letters text { font-family: var(--ui); font-size: 17px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
     .q-letters .q-n { fill: #B23A25; }
     [data-theme="dark"] .q-letters .q-n, [data-theme="amoled"] .q-letters .q-n { fill: #FF9C88; }
     .q-line { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; }
@@ -1804,6 +1891,7 @@
     </header>
 
     <div class="sub-header hidden" id="subHeader">
+      <button type="button" class="icon-btn q-only" id="qIndexBtn" aria-label="الفهرس" data-en-aria-label="Index"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6H3M8.5 12H3M8.5 18H3" transform="translate(0 0)"/><path d="M8.5 6H15M8.5 12H15M8.5 18H15"/><path d="M20 6h.01M20 12h.01M20 18h.01" stroke-width="3"/></svg></button>
       <button type="button" class="icon-btn back-home-btn" id="backHomeBtn" aria-label="رجوع" data-en-aria-label="Back" title="رجوع" data-en-title="Back">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
@@ -1815,7 +1903,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
       <button type="button" class="icon-btn q-only" id="qMarkBtn" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-      <button type="button" class="icon-btn q-only" id="qViewBtn" aria-label="طريقة العرض" data-en-aria-label="Page view"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      <button type="button" class="icon-btn q-only" id="qViewBtn" aria-label="خيارات القراءة" data-en-aria-label="Reading options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.1 2.7 2.4 1 2.7-1.1 1.6 2.7-1.5 2.4v1l1.5 2.4-1.6 2.7-2.7-1.1-2.4 1L12 21.2l-1.1-2.7-2.4-1-2.7 1.1-1.6-2.7 1.5-2.4v-1L4.2 8.1l1.6-2.7 2.7 1.1 2.4-1z"/></svg></button>
       <button type="button" class="icon-btn aa-btn" id="aaBtn" aria-haspopup="true" aria-expanded="false" aria-controls="aaPanel" aria-label="الخط والترجمة" data-en-aria-label="Text and translation" title="الخط والترجمة" data-en-title="Text and translation">Aa</button>
       <button type="button" class="dp-backdrop aa-backdrop" id="aaBackdrop" tabindex="-1" aria-hidden="true"></button>
       <div class="aa-panel" id="aaPanel">
@@ -2033,12 +2121,20 @@
     <div id="qSafe" aria-hidden="true"></div>
     <div class="quran-status hidden" id="quranStatus" role="status" aria-live="polite"></div>
     <footer class="nav-bar quran-dock hidden" id="quranDock">
+      <div class="qd-tools" id="qdTools">
       <div class="q-strip hidden" id="quranStrip"><button type="button" data-hide="all" data-en="Whole page">الصفحة كلها</button><button type="button" data-hide="first" data-en="Keep first words">اترك أول الآية</button><button type="button" data-hide="half" data-en="Every other word">كلمة وكلمة</button></div>
       <button class="qd-btn" id="qb1" type="button"></button>
       <button class="qd-btn" id="qb2" type="button"></button>
       <button class="quran-mic" id="quranMicBtn" type="button"><span class="qm-level" aria-hidden="true"></span><span class="qm-ico" id="quranMicIco"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span class="qm-label" id="quranMicLabel"></span></button>
       <button class="qd-btn" id="qb3" type="button"></button>
       <button class="qd-btn" id="qb4" type="button"></button>
+          </div>
+      <div class="qd-play" id="qdPlay"><button type="button" class="qd-qari" id="qdQari"><span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="qd-go" id="qdGo" aria-label="استمع من هذه الصفحة" data-en-aria-label="Listen from this page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6c0-1 1-1.6 1.900-1.100l11 7.400c.8.5.8 1.700 0 2.200l-11 7.400c-.9.5-1.900-.1-1.900-1.100z"/></svg></button></div>
+      <div class="qd-nav" id="qdNav">
+        <button type="button" class="qd-round" id="qdBack"></button>
+        <div class="qd-slide" dir="rtl"><span class="qd-rail"><b id="qdThumb"></b></span><input type="range" id="qdRange" min="1" max="604" step="1" aria-label="رقم الصفحة" data-en-aria-label="Page number"></div>
+        <button type="button" class="qd-round" id="qdFind" aria-label="بحث" data-en-aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </div>
     </footer>
     <footer class="nav-bar" id="navBar">
       <button class="nav-btn" id="prevBtn" type="button" data-en="Previous">السابق</button>
@@ -2123,6 +2219,14 @@
 
       <div style="display:flex;flex-direction:column;gap:8px;">
         <div class="setting-label" style="margin-bottom:0;" data-en="Counting feedback">التفاعل عند العد</div>
+        <div class="pref-row vibe-row">
+          <div style="text-align:start;">
+            <div class="pref-title" data-en="Vibration">الاهتزاز</div>
+            <div class="pref-sub" data-en="With every count in the tasbeeh and the athkar, and a longer one when the number is complete">مع كل عدّة في السبحة والأذكار، واهتزاز أطول عند اكتمال العدد</div>
+          </div>
+          <div class="vibe-pick" role="group" aria-label="قوة الاهتزاز" data-en-aria-label="Vibration strength"><button type="button" data-vibe="off" data-en="Off">بدون</button><button type="button" data-vibe="light" data-en="Light">خفيف</button><button type="button" data-vibe="medium" data-en="Medium">متوسط</button><button type="button" data-vibe="strong" data-en="Strong">قوي</button></div>
+          <div class="pref-sub hidden" id="vibeNote" data-en="iPhone does not let web apps vibrate fully. On some versions you get a light tick only.">الآيفون لا يسمح لتطبيقات الويب بالاهتزاز الكامل، وفي بعض إصداراته تشعر بنقرة خفيفة فقط.</div>
+        </div>
         <label class="pref-row">
           <div style="text-align:start;">
             <div class="pref-title" data-en="Tap pulse">نبض بصري عند الضغط</div>
@@ -2411,8 +2515,8 @@
       <div class="sheet-head"><h3 id="viewHeading" data-en="Reading options">خيارات القراءة</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
       <section class="q-opt"><h4 data-en="Page">الصفحة</h4>
         <div class="q-chips two big">
-          <button type="button" data-view="frame"><b data-en="Mushaf page">صفحة المصحف</b><small data-en="Fits the screen">بإطارها على مقاس الشاشة</small></button>
-          <button type="button" data-view="zoom"><b data-en="Larger lines">أسطر أكبر</b><small data-en="Same lines, no frame">الأسطر نفسها بلا إطار</small></button>
+          <button type="button" data-view="wide"><b data-en="Full screen">ملء الشاشة</b><small data-en="The same lines, spread out">أسطر المصحف نفسها، متباعدة</small></button>
+          <button type="button" data-view="frame"><b data-en="Printed page">الصفحة المطبوعة</b><small data-en="With its frame">بإطارها كما طُبعت</small></button>
           <button type="button" data-view="full"><b data-en="With margins">بالهوامش</b><small data-en="Margin ornaments as printed">وعلامات الأحزاب كما طُبعت</small></button>
           <button type="button" data-view="text"><b data-en="Large text">نص كبير</b><small data-en="Any size, flowing text">بأي حجم تختاره</small></button>
         </div>
@@ -2424,12 +2528,19 @@
         <label class="pref-row" id="optPin"><div><div class="pref-title" data-en="Keep the buttons visible">إبقاء الأزرار ظاهرة</div><div class="pref-sub" data-en="Instead of tapping the page to show them">بدلاً من إظهارها بالضغط على الصفحة</div></div><input type="checkbox" data-q-opt="pin"></label>
         <label class="pref-row"><div><div class="pref-title" data-en="Keep the screen on">إبقاء الشاشة مضيئة</div><div class="pref-sub" data-en="Only while reading">أثناء القراءة فقط</div></div><input type="checkbox" data-q-opt="awake"></label>
       </section>
-      <section class="q-opt"><h4 data-en="Buttons in the bar (choose up to four)">أزرار الشريط (اختر حتى أربعة)</h4><div class="q-bars"><button type="button" data-bar="hide"><i></i><span data-en="Hide">إخفاء</span></button><button type="button" data-bar="listen"><i></i><span data-en="Listen">استماع</span></button><button type="button" data-bar="tafsir"><i></i><span data-en="Tafsir">التفسير</span></button><button type="button" data-bar="index"><i></i><span data-en="Index">الفهرس</span></button><button type="button" data-bar="mark"><i></i><span data-en="Bookmark">علامة</span></button><button type="button" data-bar="zoom"><i></i><span data-en="Larger">تكبير</span></button><button type="button" data-bar="night"><i></i><span data-en="Dark paper">ورق داكن</span></button><button type="button" data-bar="options"><i></i><span data-en="Options">الخيارات</span></button></div></section>
+      <section class="q-opt"><h4 data-en="Buttons in the bar (choose up to four)">أزرار الشريط (اختر حتى أربعة)</h4><div class="q-bars"><button type="button" data-bar="hide"><i></i><span data-en="Hide">إخفاء</span></button><button type="button" data-bar="listen"><i></i><span data-en="Listen">استماع</span></button><button type="button" data-bar="tafsir"><i></i><span data-en="Tafsir">التفسير</span></button><button type="button" data-bar="index"><i></i><span data-en="Index">الفهرس</span></button><button type="button" data-bar="mark"><i></i><span data-en="Bookmark">علامة</span></button><button type="button" data-bar="zoom"><i></i><span data-en="Printed page">الصفحة المطبوعة</span></button><button type="button" data-bar="night"><i></i><span data-en="Dark paper">ورق داكن</span></button><button type="button" data-bar="options"><i></i><span data-en="Options">الخيارات</span></button></div></section>
       <section class="q-opt" id="optRecite"><h4 data-en="Reciting">التسميع</h4>
         <label class="pref-row"><div><div class="pref-title" data-en="Beep on a mistake">صوت تنبيه عند الخطأ</div><div class="pref-sub" data-en="A short tone as soon as it is caught">نغمة قصيرة فور اكتشاف الخطأ</div></div><input type="checkbox" data-q-opt="beep"></label>
         <label class="pref-row"><div><div class="pref-title" data-en="Vibrate on a mistake">اهتزاز عند الخطأ</div><div class="pref-sub" data-en="Not available on iPhone">لا يعمل على iPhone</div></div><input type="checkbox" data-q-opt="buzz"></label>
         <label class="pref-row"><div><div class="pref-title" data-en="Hold my place">الثبات في موضعي</div><div class="pref-sub" data-en="If you say words from another ayah, it warns you and does not jump there">إن قرأت كلمة من آية أخرى ينبّهك ولا ينتقل إليها</div></div><input type="checkbox" data-q-opt="strict"></label>
       </section>
+    </div>
+  </div>
+  <div class="overlay" id="indexOverlay" role="dialog" aria-modal="true" aria-labelledby="indexHeading">
+    <div class="sheet index-sheet">
+      <div class="sheet-head"><h3 id="indexHeading" data-en="Index">الفهرس</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
+      <input type="search" id="indexSearch" class="index-search" autocomplete="off" enterkeyhint="search" placeholder="اسم سورة أو رقم صفحة أو كلمات من آية" data-en-placeholder="Surah, page number or words of an ayah" aria-label="بحث في القرآن" data-en-aria-label="Search the Quran">
+      <div class="quran-pane" id="indexPane"></div>
     </div>
   </div>
   <div class="overlay" id="pagerOverlay" role="dialog" aria-modal="true" aria-labelledby="pagerHeading">
@@ -3235,7 +3346,7 @@
 
 
     function loadPrefs() {
-      const fallback = { theme: 'light', lang: 'ar', fontScale: 1, tapPulse: true, tapSound: false };
+      const fallback = { theme: 'light', lang: 'ar', fontScale: 1, tapPulse: true, tapSound: false, vibe: 'medium' };
       try {
         const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
         const validThemes = ['auto', 'light', 'mid', 'dark', 'amoled'];
@@ -3244,7 +3355,8 @@
           lang: p.lang === 'en' ? 'en' : 'ar',
           fontScale: typeof p.fontScale === 'number' ? Math.max(0.85, Math.min(1.45, p.fontScale)) : 1,
           tapPulse: p.tapPulse !== false,
-          tapSound: Boolean(p.tapSound)
+          tapSound: Boolean(p.tapSound),
+          vibe: ['off', 'light', 'medium', 'strong'].includes(p.vibe) ? p.vibe : 'medium'
         };
       } catch { return fallback; }
     }
@@ -3542,6 +3654,7 @@
 
     function applyFeedbackUI() {
       els.tapPulseToggle.checked = Boolean(prefs.tapPulse);
+      syncVibe();
       els.tapSoundToggle.checked = Boolean(prefs.tapSound);
     }
 
@@ -3551,6 +3664,27 @@
       void el.offsetWidth;
       el.classList.add(isDone ? 'tap-pulse-done' : 'tap-pulse');
     }
+
+    /* Vibration while counting: 'tap' for each count, 'done' when the number is complete.
+       iPhone has no vibration for web apps; newer ones give a small tick when a switch is flipped, so a hidden switch is flipped there */
+    const VIBE = { light: 15, medium: 32, strong: 60 };
+    const canVibe = typeof navigator.vibrate === 'function', isApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let tickSwitch = null;
+    function vibe(kind = 'tap') {
+      const ms = VIBE[prefs.vibe];
+      if (!ms) return;
+      if (canVibe) { navigator.vibrate(kind === 'done' ? [ms * 2, 70, ms * 2.5] : kind === 'soft' ? Math.round(ms * 0.6) : ms); return; }
+      if (!isApple) return;
+      if (!tickSwitch) {
+        tickSwitch = document.createElement('label'); tickSwitch.setAttribute('aria-hidden', 'true'); tickSwitch.style.display = 'none';
+        tickSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.head.appendChild(tickSwitch);
+        tickSwitch.addEventListener('click', (e) => e.stopPropagation());
+      }
+      const flip = () => { try { tickSwitch.click(); } catch {} };
+      flip(); if (kind === 'done') { setTimeout(flip, 110); setTimeout(flip, 220); }
+    }
+    function syncVibe() { document.querySelectorAll('[data-vibe]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vibe === prefs.vibe))); document.getElementById('vibeNote').classList.toggle('hidden', canVibe); }
+    document.querySelectorAll('[data-vibe]').forEach((b) => b.addEventListener('click', () => { prefs.vibe = b.dataset.vibe; savePrefs(); syncVibe(); vibe('done'); }));
 
     function playTapSound(isDone = false) {
       if (!prefs.tapSound) return;
@@ -3885,10 +4019,10 @@
       playTapSound(isHit);
 
       if (isHit) {
-        if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+        vibe('done');
         showToast(L(`اكتمل الهدف (${c.target}) ✓`, `Target reached (${c.target}) ✓`));
       } else {
-        if (navigator.vibrate) navigator.vibrate(10);
+        vibe();
       }
     }
 
@@ -3899,7 +4033,7 @@
       c.count -= 1;
       saveFreeCounters();
       renderFreeCounter();
-      if (navigator.vibrate) navigator.vibrate(8);
+      vibe('soft');
     }
 
     function handleFreeReset() {
@@ -4365,7 +4499,7 @@
       setCount(tab, item.id, nextVal);
       if (hitTarget) tapLockUntil = performance.now() + (item.target > 1 ? 850 : 300);
       if (isTabComplete(tab)) recordStreakCompletion(tab);
-      if (navigator.vibrate) navigator.vibrate(hitTarget ? 25 : 10);
+      vibe(hitTarget ? 'done' : 'tap');
       playTapSound(hitTarget);
       render();
       triggerTapPulse(els.counterBtn, hitTarget);
@@ -6323,10 +6457,15 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const Q_KEY = 'hisn_quran_v1';
     const $ = (id) => document.getElementById(id);
     const card = $('quranCard'), dock = $('quranDock'), pane = $('quranPane'), statusEl = $('quranStatus');
-    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'frame', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, bar: ['hide', 'listen', 'tafsir', 'index'], tips: 0 };
+    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'wide', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, bar: ['hide', 'tafsir', 'mark', 'night'], tips: 0, back: 0, ui: 0 };
     try { Object.assign(store, JSON.parse(localStorage.getItem(Q_KEY) || '{}')); } catch {}
     if (store.mark) { store.marks = [{ s: store.mark.s, a: store.mark.a }]; delete store.mark; } /* saved by the earlier version */
-    if (!['frame', 'zoom', 'full', 'text'].includes(store.view)) store.view = store.zoom ? 'zoom' : 'frame';
+    if (store.ui < 2) { /* first time with the full-screen page: the index and listening now have places of their own */
+      if (store.view !== 'text') store.view = 'wide';
+      store.bar = store.bar.filter((k) => k !== 'index' && k !== 'listen'); ['hide', 'tafsir', 'mark', 'night'].forEach((k) => { if (store.bar.length < 4 && !store.bar.includes(k)) store.bar.push(k); });
+      store.ui = 2;
+    }
+    if (!['wide', 'frame', 'full', 'text'].includes(store.view)) store.view = 'wide';
     delete store.zoom;
     const persist = () => { try { localStorage.setItem(Q_KEY, JSON.stringify(store)); } catch {} };
     const arD = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -6409,14 +6548,16 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         playSide(L(`استمع إلى سورة ${ar}`, `Listen to Surah ${en}`), () => { openSurah(i + 1); play(ayahList([i + 1, 1], [i + 2, 1])); }));
     }
     const refText = (s, a) => `${surahName(s)} · ${L('الآية', 'Ayah')} ${num(a)}`;
-    function renderPane() {
+    function renderPane(box, field) {
+      if (!(box instanceof Element)) { box = pane; field = searchEl; }
+      const again = () => renderPane(box, field);
       if (!Q) {
-        pane.innerHTML = loadingHTML();
-        if (!qFailed) loadQuran().then(renderPane, () => { qFailed = true; pane.innerHTML = loadingHTML(); });
+        box.innerHTML = loadingHTML();
+        if (!qFailed) loadQuran().then(again, () => { qFailed = true; box.innerHTML = loadingHTML(); });
         return;
       }
-      pane.innerHTML = '';
-      const q = normSearch(searchEl.value);
+      box.innerHTML = '';
+      const q = normSearch(field.value);
       const listEl = document.createElement('div');
       listEl.className = 'q-list';
       if (q) {
@@ -6424,7 +6565,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         const nm = q.replace(/^سوره /, '');
         Q.s.forEach((x, i) => { if (n === i + 1 || normSearch(x[0]).includes(nm) || normSearch(x[1]).replace(/ /g, '').includes(nm.replace(/ /g, ''))) listEl.appendChild(surahRow(i)); });
         if (n >= 1 && n <= 604) listEl.appendChild(row(num(n), L(`صفحة ${num(n)}`, `Page ${num(n)}`), pageInfo(n), () => openSurah(Q.pages[n - 1][0], Q.pages[n - 1][1])));
-        const sk = skel(searchEl.value);
+        const sk = skel(field.value);
         if (sk.replace(/ /g, '').length >= 3) {
           if (!ayahIndex) ayahIndex = Q.s.flatMap((x, i) => x[3].map((t, a) => [i + 1, a + 1, skel(t)]));
           let shownRows = 0;
@@ -6436,10 +6577,11 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
             listEl.appendChild(r);
           }
         }
-        if (!listEl.children.length) { pane.innerHTML = `<p class="search-none">${L('لا توجد نتائج. جرّب كلمة أخرى.', 'No results. Try another word.')}</p>`; return; }
-        pane.appendChild(listEl);
+        if (!listEl.children.length) { box.innerHTML = `<p class="search-none">${L('لا توجد نتائج. جرّب كلمة أخرى.', 'No results. Try another word.')}</p>`; return; }
+        box.appendChild(listEl);
         return;
       }
+      if (box === pane) {
       /* where you stopped, then the things people come here for */
       const pg = pageOf(store.surah, store.ayah), started = pg > 1 || store.ayah > 1;
       const c = document.createElement('div');
@@ -6455,21 +6597,22 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       quick(ICO.mic, L('سمّع', 'Recite'), () => { openSurah(store.surah, store.ayah); openSetup(store.ayah); });
       quick(ICO.hide, L('احفظ', 'Memorise'), () => { openSurah(store.surah, store.ayah); setHide(true); });
       quick(ICO.find, L('صفحة…', 'Go to…'), openPager);
-      pane.appendChild(c);
-      if (!store.saved && M && 'caches' in window) pane.appendChild(saveCard());
+      box.appendChild(c);
+      if (!store.saved && M && 'caches' in window) box.appendChild(saveCard());
+      }
       const seg = document.createElement('div');
       seg.className = 'q-seg three';
       [['surah', L('السور', 'Surahs')], ['juz', L('الأجزاء', 'Juz')], ['marks', L('العلامات', 'Bookmarks')]].forEach(([k, t]) => {
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(store.seg === k));
-        b.addEventListener('click', () => { store.seg = k; persist(); renderPane(); });
+        b.addEventListener('click', () => { store.seg = k; persist(); again(); });
         seg.appendChild(b);
       });
-      pane.appendChild(seg);
+      box.appendChild(seg);
       if (store.seg === 'marks') {
-        if (!store.marks.length) { const p = document.createElement('p'); p.className = 'search-none'; p.textContent = L('لا توجد علامات بعد. اضغط زر العلامة أعلى الصفحة، أو اضغط مطوّلاً على أي آية.', 'No bookmarks yet. Tap the bookmark button above a page, or press and hold any ayah.'); pane.appendChild(p); return; }
+        if (!store.marks.length) { const p = document.createElement('p'); p.className = 'search-none'; p.textContent = L('لا توجد علامات بعد. اضغط زر العلامة أعلى الصفحة، أو اضغط مطوّلاً على أي آية.', 'No bookmarks yet. Tap the bookmark button above a page, or press and hold any ayah.'); box.appendChild(p); return; }
         store.marks.forEach((m) => listEl.appendChild(row(num(pageOf(m.s, m.a)), refText(m.s, m.a), Q.s[m.s - 1][3][m.a - 1].slice(0, 70), () => openSurah(m.s, m.a), null,
-          { ico: '✕', label: L('حذف العلامة', 'Delete the bookmark'), run: () => { toggleMark(m.s, m.a); renderPane(); } })));
+          { ico: '✕', label: L('حذف العلامة', 'Delete the bookmark'), run: () => { toggleMark(m.s, m.a); again(); } })));
       } else if (store.seg === 'juz') {
         Q.juz.forEach(([s, a], i) => {
           const r = row(num(i + 1), L(`الجزء ${num(i + 1)}`, `Juz ${num(i + 1)}`), `${L('من', 'From')} ${refText(s, a)}`, () => openSurah(s, a), null, playSide(L(`استمع إلى الجزء ${num(i + 1)}`, `Listen to juz ${num(i + 1)}`), () => { openSurah(s, a); play(ayahList([s, a], Q.juz[i + 1] || [115, 1])); }));
@@ -6483,8 +6626,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
           }
           const w = document.createElement('div'); w.className = 'q-juz'; w.append(r, h); listEl.appendChild(w);
         });
-      } else Q.s.forEach((_, i) => listEl.appendChild(surahRow(i)));
-      pane.appendChild(listEl);
+      } else Q.s.forEach((_, i) => { const r = surahRow(i); if (box !== pane && i + 1 === store.surah) r.classList.add('is-here'); listEl.appendChild(r); });
+      box.appendChild(listEl);
     }
     /* ---- keep all pages on the phone ---- */
     let saving = null;
@@ -6568,19 +6711,140 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
           const c = code[i], end = c === 'e';
           if (c === 'w') w += 1;
           /* the hizb star and the sajda sign are part of the page but not words */
-          out.push({ s, a, w: c === 'w' ? w : 0, end, css: `left:${(xs[i + 1] / 10.8).toFixed(2)}%;width:${((xs[i] - xs[i + 1]) / 10.8).toFixed(2)}%;top:${((y - up) / 15.63).toFixed(2)}%;height:${(h / 15.63).toFixed(2)}%` });
+          out.push({ s, a, w: c === 'w' ? w : 0, end, line: p > 2 ? rowLine(y) : 0, x: xs[i + 1], wd: xs[i] - xs[i + 1], css: `left:${(xs[i + 1] / 10.8).toFixed(2)}%;width:${((xs[i] - xs[i + 1]) / 10.8).toFixed(2)}%;top:${((y - up) / 15.63).toFixed(2)}%;height:${(h / 15.63).toFixed(2)}%` });
           if (end) { w = 0; a += 1; if (a > Q.s[s - 1][3].length) { s += 1; a = 1; } }
         }
       });
       return out;
+    }
+    /* ---- the full-screen page: the same printed page with its fifteen lines spread over the height of the phone ----
+       Every mark of the page picture is one island of ink. Each island goes to its own line, and whole lines are moved apart;
+       nothing is retyped, stretched or cut. LINE_FIX lists the marks that sit nearer to a neighbouring line than to their own. */
+    const LH = 85.15, TW = 808, TH = 1302, LINE_FIX = {};
+    '3:27,778,9 570,176,2;6:47,948,11 142,1201,13;7:255,863,10 319,526,5 319,949,11;8:255,89,1;9:63,947,11 71,178,2 163,265,3 326,861,10 503,1030,12 663,946,11;10:74,349,4 294,1115,13;11:78,692,8 84,699,8 88,98,1 244,185,2 418,785,9;12:19,263,3 207,96,1 235,948,11 364,437,5 407,687,8 632,1204,14 744,1203,14;14:60,516,6 320,859,10 753,1111,13;15:27,262,3 33,269,3 248,861,10;16:170,434,5 376,777,9 599,177,2 658,945,11;17:132,598,7 264,946,11 282,864,10 422,348,4 429,347,4 469,1037,12 650,608,7 668,1037,12;18:20,935,11 26,934,11 505,692,8 682,1118,13;19:56,101,1 308,856,10 473,101,1 646,352,4 684,691,8 758,1204,14;20:19,175,2 312,181,2 740,90,1;21:35,440,5 128,1033,12 226,267,3 295,954,11 584,182,2 613,1037,12 638,1035,12 651,1032,12 710,781,9 747,1030,12 753,1029,12;22:18,603,7 76,268,3 93,782,9 281,1036,12 370,776,9 665,524,6;23:29,437,5 38,603,7 53,691,8 99,691,8;24:174,347,4 534,1201,14;25:306,866,10;26:27,1115,13 599,264,3;27:192,770,9 198,768,9 622,861,9 707,516,6;28:96,860,9 149,347,4 465,603,7 648,516,6 654,523,6;29:30,869,10 367,102,1;30:392,1116,13 431,1036,12 521,181,2 528,180,2 591,1117,13;31:109,1116,13 122,607,7 256,97,1 373,864,10 556,181,2;32:566,1116,13 677,432,5 728,182,2;33:293,523,6 371,858,10 380,948,11 487,266,3 752,1035,12;34:73,777,9 108,605,7 151,1122,13 321,861,10 626,1120,13 770,184,2;35:77,780,9 115,1035,12;36:80,696,8 84,947,11 307,780,8 499,599,7 505,598,7 579,1208,14 611,866,10 612,266,2 697,95,1 734,1119,13;37:74,952,11 75,1031,12 154,610,7 257,863,10 389,354,4 465,944,11 695,694,8;38:71,525,6 144,606,7 151,613,7 175,1031,12 252,775,9 258,782,9 310,440,5 351,435,5 368,187,2 433,610,7 456,693,8 458,1202,14 464,1209,14 567,353,4 623,181,1 652,1121,13 653,437,5 666,610,7;39:104,694,8 113,94,1 209,93,1 283,773,9 371,1032,12 483,948,11 707,778,9;40:21,1106,13 27,170,2 27,1112,13 31,348,4 132,260,3 137,177,2 153,177,2 351,856,10 357,863,10 495,1199,14 513,345,4 567,264,3 601,350,4 621,94,1 650,180,1 755,433,5;41:163,523,6 175,99,1 322,943,11 328,941,11 442,440,5 511,1034,12 534,950,11 606,185,2 754,269,3;42:28,862,10 78,606,7 86,438,5 206,775,9 247,692,8 263,438,5 325,524,6 345,1201,14 691,600,7 691,863,10 697,599,7;43:20,946,11 46,439,5 63,609,7 149,696,8 301,862,10 368,184,2 381,269,3 440,433,5 454,780,9 459,523,6 484,178,2 491,1206,14 546,432,5 559,1204,14 589,438,5 685,609,7 770,950,11;44:98,439,5 140,1116,13 147,92,1 170,265,2 170,863,10 230,948,11 249,863,10 328,267,3 480,353,4 481,1202,14 610,863,10 692,352,4 705,691,8;45:17,944,11 24,173,2 30,172,2 97,692,8 168,525,6 168,864,10 249,1200,14 280,951,11 290,1205,14 303,1031,12 309,1030,12 396,440,5 409,1117,13 416,1124,13 497,865,10 533,1204,14 540,863,10 631,524,6 773,1202,14;46:28,525,6 69,353,4 88,436,5 105,1037,12 152,692,8 195,1122,13 224,695,7 229,946,11 235,945,11 331,1036,12 469,866,10 608,358,4 679,95,1 686,93,1 744,1122,13;47:131,783,9 214,527,6 658,182,2 707,354,4 714,528,6 761,867,10;48:55,98,1 95,778,9 117,864,10 120,95,0 130,1121,13 158,860,10 287,354,4 298,778,9 315,861,10 332,864,10 395,607,7 478,1204,14 609,1030,12 629,182,2;49:24,438,5 30,436,5 30,867,10 122,525,6 273,954,11 298,698,8 304,1039,12 348,954,11 363,101,1 382,954,11 504,438,5 513,100,0 632,865,10 633,1208,14 645,268,3 651,267,3 652,784,9 657,1200,14 663,1207,14 678,185,2 709,101,1;50:30,692,8 285,355,4 330,867,10 349,1117,13 355,1124,13 372,356,4 372,610,7 373,781,9 426,779,9 493,1204,14 498,606,7 504,613,7 538,1032,12 539,185,2 561,435,5 575,1035,12 624,1032,12 647,775,9 707,949,11 744,1033,12 763,951,11;51:68,525,6 137,185,2 398,1207,14 568,95,1 597,522,6 599,185,2;52:233,432,5 245,264,3 314,437,5 330,1116,13 351,857,10 358,855,10 445,1117,13 448,778,9 548,439,5 582,266,3 681,863,10 757,523,6 772,1202,14;53:62,605,7 68,516,6 115,1118,13 203,949,11 241,946,11 244,183,2 285,183,2 376,1031,12 475,97,1 693,180,2 707,353,4 724,1028,12 726,601,7 731,1027,12;54:76,92,1 159,860,10 179,262,3 185,269,3 206,91,1 212,90,1 239,353,4 344,345,4 349,97,1 579,94,1 714,178,2 717,1121,12;55:18,433,5 121,525,6 192,521,6 320,865,10 381,949,11 599,523,6 717,91,1;56:66,437,5 407,351,4 435,602,7 676,862,10;57:383,1206,14 559,697,8;58:61,951,11 256,1207,14 382,525,6 440,98,1 453,1123,13 489,270,3 720,522,6 727,1038,12 729,952,11;59:99,435,5 189,610,7 219,694,8 236,523,6 315,1035,12 417,354,4 477,781,9 649,434,5 757,99,1;60:172,1029,12 340,861,10 391,1035,12;61:135,97,1 260,781,9 281,612,7 524,1033,12 543,607,7 613,867,10 626,1202,14;62:125,1030,12 258,1034,12 341,695,8 385,436,5 683,261,3 689,268,3;63:88,608,7 353,690,8 419,604,7 467,1207,14 548,522,6 613,947,11 669,949,11 687,524,6 707,87,1 714,86,1 757,860,10;64:83,599,7 89,606,7 233,183,2 323,352,4 392,1204,14 421,859,10 586,93,1 646,1035,12 729,861,10 747,431,5;65:283,860,10 352,1205,14 626,91,1 668,687,8 720,1119,13;66:18,1028,12 25,85,1 111,1116,13 453,946,11 459,953,11 496,1036,12 569,1206,14 620,608,7;67:138,1029,12 143,1036,12 187,1117,13 369,436,5 443,1196,14 449,1194,14;68:32,951,11 66,948,11 103,353,4 135,605,7 141,604,7 185,865,9 289,354,4 312,348,4 318,355,4 519,609,7 615,942,11 621,941,11;69:377,1030,12 540,98,1 636,267,3;70:191,355,4 287,609,7 333,692,8 387,97,1 425,781,9 518,269,3 520,98,1 701,1120,13;71:18,1111,13 34,436,5 231,351,4 403,692,8 461,1113,13 463,1199,14 488,775,9 773,1117,13;72:256,180,2 262,179,2 300,524,6 387,184,2 544,433,5 550,432,5 615,779,9 717,606,7 723,612,7;73:66,1028,12 92,1115,13 174,856,10 389,100,0 445,1200,14 452,178,1 454,182,1 638,1118,13 758,1032,12;74:70,1035,12 89,868,10 284,272,3 366,780,9 555,953,11 576,356,4 593,442,5 610,786,9 760,442,5;75:267,526,6 287,356,4;76:138,101,0 163,1041,12 262,521,6 321,439,5 751,783,9;77:19,609,7 25,616,7 204,271,3 262,436,5 268,443,5 357,266,3 363,273,3 430,612,7 466,185,2 526,443,5 629,527,6;78:274,949,11 496,1205,14 630,353,4 642,944,11 648,951,11 687,689,8;79:108,778,9 168,266,3 183,519,6 249,441,5;80:24,777,9 30,784,9 104,865,10 198,1036,12 297,1034,12 444,520,6 542,351,4 549,349,4 656,865,10 773,1206,14;81:33,1120,13 322,775,9 329,519,6 437,689,8 531,866,10 543,1121,13 605,1207,14;82:116,689,8 338,266,3 341,1209,14 344,272,3 344,1039,12 423,1036,12 455,95,1 596,861,10 767,866,10;83:145,262,3 168,180,2 206,350,4 518,1113,12 567,1116,13 622,93,1;84:21,356,4 150,524,6 176,946,11 215,1033,12 337,948,11 349,600,7 355,599,7 537,1204,14 737,1120,13;85:18,1029,12 25,1028,12 54,354,4 77,183,2 120,777,9 156,435,5 202,1112,13 483,950,11 720,946,10;86:275,268,3 529,269,3 598,776,9 604,783,9;87:57,1029,12 95,779,9 128,1203,14 135,688,8 160,689,8 180,525,6 194,692,8 249,1035,12 254,1203,14 560,1034,12 577,942,11 583,949,11 605,773,9 650,1112,13;88:34,776,9 126,696,8 133,865,10 361,782,9 370,440,5 406,867,10 453,607,7 707,177,2 714,95,1;89:93,1035,12 105,695,8 140,353,4 148,182,2 221,354,4 247,1207,14 425,349,4 431,184,2 514,184,2 547,99,1;90:81,435,5 198,181,2 254,601,7 260,608,7 262,865,10 289,266,3 364,96,1 569,95,1;91:17,180,2 23,1032,12 184,1035,12 325,174,2 361,781,9 493,1199,14 499,1198,14 504,867,10 571,611,7 761,1207,14;92:63,524,6 108,525,6 238,947,11 359,949,11 364,440,5 410,949,11 424,773,9 430,780,9 438,776,9 562,1032,12 603,1197,14 757,866,10;93:24,1020,12 30,1027,12 102,774,9 180,777,9 249,522,6 265,435,5 585,182,2 622,776,9 670,1199,14 676,1206,14 690,181,2;94:81,857,10 86,524,6 87,864,10 481,97,1 575,1034,12 626,1203,14 710,524,6;95:229,1036,12 259,354,4 357,779,9 394,179,2 552,609,7 560,1205,14;96:243,1032,12 690,612,7 704,99,1;97:99,1117,13 297,610,7 443,695,8 551,520,6 557,527,6;98:198,96,1 288,856,10 501,690,8 756,516,6;99:294,1034,12 465,348,4 752,181,2;100:33,1116,13 154,178,2 161,185,2 427,437,5;101:589,1032,12 758,950,11;102:138,433,5 144,439,5 364,773,9 370,780,9;103:118,1026,12 187,437,5 216,862,10 402,1198,14 407,606,7 467,771,9 690,179,1 721,1111,13;104:415,1121,13 463,186,2 620,950,11;105:448,256,3 454,263,3 470,694,8 604,94,1 642,773,9 654,348,4 694,1119,13 705,97,1;106:20,181,2 25,268,3 26,188,2 112,690,8 118,689,8 223,97,1 355,605,7 447,338,4 545,90,1 548,355,4 603,176,2 609,182,2 680,184,2 758,696,8 775,183,2;107:547,261,3 553,260,3 609,605,7;108:650,1023,12 656,1030,12;109:107,181,2 180,942,11 212,1119,13 504,259,3 530,262,3;110:179,780,9 403,1030,12 671,1122,13;111:216,439,5 485,94,1;112:30,265,3 222,265,3 318,948,11 543,438,5 603,180,2 641,1198,14;113:188,182,2 238,861,10 357,1034,12 384,776,9 390,522,6 654,437,5 699,777,9 753,609,7 753,775,9;114:113,946,11 174,181,2 222,264,3 569,942,11 639,513,6 645,512,6;115:207,350,4 420,1197,14 640,430,5 772,1203,14;116:160,263,3 286,1030,12 392,1031,12 472,947,11 580,858,10 618,769,9 723,947,11;117:21,608,7 57,1117,13 296,101,1 362,439,5 439,1207,14 601,437,5 618,1121,13;118:105,1123,13 139,99,1 139,353,4 207,947,11 213,954,11 225,271,3 271,857,10 277,863,10 367,1123,13 412,780,9 417,1122,13 487,180,2 660,180,2 689,442,5 690,266,3;119:18,259,3 233,261,3 347,688,8 440,773,9 453,175,2 679,432,5;120:99,610,7 230,355,4 398,864,10 407,524,6 683,858,10;121:395,605,7 404,775,9 581,1117,13 772,600,7;122:98,263,3 138,690,8 219,860,10 239,776,9 359,97,1 456,948,11 504,864,10 540,608,7 607,608,7 619,437,5 688,1030,12 689,948,11 772,352,4 774,1033,12;123:106,185,2 204,781,9 294,185,2;124:209,519,6 215,517,6 269,100,1 313,524,6 324,1206,14 334,949,11 727,693,8 767,1206,14;125:369,1035,12 444,1206,14 454,100,1 485,90,1 491,97,1;126:183,267,3 391,1122,13;127:215,175,2 441,266,3;128:65,270,3 137,351,4 234,785,9 343,189,2 356,188,2 359,359,4 393,353,4 445,359,4 585,613,7 624,272,3 633,186,2 706,267,3;129:32,948,11 64,100,1 73,780,9 154,1121,12 183,781,9 298,781,9 356,183,1 429,774,9 518,526,6 558,780,9 584,437,5 590,443,5 635,695,8 703,524,6 716,1121,13;130:21,268,3 37,1039,12 207,101,1 446,97,1 452,104,1 530,183,2 534,612,7 537,190,2 606,188,2 774,183,2;131:112,1038,12 129,188,2 143,188,2 190,612,7 277,1123,13 295,861,10 342,98,1 580,528,6 594,527,6 618,609,7;132:22,266,3 28,272,3 101,781,9 144,443,5 160,266,3 193,269,3 316,866,10 358,952,11 496,525,6 508,867,10 587,1202,14 721,857,10;133:19,686,8 172,612,7 212,612,7 235,270,3 264,526,6 388,355,4 403,867,10 444,188,2 489,777,9 495,784,9 521,441,5 543,184,2 630,1038,12 650,781,9;134:136,169,2 348,776,9 353,1202,14 363,1116,13 408,96,1 496,949,11 546,94,1 572,87,1 578,86,1;135:127,523,6 535,937,11 542,944,11 688,1029,12 693,1036,12 737,692,8;136:115,777,9 150,346,4 157,344,4 663,1113,13 669,1120,13;137:479,180,1 493,437,5 680,349,4;138:26,1120,13 254,1117,13 385,182,2 391,181,2 682,350,4;139:19,769,9 126,91,0 357,690,8 414,349,4 597,431,5 680,1103,13 701,1198,14 707,1204,14;140:25,432,5 402,1029,12 408,1036,12 481,860,9 575,436,5 683,1192,14;141:52,779,9 291,778,9 298,777,9 445,615,7 449,782,8;142:30,267,2 606,855,10 612,862,10;143:211,100,1 319,432,5 325,431,5 444,1118,13 462,99,1 575,950,11 715,181,2 776,184,2;144:172,270,3 538,1204,14 593,693,8 659,693,8;145:293,515,6;146:204,98,1 636,1031,12 642,1038,12;147:283,270,3;148:17,422,5 24,262,3 85,264,3 211,861,10 232,344,4;149:27,1025,12 33,1032,12 66,1122,13 217,776,9 219,1121,13 558,945,11 614,951,11 685,266,3 691,273,3;150:177,180,2 473,773,9 652,98,1 666,1203,14;151:84,442,5 140,524,6 154,266,3 222,527,6 236,442,5 290,863,10 307,607,7 329,349,4 332,691,8 336,348,4 499,779,9 561,179,2;152:137,1120,13 158,1121,13 171,1120,13 397,1116,13 739,1035,12;153:25,780,9 138,87,1 235,1113,13 241,1120,13 398,438,5 416,604,7 422,611,7;154:734,595,7;155:15,1116,13 18,438,4 383,353,3 468,96,1;156:86,863,10 249,94,1 400,610,7;157:143,1198,14 407,688,8 425,767,9 431,774,9 610,342,4 616,349,4 708,691,8;158:164,775,9 271,433,4 494,775,9 560,852,10 566,858,10 666,90,1 672,97,1 684,772,8 724,946,11;159:20,1032,12 130,1206,14 344,184,1 384,1115,13 546,96,0 546,262,3 585,952,11;160:159,434,5 316,949,11 355,1205,14 430,1200,14 436,1207,14;161:93,184,2 259,1118,13 523,94,1 579,1115,13 641,184,2 643,1120,13;162:171,271,3 174,526,6 210,952,11 542,695,8 580,697,8 722,1036,12 747,101,1;163:86,182,2 741,857,10 747,864,10;164:131,440,5 367,1032,12 495,1037,12 587,440,5;165:702,942,11 758,436,5;166:413,90,1;167:94,689,8 100,696,8 117,269,3 214,779,9 235,96,1 271,1205,14 602,97,1 636,174,2 642,180,2;168:280,948,11 371,1118,13 412,950,11 539,942,11 567,1119,13 771,1202,14;169:245,1034,12 357,777,9 444,178,2 482,1118,13 483,522,6 617,1111,13 631,98,1 685,1197,14;170:70,862,10 241,943,11 257,1033,12 387,92,1 434,771,9 586,1196,14 589,773,9 641,692,8;171:82,180,2;172:427,345,3 504,1033,12 625,1205,14;173:210,265,3 216,272,3 372,1201,14 382,610,7;174:22,95,1 29,102,1 218,97,1 326,1117,13 333,1116,13 410,179,2 416,186,2 578,98,1 641,780,9 688,605,7 695,604,7;175:284,1031,12 334,771,9 340,778,9 347,776,9 351,1116,13 671,185,2 749,1206,14;176:25,179,2 208,1120,13 446,694,8;177:190,178,2 262,603,7 268,610,7;178:77,692,8 80,949,11 135,96,1 291,181,2 397,524,6 412,947,11 438,607,7 482,1204,14 658,1117,13;179:82,263,3 109,523,6 147,777,9 370,1118,13 471,525,6 552,1198,14 553,865,10 665,519,6 742,523,6;180:53,1122,13 472,1038,12 555,1121,13 608,614,7 759,952,11;181:177,100,1 308,266,3 313,273,3 445,529,6 588,269,3 627,776,9 655,777,9 661,783,9;182:21,688,8 142,1029,12 149,1028,12 189,610,7;183:27,696,8 477,1119,13 729,1118,13;184:141,181,2 315,774,9 415,349,4 641,181,2;185:21,949,10 40,945,10 155,436,4 567,865,10;186:26,680,7 529,691,8 664,90,0;187:368,275,2 507,531,6;188:475,92,0;189:27,350,4 33,357,4 111,1123,13 311,779,9 332,182,2 338,181,2 487,1036,12 493,781,9 689,189,2 748,1208,14 755,1120,13;190:129,694,8 432,1032,12 458,347,4 774,1203,14;191:437,1118,13 572,1118,13 608,946,11 630,1203,14 771,1204,14;192:91,94,1 140,435,5 198,95,1 332,605,7 526,1198,14 532,1204,14;193:24,1120,13 186,779,9 348,865,10 408,1204,14 583,274,3 654,355,4 664,697,8 692,269,3 714,780,9;194:157,181,2 333,259,3 339,266,3 359,1204,14 396,695,8 532,520,6 565,1116,13 567,606,7;195:124,180,2 125,1118,13 233,1034,12 345,1202,14 566,523,6;196:414,1032,12 420,1039,12 547,437,5 701,954,11;197:451,1201,14;198:358,949,11 530,1206,14 605,351,4 639,948,11;199:104,1207,14 158,354,4 499,1036,12 560,94,1 618,261,3 624,267,3;200:21,347,4 27,353,4 44,97,1 325,349,4 561,686,8;201:20,175,2 305,1114,13 311,1120,13 365,946,11 439,862,10 635,863,10 675,1031,12 756,263,3;202:65,1121,13 270,1123,13 285,1123,13 411,954,11;203:18,180,2 24,186,2 496,780,9 525,780,9 531,183,1 603,1116,13;204:19,93,1 25,100,1 227,264,3 228,606,7 370,779,9 406,267,3 456,182,2 546,943,11 552,950,11;205:27,180,2 155,347,4;206:24,1028,12 30,1035,12 104,695,8 113,98,1 496,269,3 652,184,2;207:105,691,8 281,94,1 287,101,1 359,182,2 751,1207,14;208:109,1036,12 117,607,7 149,269,3 711,951,11 754,610,7;209:89,100,1 203,96,1;210:19,173,2 207,179,2 245,90,1 251,96,1 487,942,11 528,946,11 690,174,2 731,180,2;211:127,1031,12 184,949,11 206,602,7 344,778,9 734,605,7;212:116,434,5 121,176,2 122,441,5 132,436,5 362,1118,13 457,1208,14 674,97,1 697,92,1 704,99,1 730,1114,13;213:99,1018,12 139,772,9 145,779,9 280,777,9 415,178,2 501,349,4 515,264,3 676,861,10;214:144,690,8 328,350,4 365,181,2 367,1191,14 612,1116,13 642,513,6 738,692,8;215:251,1202,14 442,778,9 466,1035,12 589,97,1 644,865,10;216:19,776,9 25,775,9 270,950,11 297,941,11 304,610,7 304,948,11 416,1035,11 633,608,7;217:316,1019,12 474,351,4;218:297,349,4 503,943,11 683,946,11;219:384,267,3 429,267,3 581,1035,12 605,270,3 639,609,7 711,1120,13;220:65,943,11 70,861,10 110,935,11 257,950,11 356,354,4 653,780,9 709,439,5;221:196,946,10 246,691,8 457,1029,12 476,351,4 642,686,8 674,250,3 753,688,8 760,695,8;222:103,263,3 194,945,11 323,519,6 329,518,6 640,438,5 649,1200,14 656,1207,14 757,182,2;223:25,440,5 287,944,11 309,1036,12 400,690,8 426,689,8 432,696,8 478,865,10 674,266,3 777,270,3;224:137,608,7 227,437,5 267,1204,14 284,947,11 306,351,4 327,178,2 340,434,5 356,1116,12 442,946,11 473,1205,14 591,863,10;225:17,861,10 192,1037,12 327,442,5 406,435,5 554,356,4 661,100,1 751,1033,12;226:258,774,9 264,781,9 297,352,4 383,515,6 390,522,6 396,437,5 512,863,9 604,864,10;227:28,183,2 85,179,2 166,777,9 207,346,4 441,183,2 459,96,1 474,605,7 482,183,2 506,779,9 539,94,1 543,864,10 591,776,9 613,182,2 652,691,8 755,433,5;228:74,784,9 228,350,4 234,357,4 244,352,4 250,606,7 317,866,10 397,783,9 593,356,4 689,355,4 692,268,3;229:20,1023,12 21,176,2 26,1030,12 28,264,3 45,777,9 69,436,5 76,780,9 132,608,7 466,777,9 495,769,9 501,768,9 546,1114,13 577,945,11 660,776,9 688,436,5;230:71,342,4 291,1114,13 455,94,1;231:32,265,3 111,1201,14 116,780,9 124,857,10 153,1120,13 207,781,9 246,1114,13 313,866,10 433,1204,14;232:17,597,7 157,778,9 307,1200,13 547,1027,12 554,1026,12 699,1119,13 704,1030,12;233:88,526,6 161,517,6 168,524,6 265,355,4 395,183,2 477,1207,14 510,697,8 581,96,1 594,353,4 632,1038,12 664,1122,13;234:107,1037,12 162,523,6 253,864,10 444,1034,12 448,434,5 510,695,8 539,1116,13 620,354,4 761,779,9;235:74,184,2 311,100,1 638,269,3 757,94,1;236:123,867,10 244,1204,14 310,868,10 420,612,7 530,783,9 774,1209,14;237:17,436,5 75,613,7 90,1123,13 108,780,8 120,606,7 126,612,7 299,868,10 406,609,7 455,1039,12 592,1123,13 695,692,8 701,698,8 758,613,7;238:280,776,8 328,438,5 343,1118,13 415,1199,14 634,348,4 641,355,4;239:389,350,4 659,1200,14 683,520,6;240:72,435,5 238,1111,13 398,350,4 562,521,6;241:29,441,5 64,527,6 304,437,5 309,1036,12 423,1208,14 575,611,7 626,1205,14 659,865,10 699,1206,14 701,1121,13;242:42,699,8 62,694,8 68,701,8 71,784,9 109,697,8 117,187,2 123,783,9 289,699,8 540,1122,13 551,437,5 645,779,9;243:188,268,3 226,865,10 341,945,11 342,688,8 500,510,6 604,694,8 612,1205,14 702,524,6 727,435,5;244:21,771,9 27,770,9 148,1033,12 454,350,3 554,779,9;245:161,606,7 345,180,2 362,777,9 416,861,10 559,606,7 599,765,9 600,518,6 602,351,4 724,93,1;246:54,948,11 125,97,1 356,602,7 356,1034,12 442,346,4 649,1033,12 656,268,3;247:64,1036,12 428,610,7 676,604,7;248:30,184,2 141,694,8 196,610,7 207,1120,13 382,946,11 674,608,7 702,783,9;249:57,608,7 288,1116,13 320,180,2 565,1035,12 622,1201,14;250:299,347,4 486,774,9 555,776,9 577,94,1 616,859,10;251:20,857,10 234,1201,14 240,780,9 388,1206,14 505,522,6 636,265,2 779,1200,14;252:151,1120,13 154,777,9 352,1030,12 433,1203,14 467,1207,14 560,1035,12;253:27,348,4 68,774,8 154,865,10 169,91,1 245,1117,13 404,1192,14 460,520,6 468,90,1 546,435,5 589,1029,12 690,1120,13;254:125,605,7 188,777,8 338,695,8 460,1118,13 476,693,8 617,693,8 712,265,3;255:246,862,9 263,610,7 535,949,10 583,354,4;256:26,1114,12 208,522,6 377,776,9 385,692,8 471,1114,13 556,1117,13;257:61,866,10 155,1121,13 441,525,6 627,182,2 677,267,2 769,525,6;258:23,681,8 37,607,7 407,858,10 413,856,10 517,180,1 527,949,11 536,1204,14 570,1118,13 631,946,11;259:277,609,7 496,866,10 497,95,0 596,866,10;260:143,181,2 635,85,1 642,84,1;261:119,263,2 159,351,4 225,97,1 225,1199,14 256,266,3 490,265,3;262:52,435,5 194,265,2 228,693,8 324,609,7 616,945,11 625,438,5;263:31,345,4 278,517,6 404,431,5 446,176,1 525,940,10 535,347,4 559,1198,14 633,1112,12;264:307,180,1 754,523,6;265:34,947,11 79,779,9 156,437,5 356,523,6 530,864,10 551,779,9 560,344,4 655,432,5 681,351,4;266:176,779,9 304,351,3 593,851,10;268:103,356,4 383,182,2 383,1037,12 389,189,2 453,784,9 468,870,10 687,1035,12;269:184,948,11 396,263,3 430,864,10 516,179,2 670,609,7 681,1028,12 687,1026,12 700,864,10 718,604,7 724,611,7;270:34,949,11 74,947,11 130,1033,12 264,518,6 298,1118,13 431,1032,12 481,1032,12 527,1035,12 540,598,7 546,605,7;271:103,950,11 370,596,7 416,1113,13 483,693,8 496,429,5 502,435,5 507,1035,12 579,1204,14 587,864,10 750,693,8;272:113,353,4 140,181,2 444,1034,12;273:173,1123,13 188,947,11 372,97,1 504,1124,13 758,1207,14;274:232,518,6 238,525,6 384,184,2 647,1206,14;275:59,607,7 171,515,6 172,776,9 369,940,11 515,606,7 616,266,3;276:58,688,8 377,430,5 383,437,5 405,1034,12 435,949,11 655,863,10;277:120,526,6 290,948,11 328,185,2 417,1117,13 472,1201,14 478,1207,14 514,946,11 664,182,2 756,441,5;278:23,517,6 215,1115,12 266,351,4;279:198,434,5 280,438,5 419,347,4 562,944,11 682,182,2;280:295,863,10 686,1199,14;281:256,1196,13 304,770,9 379,1196,14 465,339,4 609,1198,14 755,1112,13;282:84,265,3 90,272,3 124,690,8 343,781,9 419,777,9 519,271,3;283:406,950,11;284:202,178,2;285:25,522,6 138,522,6;286:287,525,6 371,269,3 740,862,10 746,869,10;287:19,524,6 89,860,10;288:129,440,5 264,352,4 509,267,3 653,695,8;289:90,695,8 227,1122,13 408,1205,14 409,953,11 483,1038,12 525,1036,12 576,102,1 625,1034,12 716,695,8;290:389,1120,13 617,1116,13 703,98,1 703,865,10;291:23,520,5 84,770,9 91,769,9 158,349,3 443,863,10;292:199,524,6 654,947,11;293:245,696,8 331,184,2 333,616,7 391,189,2 417,275,3 430,700,8;294:247,1108,13 275,1100,13 462,86,1 574,170,2;295:440,352,4 708,865,10;296:329,1113,13 338,512,6 345,511,6 424,522,6 446,692,8 467,942,11;297:335,258,3;298:225,686,8 362,434,5 434,1199,14;299:22,769,9 28,776,9 45,695,8 357,1032,12 421,522,6 422,97,1 704,605,7;301:194,858,10 492,179,2;302:410,1121,13 512,442,5 561,952,11 639,437,5;304:63,352,4 69,358,4 225,1116,13 471,1122,13 690,271,3;305:132,780,9 265,1029,12 277,694,8;306:494,771,9 514,1114,13 533,1117,13;307:142,858,10 149,1118,13 340,863,10 372,92,1 396,266,3 563,176,2 621,1204,14 696,771,9 774,348,4;308:32,863,10 49,864,10;309:166,1119,13 211,1116,13 443,950,11 466,612,7;310:71,436,5 311,521,6;311:77,780,9 105,695,8 208,695,8 492,1036,12;312:235,176,2 263,1112,12 309,264,3 385,171,2;313:67,441,5 121,1201,14 249,436,5 256,356,4 392,259,2 399,1037,12 659,267,3 676,180,2;314:80,103,1 156,1124,13 166,184,2 193,783,9 248,268,3 343,869,10 374,776,9 540,1033,12 598,697,8 722,1120,13 725,698,8 764,869,10;315:109,604,6 206,345,4 364,1204,14 382,605,7 429,93,0 446,1199,14 452,1206,14 586,263,3 592,270,3 680,267,3;316:581,953,11 658,437,4;317:293,951,11 408,689,8 652,1035,12 693,951,11;318:283,96,1 433,1202,14 571,1028,12 641,1117,13 758,352,4;319:161,696,8 388,1122,13 436,780,9 671,779,9 760,690,8;320:214,270,3 343,441,5 402,941,11 524,97,1;321:117,696,8 150,781,9 485,1122,13 548,1205,14;322:242,691,8 252,269,3 259,772,9 273,610,7 288,1195,14 294,1202,14 302,1200,14 307,440,5 335,433,5 403,777,9 417,354,4 464,695,8 491,864,10 524,438,5 539,352,3 669,1121,13 710,1207,14 719,1036,12;323:268,1200,14 322,1111,13 430,179,2 439,98,1 568,1114,13 713,521,6;324:166,95,1 277,1196,14 592,352,4 705,1207,14 717,1115,13;325:42,1126,13 165,186,2 173,786,9 267,1126,13 297,1210,14 302,1124,13 323,1201,14 329,1208,14 436,1211,14 773,1042,12;326:218,1204,14 323,357,4 416,1123,13 630,1122,13 645,1037,12;327:52,188,2 52,272,3;328:16,1027,12 40,1031,12 65,1120,13 317,349,4 444,1035,12 571,354,4;329:227,349,3 313,693,8 428,694,8 432,519,6 465,693,8;330:93,1120,13 524,951,11;331:180,351,4 186,358,4 427,778,9 549,439,4 679,866,10 682,1119,13 704,1205,14 755,696,8;332:70,524,6 357,606,6;333:670,346,3;334:349,943,11 371,525,6;335:44,437,5 120,267,3 131,1033,12 219,690,7 297,1117,13 579,691,7 666,1111,13 693,352,4;336:179,770,9 564,1199,14 712,524,6;337:157,98,1 255,1205,14 436,438,5 553,94,1 588,1117,12 677,180,2 677,350,4;338:37,524,6 297,940,10 417,606,7;339:244,1119,13 319,177,2 360,777,9 593,1034,12 658,1114,13 664,1121,13;340:213,1118,13 316,1122,13 346,264,3 352,262,3 653,352,4 744,953,11;341:17,181,2 23,188,2 34,96,1 306,187,2 417,1204,14;342:78,352,4 618,518,6 725,1034,12;343:18,182,1 114,949,11 241,1118,13 446,692,8 532,862,10 717,175,1;344:31,866,10 315,1119,12;345:160,942,10 181,1033,12 322,96,1 364,92,1 391,774,9 405,350,3 582,91,1 746,90,1;346:260,769,9 266,776,9;347:320,271,3 633,781,9;348:99,770,9 105,777,9 167,771,9 173,777,9 332,91,1 449,1026,12;349:373,946,11 482,935,11 668,776,9;351:514,192,1;352:82,1120,13 117,1205,14 350,436,5 574,265,3 580,264,3;353:16,1033,12 106,1121,13 112,1127,13 165,694,8 333,612,7 352,97,1;354:294,770,9;355:24,339,3 237,948,11 369,436,5 472,861,10 495,605,6 516,1198,14 548,604,6 722,692,8;356:123,611,7 289,1032,12 427,1195,14 433,1201,14 455,946,11 471,1120,13 487,94,1 658,519,6 660,1202,14;357:175,1036,12;358:158,1110,13 164,1116,13 466,426,4 604,946,11 704,183,2;359:80,611,7 351,774,9 358,773,9 442,521,6 448,527,6 541,268,3 597,98,1 693,180,1 780,1206,14;360:496,781,9 570,692,8;361:133,1033,12 337,266,3 711,92,1;362:23,785,9 142,357,3 281,1041,12 650,100,1;363:149,95,1 427,1205,14 598,774,9 649,779,9 722,518,6;364:416,945,11 477,1202,14 614,1116,13 715,690,8;365:144,1118,13 196,440,5 272,1030,12 649,95,1 773,1206,14;366:286,352,4 429,101,1 472,782,9;367:328,947,11 456,271,3 510,944,11 536,867,10 595,607,7 767,1036,12;368:252,697,8 272,522,6 286,266,3 319,436,5;369:74,511,6 658,608,7 661,1204,14 698,605,7 755,433,5;370:56,1035,12 107,950,11 174,347,4 445,269,3 497,950,11 687,90,1;371:139,776,9 169,184,2 249,180,2 619,264,3;372:185,432,5 563,183,2;373:172,1113,13 292,607,6 428,92,1 495,271,3;374:185,354,4 205,690,8 638,349,4 644,356,4;375:447,99,1 448,348,4 454,355,4 575,434,5;376:453,1203,14 629,1199,14;378:525,772,9 537,1194,13;379:97,606,6 308,1116,13 314,1123,13 323,1120,13 371,266,3 640,688,8;380:167,944,11 215,599,7 695,182,2 708,89,1 714,95,1;381:417,1202,14 423,1208,14;382:188,776,9 558,601,7 565,599,7 579,87,1 694,1207,14 707,524,6;385:476,178,2;386:63,350,4 147,94,1 296,946,10 416,690,8 566,1116,13 605,691,8;387:96,434,5 102,441,5;388:66,268,3 110,260,3 124,91,1 254,352,4 530,858,10;389:392,351,3 419,351,4 480,1199,14 486,1206,14 664,949,11;390:19,942,11 122,1204,14 291,1207,14 350,1121,13;391:544,1033,11 606,860,10 723,950,11;392:80,690,8 86,697,8 293,1208,14 384,606,7 390,613,7 399,441,5 558,1032,12;393:110,1122,13 123,950,11 129,957,11 411,700,8 420,954,11;394:19,1025,12 174,348,3 633,942,11;395:130,698,8 325,1207,14 665,354,4 674,1208,14;396:179,180,1 262,180,1 307,181,2 519,522,6 664,776,9;397:264,438,5 632,266,3 639,273,3 745,356,4 760,1206,14;398:98,523,6 108,1204,14 348,264,3 390,1198,14 439,431,5 441,1029,12 483,1119,13 571,519,6 774,1198,14;399:252,354,4 621,1119,13;400:298,945,11;401:221,865,10 352,1204,14;402:540,604,6;403:106,691,8 444,770,9 450,777,9 459,770,9 650,943,11;404:164,1037,12 374,1200,14;405:88,1122,13 279,440,5 297,354,3 465,696,8;406:18,606,7 24,613,7 636,1201,14 642,1207,14;407:23,689,8 92,1034,12 414,773,9 441,603,7 447,610,7 626,429,5;408:229,775,9 401,859,10 676,689,8;409:339,179,2 586,265,3;410:17,1038,11 37,103,1 347,440,5 353,447,5 488,1038,12 490,1201,14 539,438,5 545,445,5;411:103,696,8 171,520,6 712,695,8;412:97,606,7 127,945,11 603,436,4;413:26,430,5 138,257,3 144,264,3 429,87,1 436,86,1;414:185,775,9 588,688,8 734,938,11;415:118,528,6;416:632,1028,12;417:373,95,1 468,175,2 474,181,2;418:276,522,5 542,1029,12 557,604,7 563,611,7 631,1029,12;419:376,780,9 475,1120,13 551,1200,14;420:109,432,5 177,939,11 273,848,10 345,171,2 351,178,2 510,1190,14 511,767,9 516,1196,14 610,90,1 710,425,5 723,687,8;421:380,93,1 415,694,8 698,434,5 704,441,5;422:21,178,1 43,178,1;423:83,772,9 89,771,9 144,780,9 193,601,7 227,349,4 361,865,10 416,183,2 474,1120,13 667,1119,13;424:233,1029,11 311,947,11 517,1199,14;425:100,359,4 339,442,5 415,955,11 623,1122,13;426:211,862,10 479,1200,14 678,180,2 713,865,10 758,1204,14;427:76,526,6 323,779,9 330,778,9 368,606,7 375,613,7 674,699,8 699,439,5;428:19,429,5 23,1201,13 691,1028,12;429:218,1042,12 318,1119,13 521,1126,13 734,1212,14;430:220,358,4 371,354,3 381,96,1 387,102,1;431:223,354,3 288,94,1 438,88,1 555,868,10;432:30,347,4 35,1115,13 41,1122,13 225,857,10 330,519,6 338,1200,14 464,91,1 485,94,1;433:31,691,7 544,1202,13 614,179,2;434:184,342,4 305,267,3 384,517,6 390,524,6 558,516,5 715,430,4;435:27,1202,13 274,87,1 334,517,6 394,1118,13 485,345,4 506,1116,12;436:22,598,7 26,1028,12 478,1201,14 537,179,1 617,1116,13 703,90,1;437:25,859,10 295,693,8 295,1118,13 333,941,11 339,940,11 391,1032,12 554,345,4 771,1198,14;438:19,942,11 25,948,11 362,428,5 427,174,2 723,97,1;439:22,869,9 41,864,9 103,1039,12 379,948,11 420,1118,13 426,1125,13 628,782,9 660,184,2 711,698,8;440:705,1196,13;441:216,177,2 283,263,3 308,861,10 311,431,5 323,1113,12 390,422,5 434,945,11 726,774,9;442:26,607,6 80,1031,11 190,182,2 375,864,10 442,180,2 678,524,6;443:132,1036,12 191,939,11 198,938,11 214,356,4 493,1122,13 700,358,4;444:41,523,6 300,1119,13 305,1034,12 356,94,0 431,1114,13 437,1120,13 478,864,10 592,518,6 739,352,4;445:238,1119,13 416,1122,13 433,782,9 437,951,11 490,782,9 523,691,8 546,780,9 565,1120,13 619,781,9 626,1205,14 761,867,10 772,270,3 772,355,4;446:67,690,7 128,438,4 355,606,7 360,612,7 777,440,5;447:26,264,2 225,257,3 253,691,8 409,1027,11 550,1118,13 635,522,6 672,182,2;448:369,610,7 419,1204,14 694,862,10 754,1117,13;450:535,93,1 541,100,1 580,1123,13;451:103,864,10 334,1034,12 491,1117,13;453:375,182,2 438,515,6;454:169,866,10 191,1119,13;455:16,518,6 61,264,3 96,265,3 662,778,9;456:187,433,5 193,439,5 308,97,1 520,1106,13;457:205,429,4 233,774,9 393,438,5 418,1202,14 465,179,2 623,1204,14 751,1202,14;458:39,520,6 232,521,6 391,941,11 532,943,11 538,950,11 676,179,2;459:17,1107,13 23,1105,13 91,1034,12 123,94,1 510,1031,12 555,1197,14 562,1116,13 562,1196,14 568,1122,13 575,267,3 602,346,4 654,1033,12 704,263,3 745,432,5 751,431,5;460:23,270,3 411,692,8 458,692,8 586,435,5 593,442,5;461:354,432,5 383,86,1 584,770,9;462:23,602,7 323,1108,13 392,175,2 648,95,1;463:302,1038,12 443,440,4 497,613,7 665,269,2;464:199,519,6 516,174,2 602,435,5;465:483,688,8 495,353,4 501,860,10 519,344,4 525,351,4 598,438,5;466:335,524,6 354,1196,14 391,863,10 415,93,1 577,1118,13 700,1199,14;467:138,436,5 627,1114,13 669,948,11;468:248,1036,12 493,694,7;469:16,770,9 22,777,9 69,692,8 214,1202,14 663,1032,11 674,778,9;470:99,181,2 260,950,11 328,778,9 378,431,5 555,355,4 712,520,6;471:315,1109,13;472:30,518,6 275,435,5 356,93,1 444,1120,13 689,184,2;473:233,99,1 620,93,1 627,92,1;474:240,97,1 248,434,4 298,523,6 330,946,11 348,1199,14 391,521,6 483,1199,14 498,522,6;475:338,355,4 449,180,2 733,610,7;476:418,98,1 453,354,4 680,181,2;477:222,1206,14 412,610,7 437,1206,14 445,1036,12;478:253,513,6 374,602,7 656,350,4;479:91,609,7 250,444,5 298,1124,13 377,869,10 432,1209,14 539,359,4;480:89,515,6 95,522,6 357,693,8 398,1036,12 567,96,1 745,605,7 761,182,2;481:19,350,4 36,691,8 55,780,9 90,182,2 111,775,9 117,781,9 156,524,6 361,693,8 408,1204,14 530,99,1 549,771,9 555,770,9;482:20,1020,12 26,1017,12 401,1023,11 431,261,3 545,1031,12 580,94,1;483:64,693,7 132,1201,14;484:24,1021,12 81,772,9 133,1104,13 310,1114,12 536,859,9 714,938,11;485:20,345,4 26,343,4 155,510,5 554,778,9;486:197,98,1 427,95,1;487:610,856,10;488:16,944,11 133,599,7 140,598,7 208,438,4 280,606,6 359,1198,14 365,1205,14 406,436,5 484,1118,13 509,181,2 574,180,1 628,351,4;489:55,871,9 482,702,8;490:497,1026,12;491:87,167,2 382,861,9 480,91,1 555,1111,13 608,1025,12 615,1024,12;492:175,527,6;493:214,443,5 443,524,6 515,1037,12 755,1120,13;494:24,1030,11 139,1030,11 306,1115,13 312,92,1 359,1119,13 448,693,8;495:72,943,11 140,262,3 747,769,9 754,775,9;496:153,1205,14 615,780,9 659,348,4 665,355,4 733,1206,14;497:285,93,0;498:209,96,1 570,1029,12;499:88,861,10;501:401,256,3 664,686,8;502:192,861,9 357,776,9 495,1114,12;503:21,601,7 27,608,7 409,433,5 595,945,11 671,1203,14 696,343,4 774,1198,14;504:277,350,4 322,945,11 496,525,6 675,605,7;505:20,1113,13 311,185,2 335,608,7 435,100,1 449,100,1 755,352,4;506:122,1112,13 335,1195,14 506,1024,12 540,598,7 546,605,7 594,1191,14 595,860,10 600,1198,14 773,1114,13;507:689,865,10;508:87,520,6 90,778,9 102,438,5 169,99,1 170,609,6 314,101,1 525,609,6 596,1031,12 631,96,1;509:321,1121,13 753,1034,12;510:161,1029,12;511:143,1201,14 295,352,4;512:18,1114,13 22,861,10 29,868,10 103,270,3 150,1205,14 220,270,3 455,1036,12 468,1121,13 730,521,6 736,528,6;513:456,1202,14 568,695,8 648,1123,13 672,698,8 706,1208,14;514:241,434,5 247,441,5 365,1201,14 369,260,3 375,267,3 499,1120,13 549,779,9 651,353,4 673,431,5 676,97,1;515:220,359,4 303,1038,12 573,275,3;516:316,1202,14 322,436,5;517:211,1028,12 249,516,6 488,1036,12 563,1032,12 767,184,2;518:137,521,5 720,861,9;519:292,1201,13 461,180,2 635,863,9;520:546,178,2 720,343,4;521:66,351,3 353,98,0;522:18,437,4 255,853,10;523:19,346,3;524:74,612,6 170,352,4 461,90,1;525:149,526,5 263,1121,13 388,1206,14;526:111,863,10 194,1031,11 506,1203,14;527:121,186,2 143,688,8 271,693,8 377,268,3 378,688,8 383,274,3 494,441,5 516,1037,12;528:121,1106,13 166,1117,12 434,260,3;529:20,862,9 57,351,3 304,1118,12 384,1120,12 420,523,5 421,863,9 545,1032,11 702,947,10;530:57,781,8 387,1208,13 490,1207,13 666,949,10;531:305,694,8 447,1117,12;532:171,1034,12 643,861,9;534:20,347,3 420,348,4 422,944,11;535:20,520,5 728,350,3 775,947,11;536:94,1115,13 149,858,10 376,948,11 602,436,5;538:686,1028,12 760,1203,14;539:126,428,5;540:97,1036,12 530,775,9 536,781,9 570,520,6 576,527,6 584,945,11 584,1207,14 590,952,11 662,179,2;541:361,1198,14 367,1205,14 527,1118,13;542:24,865,10 48,355,4 245,348,4 359,951,11 440,349,4 509,264,3 515,271,3;543:142,520,6 149,526,6 211,180,2 497,186,2 597,101,1 696,1112,13;544:35,350,4 560,1029,12;545:634,262,3;546:21,1105,13 23,349,3 27,1112,13 169,350,3 372,689,8 425,1199,14;547:232,859,10 238,866,10 562,941,10 593,945,11 599,952,11;548:350,438,5 437,779,9 650,692,7;549:312,1197,14;550:388,688,8 426,177,2 432,183,2;551:468,1120,13 622,950,11 665,780,9 681,97,0 706,270,2;552:17,1027,12 80,516,6 375,178,1 623,1192,14;553:157,1108,13 278,688,8 285,695,8 552,520,5 607,1119,13;554:214,691,8 255,1200,14 295,1109,13;555:25,1120,12 206,860,10 215,602,7 221,608,7 575,438,5 758,1035,12;556:87,181,2 526,768,9 588,428,5;557:265,184,2 324,770,9 331,776,9 367,948,11 408,184,2 750,354,4 769,100,1;558:18,178,2 72,269,3 587,258,3 636,865,10;559:489,181,1 492,264,3;560:79,259,3 221,263,3 228,270,3;561:469,351,4 547,521,6;562:368,351,4 643,1124,12 730,777,9;563:405,775,9 411,782,9;564:73,426,4 146,349,3 342,520,5 741,1200,13;565:183,436,5;566:131,1031,12 244,694,8 712,1203,13;567:681,857,10;568:103,185,2 256,268,2 713,268,2;569:369,859,10 509,1199,13 571,173,2;570:162,950,11 199,267,2 444,263,3 450,269,3 686,865,9;571:424,772,9 482,181,2;572:105,356,4 334,440,5;573:389,1209,14 660,1208,14;574:404,523,6 518,1197,14 650,1036,12 756,1035,12;575:62,1114,13 82,519,5 147,1204,14 461,1200,14;576:307,94,1 502,342,4 511,176,2 667,1021,11;577:415,598,7 562,266,2 623,1103,12 741,1113,13 743,599,7;578:135,605,6;579:491,936,11;580:346,946,11 624,262,3 755,353,4;581:145,435,4 550,520,5 690,943,10 718,518,5;582:331,946,11 686,780,9;583:79,347,4 176,264,3 654,99,1 678,356,4;584:90,439,5 108,950,11 272,689,8 389,865,10 706,269,3;585:542,1205,13 719,354,4;586:226,696,8 401,1210,14 460,1124,13 778,694,8;587:110,436,5 210,1200,14 299,1199,14 396,1202,14 491,1117,13;588:361,1200,14 714,861,10 720,867,10 722,345,4;589:72,860,10 118,1203,14 397,691,8 506,353,4;591:173,1198,14 413,948,11 568,436,4;592:68,604,7 371,1200,14;593:190,948,11 357,443,5;594:425,777,9;595:748,1036,12;596:151,772,9 159,774,9 393,262,3 636,773,9 774,1199,14;597:198,1205,14 228,1204,14 289,1117,13 405,610,7 553,864,10 759,524,6;598:186,183,2 412,609,6 488,1121,13 577,1116,13;599:496,180,2 592,97,1 618,95,1 624,102,1;600:104,177,2 198,687,8;601:370,601,7 495,519,6 498,1204,13;602:700,860,10;603:70,266,3 214,610,7 377,1035,12;604:461,269,3'.split(';').forEach((x) => { const [p, l] = x.split(':'); LINE_FIX[p] = l.split(' ').map((m) => m.split(',').map(Number)); });
+    const INK = { warm: ['#15110D', '#F1E2D3', '#A67C4E'], white: ['#111111', '#F1E6D9', '#A67C4E'], cream: ['#15110D', '#EBDCBB', '#94703A'], sand: ['#17120B', '#D3C3A1', '#7E6033'], dark: ['#E8ECE6', '#38342A', '#C2A06A'], black: ['#E6E6E2', '#2C2A24', '#C2A06A'] };
+    const plain = new Set(); /* pages that could not be split safely: shown as printed */
+    const spread = (p) => store.view === 'wide' && p > 2 && !plain.has(p);
+    const rowLine = (y) => Math.max(0, Math.min(14, Math.round((y - 205.65) / LH)));
+    /* where the fifteen lines of a page stand */
+    function linesOf(p) {
+      const at = new Map(M[p - 1].map((r) => [rowLine(r[0]), r[0]]));
+      return Array.from({ length: 15 }, (_, l) => { let k = -99; at.forEach((_y, q) => { if (Math.abs(q - l) < Math.abs(k - l)) k = q; }); return at.get(k) + LH * (l - k) - 133; });
+    }
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    /* a printed pixel is a mix of white paper, black ink and the green of the ornaments: take the paper out, colour the other two */
+    function recolour(src, i, out, o, ink, tile) {
+      const r = src[i], g = src[i + 1], green = Math.max(0, Math.min(1, (g - r - 3) / 36)), black = Math.max(0, Math.min(1 - green, 1 - green - (r - green * 192) / 255)), a = green + black;
+      if (a < 0.012) return;
+      for (let c = 0; c < 3; c += 1) out[o + c] = (green * tile[c] + Math.min(1, black * 1.13) * ink[c]) / (green + Math.min(1, black * 1.13));
+      out[o + 3] = Math.min(255, Math.round((green + Math.min(1 - green, black * 1.13)) * 255));
+    }
+    function islands(px, w, h) {
+      const lab = new Int32Array(w * h), up = [0];
+      const find = (a) => { while (up[a] !== a) { up[a] = up[up[a]]; a = up[a]; } return a; };
+      for (let y = 0, i = 0; y < h; y += 1) for (let x = 0; x < w; x += 1, i += 1) {
+        const q = i * 4;
+        if (px[q] >= 250 && px[q + 1] >= 250 && px[q + 2] >= 250) continue;
+        let l = 0;
+        const join = (n) => { if (!n) return; if (!l) { l = find(n); return; } const a = find(n); if (a !== l) { if (a < l) { up[l] = a; l = a; } else up[a] = l; } };
+        if (x) join(lab[i - 1]);
+        if (y) { if (x) join(lab[i - w - 1]); join(lab[i - w]); if (x < w - 1) join(lab[i - w + 1]); }
+        if (!l) { l = up.length; up.push(l); }
+        lab[i] = l;
+      }
+      const box = new Map();
+      for (let y = 0, i = 0; y < h; y += 1) for (let x = 0; x < w; x += 1, i += 1) {
+        if (!lab[i]) continue;
+        const l = lab[i] = find(lab[i]), b = box.get(l);
+        if (!b) box.set(l, [x, y, x, y]); else { if (x < b[0]) b[0] = x; if (x > b[2]) b[2] = x; b[3] = y; }
+      }
+      return { lab, box };
+    }
+    /* the line of every island */
+    function sortIslands(box, p) {
+      const base = linesOf(p), fix = (LINE_FIX[p] || []).slice(), of = new Map();
+      box.forEach(([x0, y0, x1, y1], l) => {
+        if (y1 - y0 > 118) throw new Error('lines touch');
+        const f = fix.findIndex((m) => Math.abs(m[0] - x0) <= 2 && Math.abs(m[1] - y0) <= 2);
+        if (f >= 0) { of.set(l, fix[f][2]); fix.splice(f, 1); return; }
+        const c = y0 + (y1 - y0 + 1) / 2 + 14.5; let best = 0;
+        base.forEach((b, k) => { if (Math.abs(c - b) < Math.abs(c - base[best])) best = k; });
+        of.set(l, best);
+      });
+      if (fix.length) throw new Error('marks missing');
+      return { base, of };
+    }
+    /* the ayah number sits in a small ring of petals */
+    function rosette(g, x, y, tile, edge) {
+      g.save(); g.globalCompositeOperation = 'destination-over'; g.translate(x, y); g.strokeStyle = edge; g.fillStyle = tile; g.lineJoin = 'round';
+      const ring = (r, d, n) => { g.beginPath(); for (let i = 0; i <= 96; i += 1) { const t = (i / 96) * Math.PI * 2, q = r + d * Math.abs(Math.cos((n / 2) * t)); g[i ? 'lineTo' : 'moveTo'](Math.sin(t) * q, -Math.cos(t) * q * 1.1); } g.closePath(); };
+      g.lineWidth = 1.3; ring(16.2, 0, 2); g.stroke();
+      g.beginPath(); [-1, 1].forEach((s) => { g.moveTo(-5, s * 21); g.quadraticCurveTo(-1.5, s * 23.5, 0, s * 28.5); g.quadraticCurveTo(1.5, s * 23.5, 5, s * 21); }); g.stroke();
+      ring(18.6, 2.4, 12); g.stroke(); g.fill();
+      g.restore();
+    }
+    async function pagePixels(blob, x, y, w, h) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      let im, url = '';
+      if (window.createImageBitmap) im = await createImageBitmap(blob).catch(() => null);
+      if (!im) { im = new Image(); url = URL.createObjectURL(blob); im.src = url; await im.decode(); }
+      g.drawImage(im, -x, -y);
+      if (im.close) im.close(); if (url) URL.revokeObjectURL(url);
+      return g.getImageData(0, 0, w, h).data;
+    }
+    const inkNow = () => INK[card.dataset.paper] || INK.warm;
+    /* pages 1 and 2, and any page that could not be split: only the colours change */
+    async function paintWhole(blob) {
+      const px = await pagePixels(blob, 0, 0, 1080, 1563), c = document.createElement('canvas'), out = new ImageData(1080, 1563), [ink, tile] = inkNow().map(rgb);
+      for (let i = 0; i < px.length; i += 4) if (px[i] < 252 || px[i + 1] < 252) recolour(px, i, out.data, i, ink, tile);
+      c.width = 1080; c.height = 1563; c.getContext('2d').putImageData(out, 0, 0);
+      return c;
+    }
+    function splitPage(px, p) {
+      const { lab, box } = islands(px, TW, TH), { base, of } = sortIslands(box, p), colours = inkNow(), [ink, tile] = colours.map(rgb);
+      const lines = base.map((b) => ({ b, y0: 1e9, y1: -1 }));
+      box.forEach((b, l) => { const n = lines[of.get(l)]; n.y0 = Math.min(n.y0, b[1]); n.y1 = Math.max(n.y1, b[3]); });
+      lines.forEach((n) => { if (n.y1 >= 0) { n.y0 -= 5; n.y1 += 5; n.h = n.y1 - n.y0 + 1; n.d = new ImageData(TW, n.h); } });
+      const ends = [], ringed = new Set();
+      M[p - 1].forEach(([y, code, xs]) => { const x0 = p % 2 ? 69 : 203; for (let i = 0; i < code.length; i += 1) if (code[i] === 'e') ends.push([(xs[i] + xs[i + 1]) / 2 - x0, rowLine(y)]); });
+      const rings = [];
+      box.forEach((b, l) => { const w = b[2] - b[0], h = b[3] - b[1], cx = (b[0] + b[2]) / 2; if (w > 28 && w < 62 && h > 38 && h < 78) { const e = ends.find((x) => x[1] === of.get(l) && Math.abs(x[0] - cx) < 24); if (e) { ringed.add(l); rings.push([cx, (b[1] + b[3]) / 2, e[1]]); } } });
+      for (let i = 0, y = 0; y < TH; y += 1) for (let x = 0; x < TW; x += 1, i += 1) {
+        const l = lab[i];
+        if (!l) continue;
+        const n = lines[of.get(l)], o = ((y - n.y0) * TW + x) * 4, d = n.d.data;
+        if (ringed.has(l)) { const r = px[i * 4], a = Math.max(0, Math.min(1, (192 - r) / 160)); if (a > 0.03 && y > 0) { const near = px[i * 4 + 1] < 215; if (near) { d[o] = ink[0]; d[o + 1] = ink[1]; d[o + 2] = ink[2]; d[o + 3] = a * 255; } } } else recolour(px, i * 4, d, o, ink, tile);
+      }
+      return lines.map((n, k) => {
+        if (n.y1 < 0) return null;
+        const c = document.createElement('canvas'); c.width = TW; c.height = n.h;
+        const g = c.getContext('2d'); g.putImageData(n.d, 0, 0);
+        rings.forEach((r) => { if (r[2] === k) rosette(g, r[0] + 0.5, r[1] - n.y0 + 0.5, colours[1], colours[2]); });
+        c.style.height = `calc(var(--k) * ${n.h}px)`; c.style.top = `calc(var(--p) / 2 + var(--k) * ${(14.5 - (n.b - n.y0)).toFixed(2)}px)`;
+        return c;
+      });
+    }
+    window.hisnLines = (px, p) => { const { box } = islands(px, TW, TH), { of } = sortIslands(box, p); return [...box].map(([l, b]) => [b[0], b[1], of.get(l)]); };
+    function wideShell(p, stage) {
+      const x0 = p % 2 ? 69 : 203, rub = RUB.findIndex(([s, a]) => pageOf(s, a) === p);
+      const names = surahsOn(p).map((s) => `سُورَةُ ${Q.s[s - 1][0]}`);
+      stage.innerHTML = '<div class="ml-top"><span></span><span></span></div><div class="ml-body"></div><div class="ml-foot"><span></span><b></b><span></span></div>';
+      stage.querySelector('.ml-top').firstChild.textContent = L(`الجزء ${num(juzOf(...Q.pages[p - 1]))}`, `Juz ${num(juzOf(...Q.pages[p - 1]))}`);
+      stage.querySelector('.ml-top').lastChild.textContent = isEn() ? surahsOn(p).map(surahName).join(', ') : names.slice(0, 3).map((x) => x.replace('سُورَةُ', 'سورة')).join('، ');
+      stage.querySelector('.ml-foot b').textContent = num(p);
+      if (rub >= 0) stage.querySelector('.ml-foot').firstChild.textContent = rubName(rub);
+      const body = stage.children[1];
+      for (let i = 0; i < 15; i += 1) { const d = document.createElement('div'); d.className = 'ml'; d.style.setProperty('--i', i); body.appendChild(d); }
+      return (b) => { const el = body.children[b.line]; return { box: el, css: `left:${(((b.x - x0) / TW) * 100).toFixed(2)}%;width:${((b.wd / TW) * 100).toFixed(2)}%` }; };
     }
     /* Which part of the 1080 x 1563 page is shown. The printed frame sits at the same place on every odd page and every even page,
        so cutting only the empty outer margin puts it exactly in the middle. Pages 1 and 2 have a smaller panel of their own. */
     function cropOf(p) {
       const v = store.view;
       if (v === 'full') return [0, 0, 1080, 1563];
-      if (p <= 2) { const mid = p === 1 ? 546 : 533, w = v === 'zoom' ? 690 : 740, h = v === 'zoom' ? 1040 : 1217; return [mid - w / 2, 784 - h / 2, w, h]; }
-      return v === 'zoom' ? [p % 2 ? 69 : 203, 133, 808, 1302] : [p % 2 ? 0 : 134, 2, 946, 1556];
+      if (p <= 2) { const mid = p === 1 ? 546 : 533, w = 740, h = 1217; return [mid - w / 2, 784 - h / 2, w, h]; }
+      return v === 'wide' ? [p % 2 ? 69 : 203, 133, 808, 1302] : [p % 2 ? 0 : 134, 2, 946, 1556];
     }
     /* The page has the whole screen. The title and the buttons lie on top of it and come and go with a tap;
        they only take room of their own while something needs them: hiding, reciting, the player, or if they are pinned */
@@ -6610,18 +6874,36 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     function layoutPage(p) {
       const slide = slideOf(p), view = slide && slide.querySelector('.m-view');
       if (!view || !geo) return;
+      if (view.classList.contains('is-wide')) {
+        const rows = 15 * LH, room = geo.ah - 58, most = Math.min(geo.aw - (geo.aw < 340 ? 14 : 20), 720);
+        let W = Math.min(most, (room / rows) * TW);
+        if (W < most * 0.8 && geo.aw < 600) W = most;
+        const k = W / TW, v = view.style;
+        v.width = `${W}px`; v.setProperty('--k', k.toFixed(5)); v.setProperty('--p', `${Math.max(LH * k, Math.min(LH * k * 1.55, room / 15)).toFixed(3)}px`);
+        return;
+      }
       const [x, y, w, h] = cropOf(p);
-      let W = store.view === 'zoom' ? geo.aw : Math.min(geo.aw, geo.ah * (w / h));
+      let W = Math.min(geo.aw, geo.ah * (w / h));
       if (W < geo.aw * 0.74 && geo.aw < 600) W = geo.aw; /* a short screen: keep the script readable and let the page scroll */
       const k = W / w, st = view.firstChild.style;
       view.style.width = `${W}px`; view.style.height = `${h * k}px`;
       st.width = `${1080 * k}px`; st.height = `${1563 * k}px`; st.left = `${-x * k}px`; st.top = `${-y * k}px`;
     }
+    /* one page at a time, the one being read first */
+    let turn = Promise.resolve();
+    function wideTurn(p, job) {
+      if (p === cur) return job();
+      turn = turn.catch(() => {}).then(() => new Promise((ok) => setTimeout(ok, 160))).then(job);
+      return turn;
+    }
+    function repaint() { if (!track || store.view !== 'wide') return; [...track.children].forEach((x) => { x.textContent = ''; }); showPage(cur); }
     function buildPage(p) {
       const slide = slideOf(p);
       if (!slide || slide.firstChild) return;
       const view = document.createElement('div'), stage = document.createElement('div'), img = new Image();
-      view.className = 'm-view'; stage.className = 'm-stage'; stage.dir = 'ltr';
+      const wide = spread(p), tint = store.view === 'wide';
+      view.className = `m-view${wide ? ' is-wide' : ''}`; stage.className = 'm-stage'; stage.dir = 'ltr';
+      const place = wide ? wideShell(p, stage) : null;
       img.alt = L(`صفحة ${num(p)} من المصحف`, `Mushaf page ${num(p)}`); img.width = 1080; img.height = 1563; img.draggable = false; img.decoding = 'async';
       slide.classList.add('is-loading');
       let src = '';
@@ -6640,18 +6922,29 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         slide.appendChild(m);
       };
       img.onerror = missing;
-      loadPage(p).then((blob) => { if (!slide.contains(stage)) return; src = URL.createObjectURL(blob); img.src = src; }).catch(missing);
-      stage.appendChild(img);
+      if (tint) loadPage(p).then((blob) => wideTurn(p, async () => {
+        if (!slide.contains(stage)) return;
+        if (!wide) { const c = await paintWhole(blob); if (slide.contains(stage)) { stage.prepend(c); slide.classList.remove('is-loading'); } return; }
+        const px = await pagePixels(blob, p % 2 ? 69 : 203, 133, TW, TH);
+        if (!slide.contains(stage)) return;
+        let list;
+        try { list = splitPage(px, p); } catch { plain.add(p); slide.textContent = ''; buildPage(p); return; }
+        list.forEach((c, i) => { if (c) stage.children[1].children[i].prepend(c); });
+        slide.classList.remove('is-loading');
+      })).catch(missing);
+      else loadPage(p).then((blob) => { if (!slide.contains(stage)) return; src = URL.createObjectURL(blob); img.src = src; }).catch(missing);
+      if (!tint) stage.appendChild(img);
       boxesFor(p).forEach((b) => {
         let el = R && R.boxes && b.s === R.s && b.w ? R.boxes.get(`${b.a}:${b.w}`) : null;
         const k = `${b.s}:${b.a}`;
         if (!el) { el = document.createElement('span'); el.className = 'mw'; if (R && R.boxes) el.classList.add(b.s === R.s && b.a >= R.from && b.a <= R.to ? 'side' : 'out'); }
-        el.dataset.k = k; el.dataset.w = b.w; el.style.cssText = b.css;
+        const at = place && place(b);
+        el.dataset.k = k; el.dataset.w = b.w; el.style.cssText = at ? at.css : b.css;
         el.classList.toggle('marked', isMarked(b.s, b.a));
         el.classList.toggle('playing', k === playingKey);
         el.classList.toggle('hid', Boolean(H) && !R && hiddenWord(k, b.w));
         if (b.end) el.classList.add('end');
-        stage.appendChild(el);
+        (at ? at.box : stage).appendChild(el);
       });
       view.appendChild(stage); slide.appendChild(view);
       layoutPage(p);
@@ -6740,14 +7033,16 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     pagerSurah.addEventListener('change', () => { const s = +pagerSurah.value; pagerAyah.innerHTML = ''; pagerSync(s, 1); });
     pagerAyah.addEventListener('change', () => pagerSync(+pagerSurah.value, +pagerAyah.value));
     $('pagerJuz').addEventListener('click', (e) => { const b = e.target.closest('[data-juz]'); if (b) pagerSync(...Q.juz[+b.dataset.juz - 1]); });
-    const pagerDone = () => { $('pagerOverlay').classList.remove('open'); pagerNum.blur(); openSurah(...pagerAt); };
+    const pagerDone = () => { $('pagerOverlay').classList.remove('open'); pagerNum.blur(); leaveFrom(); openSurah(...pagerAt); arrived(); };
     $('pagerGo').addEventListener('click', pagerDone);
     pagerNum.addEventListener('keydown', (e) => { if (e.key === 'Enter') pagerDone(); });
 
     /* ---- how the page is shown ---- */
     function syncPaper() {
       const theme = document.documentElement.dataset.theme;
-      card.dataset.paper = store.paper !== 'auto' ? store.paper : { mid: 'sand', dark: 'dark', amoled: 'black' }[theme] || 'white';
+      const was = card.dataset.paper;
+      card.dataset.paper = store.paper !== 'auto' ? store.paper : { mid: 'sand', dark: 'dark', amoled: 'black' }[theme] || 'warm';
+      if (was && was !== card.dataset.paper && reading() && inPages()) repaint();
       document.body.dataset.paper = inPages() && reading() ? card.dataset.paper : '';
     }
     /* the phone's own bars, where the browser can hide them (not on iPhone); it has to follow a tap */
@@ -6844,7 +7139,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const hiddenWord = (k, w) => w > 0 && !H.shown.has(`${k}:${w}`) && (H.mode === 'all' || (H.mode === 'first' ? w > 1 : w % 2 === 0));
     function setHide(on) {
       if (R || !Q || Boolean(H) === on) return;
-      if (on && !inPages()) { if (!M) return; store.view = 'frame'; shown = ''; }
+      if (on && !inPages()) { if (!M) return; store.view = 'wide'; shown = ''; }
       H = on ? { mode: store.hideMode, shown: new Set() } : null;
       if (on && playingKey) stopAll();
       if (!reading()) return;
@@ -6941,7 +7236,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (!b) return;
       const box = b.parentElement.id, v = b.dataset.v;
       if (box === 'listenQari') store.qari = v; else if (box === 'listenRange') lRange = v; else if (box === 'listenRep') store.rep = +v; else if (box === 'listenLoops') store.loops = +v;
-      persist(); syncListen();
+      persist(); syncListen(); syncNav();
     });
     lFromEl.addEventListener('change', () => { if (+lToEl.value < +lFromEl.value) lToEl.value = lFromEl.value; });
     lToEl.addEventListener('change', () => { if (+lToEl.value < +lFromEl.value) lFromEl.value = lToEl.value; });
@@ -7012,8 +7307,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     function heading() {
       const s = store.surah, p = inPages() && cur ? cur : pageOf(s, store.ayah);
       els.activeCatTitle.textContent = surahName(s);
-      if (!R) els.navIndex.textContent = L(`صفحة ${num(p)} · الجزء ${num(juzOf(...Q.pages[p - 1]))} · ${pageRub(p)}`, `Page ${num(p)} · Juz ${num(juzOf(...Q.pages[p - 1]))} · ${pageRub(p)}`);
-      syncMarkBtn();
+      if (!R) els.navIndex.textContent = L(`صفحة ${num(p)} · الجزء ${num(juzOf(...Q.pages[p - 1]))}`, `Page ${num(p)} · Juz ${num(juzOf(...Q.pages[p - 1]))}`);
+      syncMarkBtn(); syncNav();
     }
     window.hisnRenderSurah = function (force = false) {
       const s = store.surah;
@@ -7075,6 +7370,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     /* ---- the bottom bar: four buttons around the microphone, changing with what you are doing ---- */
     let dockRun = [];
     function setDock(items) {
+      $('qdPlay').classList.toggle('hidden', Boolean(R || H)); $('qdNav').classList.toggle('hidden', Boolean(R || H)); document.body.classList.toggle('q-busy', Boolean(R || H));
       dockRun = items.map((x) => x.run);
       [1, 2, 3, 4].forEach((i) => $(`qb${i}`).classList.toggle('hidden', i > items.length));
       items.forEach((x, i) => {
@@ -7088,16 +7384,16 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       hide: () => ({ ico: ICO.hide, text: L('إخفاء', 'Hide'), run: () => setHide(true), off: !M }),
       listen: () => ({ ico: ICO.play, text: L('استماع', 'Listen'), run: () => openListen() }),
       tafsir: () => ({ ico: ICO.tafsir, text: L('التفسير', 'Tafsir'), run: () => openTafsir(inPages() ? cur : pageOf(store.surah, store.ayah), [store.surah, store.ayah]) }),
-      index: () => ({ ico: ICO.index, text: L('الفهرس', 'Index'), run: openPager }),
+      index: () => ({ ico: ICO.index, text: L('الفهرس', 'Index'), run: () => openIndex() }),
       mark: () => ({ ico: ICO.mark, text: L('علامة', 'Bookmark'), run: () => $('qMarkBtn').click() }),
-      zoom: () => ({ ico: ICO.zoom, text: store.view === 'zoom' ? L('الصفحة', 'Full page') : L('تكبير', 'Larger'), run: () => { setView(store.view === 'zoom' ? 'frame' : 'zoom'); syncDock(); }, off: !M }),
+      zoom: () => ({ ico: ICO.zoom, text: store.view === 'wide' ? L('المطبوعة', 'Printed') : L('ملء الشاشة', 'Fill'), run: () => { setView(store.view === 'wide' ? 'frame' : 'wide'); syncDock(); }, off: !M }),
       night: () => { const dark = ['dark', 'black'].includes(card.dataset.paper); return { ico: ICO.night, text: dark ? L('ورق فاتح', 'Light') : L('ورق داكن', 'Dark'), run: () => { store.paper = dark ? 'white' : 'black'; persist(); syncPaper(); syncDock(); }, off: !inPages() }; },
       options: () => ({ ico: ICO.options, text: L('الخيارات', 'Options'), run: openOptions })
     };
     function syncDock() {
       dock.classList.remove('is-reciting');
       $('quranStrip').classList.toggle('hidden', !H);
-      dock.dataset.n = H ? 4 : store.bar.length;
+      $('qdTools').dataset.n = H ? 4 : store.bar.length;
       if (H) setDock([{ ico: ICO.word, text: L('كلمة', 'Word'), run: showWord }, { ico: ICO.ayah, text: L('آية', 'Ayah'), run: showAyah }, { ico: ICO.hide, text: L('أظهر الكل', 'Show all'), run: hideAgain }, { ico: ICO.close, text: L('إنهاء', 'Done'), run: () => setHide(false) }]);
 else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       if (H) syncHideLabel();
@@ -7114,7 +7410,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     const dropPress = () => { if (!press) return; clearTimeout(press.timer); if (!press.done) card.querySelectorAll('.pressing').forEach((x) => x.classList.remove('pressing')); press = null; };
     function longPress(at) {
       eatClick = Date.now() + 700;
-      if (navigator.vibrate) navigator.vibrate(18);
+      vibe('soft');
       openAyah(...at);
     }
     card.addEventListener('pointerdown', (e) => {
@@ -7184,7 +7480,49 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       else if (act === 'listen-on') play(ayahList([s, a], [s + 1, 1]), store.rep);
       else if (act === 'listen-more') openListen([s, a]);
     }));
-    const SHEETS = ['reciteOverlay', 'ayahOverlay', 'reportOverlay', 'pagerOverlay', 'listenOverlay', 'viewOverlay', 'tafsirOverlay'];
+    /* ---- index, search, slider and the way back ---- */
+    const idxBox = $('indexPane'), idxField = $('indexSearch'), thumb = $('qdThumb'), slider = $('qdRange');
+    const herePage = () => (inPages() && cur ? cur : Q ? pageOf(store.surah, store.ayah) : 1);
+    let leftPage = 0;
+    /* call before a jump and after it: the page you came from stays one tap away */
+    const leaveFrom = () => { leftPage = herePage(); };
+    const arrived = () => { if (leftPage && leftPage !== herePage()) { store.back = leftPage; persist(); } leftPage = 0; syncNav(); };
+    function openIndex(find) {
+      if (R || H || !Q) return;
+      idxField.value = ''; renderPane(idxBox, idxField);
+      $('indexOverlay').classList.add('open'); idxBox.scrollTop = 0;
+      const h = idxBox.querySelector('.is-here'); if (h && !find) idxBox.scrollTop = h.offsetTop - idxBox.offsetTop - 120;
+      if (find) idxField.focus();
+    }
+    idxField.addEventListener('input', () => { renderPane(idxBox, idxField); idxBox.scrollTop = 0; });
+    idxField.addEventListener('keydown', (e) => { if (e.key === 'Enter') idxField.blur(); });
+    idxBox.addEventListener('click', (e) => { if (e.target.closest('.q-row, .q-rubs button, .q-side') && !(store.seg === 'marks' && e.target.closest('.q-side'))) leaveFrom(); }, true);
+    idxBox.addEventListener('click', (e) => { if (leftPage && e.target.closest('.q-row, .q-rubs button, .q-side')) { idxField.blur(); $('indexOverlay').classList.remove('open'); arrived(); } });
+    $('qIndexBtn').addEventListener('click', () => openIndex());
+    $('qdFind').addEventListener('click', () => openIndex(true));
+    function placeThumb(p) { thumb.textContent = num(p); thumb.style.insetInlineStart = `${((p - 1) / 603) * 100}%`; thumb.style.transform = `translateX(${((p - 1) / 603) * 100}%)`; }
+    function syncNav() {
+      if (!Q) return;
+      const p = herePage(), b = $('qdBack');
+      if (!sliding) { slider.value = p; placeThumb(p); }
+      const m = store.back && store.back !== p ? store.back : store.marks.map((x) => pageOf(x.s, x.a)).find((x) => x !== p);
+      b.dataset.p = m || ''; b.disabled = !m;
+      b.innerHTML = `${svg('<path d="M15 3l5 5-5 5"/><path d="M20 8H9a5 5 0 0 0 0 10h3"/>')}<span></span>`; b.lastChild.textContent = m ? num(m) : '';
+      b.setAttribute('aria-label', m ? L(`العودة إلى صفحة ${num(m)}`, `Back to page ${num(m)}`) : L('لا توجد صفحة سابقة', 'No earlier page'));
+      $('qdQari').firstChild.textContent = store.qari === 'husary' ? L('محمود خليل الحصري', 'Mahmoud Khalil Al-Husary') : L('محمد صديق المنشاوي', 'Mohamed Siddiq Al-Minshawi');
+    }
+    let sliding = false;
+    slider.addEventListener('input', () => {
+      sliding = true; clearTimeout(barsTimer);
+      const p = +slider.value, [s, a] = Q.pages[p - 1];
+      placeThumb(p); els.activeCatTitle.textContent = surahName(s); els.navIndex.textContent = L(`صفحة ${num(p)} · الجزء ${num(juzOf(s, a))}`, `Page ${num(p)} · Juz ${num(juzOf(s, a))}`);
+    });
+    slider.addEventListener('change', () => { sliding = false; leaveFrom(); openSurah(...Q.pages[+slider.value - 1]); arrived(); });
+    $('qdBack').addEventListener('click', () => { const p = +$('qdBack').dataset.p; if (!p) return; leaveFrom(); openSurah(...Q.pages[p - 1]); arrived(); });
+    $('qdQari').addEventListener('click', () => openListen());
+    $('apSub').addEventListener('click', () => { if (reading() && !R && !H) openListen(); });
+    $('qdGo').addEventListener('click', () => { if (!Q || R) return; const p = herePage(), first = inPages() && pageOf(store.surah, store.ayah) !== p ? Q.pages[p - 1] : [store.surah, store.ayah]; play(ayahList(first, [115, 1]), store.rep); });
+    const SHEETS = ['indexOverlay', 'reciteOverlay', 'ayahOverlay', 'reportOverlay', 'pagerOverlay', 'listenOverlay', 'viewOverlay', 'tafsirOverlay'];
     SHEETS.forEach((id) => {
       const ov = $(id);
       ov.addEventListener('click', (e) => { if ((e.target === ov && Date.now() > eatClick) || e.target.closest('[data-close-sheet]')) ov.classList.remove('open'); });
@@ -7593,7 +7931,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden && R && !R.closing) window.hisnStopReciting(); });
     const _refresh = window.hisnExtrasRefresh;
-    window.hisnExtrasRefresh = function () { if (!reading()) { if (R) abort(); if (H) { H = null; $('quranStrip').classList.add('hidden'); } clearTimeout(barsTimer); document.body.classList.remove('page-view', 'bars-off', 'head-off'); document.body.dataset.paper = ''; phoneFull(false); syncLamp(); } else if (Q && inPages()) syncPaper(); _refresh(); };
+    window.hisnExtrasRefresh = function () { if (!reading()) { if (R) abort(); if (H) { H = null; $('quranStrip').classList.add('hidden'); } clearTimeout(barsTimer); document.body.classList.remove('page-view', 'bars-off', 'head-off', 'q-busy'); document.body.dataset.paper = ''; phoneFull(false); syncLamp(); } else if (Q && inPages()) syncPaper(); _refresh(); };
     if (homePane === 'quran' || reading()) setTimeout(render, 0);
   })();
 
@@ -7693,7 +8031,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       const d = turn(q - shown), off = Math.round(Math.abs(d)), was = box.classList.contains('is-right');
       const right = !tilted && Math.abs(d) <= (was ? 6 : 4);
       box.classList.toggle('is-right', right);
-      if (right && !was && navigator.vibrate) navigator.vibrate(60);
+      if (right && !was) vibe('done');
       degEl.textContent = `${digits(off)}°`;
       const now = tilted ? 'tilt' : right ? 'right' : d > 0 ? 'cw' : 'ccw';
       if (now !== lastState) {
