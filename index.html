@@ -42,8 +42,6 @@
         var tc = { light: '#2F4F42', mid: '#28473A', dark: '#111916', amoled: '#000000' };
         var m = document.querySelector('meta[name="theme-color"]');
         if (m && tc[r]) m.setAttribute('content', tc[r]);
-        var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-        if (sb) sb.setAttribute('content', (r === 'dark' || r === 'amoled') ? 'black-translucent' : 'default');
       } catch (e) {}
     })();
   </script>
@@ -270,7 +268,7 @@
 
     body {
       display: flex; flex-direction: column; min-height: 100dvh;
-      padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 16px max(18px, env(safe-area-inset-bottom));
     }
 
     .app { width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; flex: 1; gap: 14px; }
@@ -1021,11 +1019,9 @@
 
 
     /* Home tabs: الرئيسية (now, prayer, streak) / الأذكار (sections) */
-    #homeMenu[data-pane="today"] .menu-caption,
-    #homeMenu[data-pane="today"] .menu-grid { display: none; }
-    #homeMenu[data-pane="athkar"] .now-card,
-    #homeMenu[data-pane="athkar"] .prayer-card,
-    #homeMenu[data-pane="athkar"] .streak-card { display: none; }
+    #homeMenu[data-pane="today"] > :not([data-in="today"]),
+    #homeMenu[data-pane="athkar"] > :not([data-in="athkar"]),
+    #homeMenu[data-pane="fav"] > :not([data-in="fav"]) { display: none; }
     #homeMenu { animation: paneIn 0.22s ease; }
     @keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     body.has-home-tabs { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -1047,24 +1043,6 @@
     .home-tab-badge:empty { display: none; }
     .home-tab[aria-pressed="true"] .home-tab-badge { background: rgba(255, 255, 255, 0.18); color: inherit; }
     body.has-home-tabs .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
-
-    /* "Go to athkar" card on the home pane */
-    #homeMenu[data-pane="athkar"] .go-athkar-card { display: none; }
-    .go-athkar-card {
-      width: 100%; border: 1px solid var(--border); background: var(--card); border-radius: 18px;
-      padding: 13px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;
-      font-family: inherit; text-align: start; color: var(--ink); box-shadow: var(--shadow-sm);
-      transition: transform 0.14s ease, border-color 0.16s ease;
-    }
-    .go-athkar-card:hover { border-color: var(--border-strong); }
-    .go-athkar-card:active { transform: scale(0.98); }
-    .go-athkar-icon { width: 42px; height: 42px; border-radius: 13px; background: var(--sage-tint); color: var(--sage); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .go-athkar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .go-athkar-title { font-size: 0.96rem; font-weight: 700; color: var(--sage-dark); }
-    .go-athkar-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
-    .go-athkar-track { height: 4px; border-radius: 99px; background: var(--ring-track); overflow: hidden; margin-top: 3px; }
-    .go-athkar-fill { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--sage-btn), var(--gold)); transition: width 0.3s ease; }
-    .go-athkar-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 99px; background: var(--sage-btn); color: var(--sage-btn-ink); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
 
     /* Section reset (sub-header) + undo snackbar */
     .sub-reset-btn {
@@ -1108,9 +1086,6 @@
     .now-card > div:first-child { flex: 1 1 10em; min-width: 0; }
     .now-cta { flex-shrink: 0; }
     .now-chip { white-space: normal; line-height: 1.4; }
-    .go-athkar-card { flex-wrap: wrap; }
-    .go-athkar-text { flex: 1 1 10em; }
-    .go-athkar-cta { margin-inline-start: auto; }
     .menu-widget { gap: 10px; }
     .widget-main { min-width: 0; }
     .mini-widget { width: 2.9em; height: 2.9em; }
@@ -1129,7 +1104,6 @@
     .sheet-head h3 { min-width: 0; }
     .backup-row { grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); }
 
-    @media (max-width: 340px) { .sub-reset-btn span { display: none; } }
     @media (max-width: 370px) {
       body { padding-left: 12px; padding-right: 12px; }
       .header-actions { gap: 4px; }
@@ -1199,11 +1173,13 @@
     @media (max-width: 370px) { .brand-text h1 { font-size: 1.08rem; white-space: normal; } .brand { gap: 8px; } }
 
     /* English interface (left to right) */
-    html[lang="en"] .back-home-btn svg, html[lang="en"] .go-athkar-cta svg { transform: scaleX(-1); }
+    html[lang="en"] .back-home-btn svg { transform: scaleX(-1); }
 
     /* Living background: the sky follows the prayer times, hills and a faint star pattern stay behind the content */
-    html > body { background: none; }
-    [data-theme="light"] :is(.brand-text span, .menu-caption, .progress-meta, .nav-index) { color: #4C5852; }
+    /* A solid page colour, so the phone never fills the status bar or overscroll area with white */
+    html { background: var(--sky-a); }
+    html > body { background: var(--sky-a); isolation: isolate; }
+    [data-theme="light"] :is(.brand-text span, .progress-meta, .nav-index) { color: #4C5852; }
     .app-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 34%, var(--cream) 68%); transition: background 1s ease; }
     .app-bg::before {
       content: ''; position: absolute; inset: 0; background: var(--bg-star); opacity: var(--bg-star-o);
@@ -1253,6 +1229,146 @@
     .iq-dot.live { background: #8AD7AD; animation: iqPulse 1.2s ease-in-out infinite; }
     @keyframes iqPulse { 50% { opacity: 0.35; } }
 
+
+    /* ===== Bottom tabs ===== */
+    .home-tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 460px; width: calc(100% - 24px); }
+    .home-tab { flex-direction: column; gap: 3px; font-size: 0.72rem; line-height: 1.2; padding: 7px 2px 6px; }
+    .home-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .home-tab[data-pane="fav"][aria-pressed="true"] svg path { fill: currentColor; }
+    .home-tab:focus-visible, .cat-tile:focus-visible, .day-tile:focus-visible, .dhikr-row:focus-visible, .sec-hit:focus-visible, .icon-btn:focus-visible, .fav-btn:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+
+    /* ===== Home ===== */
+    .now-card { flex-wrap: wrap; row-gap: 10px; margin: 0; padding: 15px 16px; }
+    .now-title { font-size: 1.22rem; line-height: 1.35; color: var(--sage-dark); }
+    .now-cta { border: none; font-family: inherit; font-size: 0.88rem; padding: 10px 18px; cursor: pointer; }
+    .now-prog, .tile-bar { width: 100%; height: 5px; border-radius: 99px; background: var(--ring-track); overflow: hidden; }
+    .now-prog { display: block; }
+    .now-prog i, .tile-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--sage), var(--gold)); }
+    .now-chips { width: 100%; }
+    .prayer-times-strip.has-sunrise { grid-template-columns: repeat(6, 1fr); }
+    .pt-chip { padding: 7px 1px; }
+    .pt-time { font-size: 0.82rem; white-space: nowrap; }
+    .streak-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 14px 13px; border-radius: 22px; }
+    .day-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .day-head strong { display: block; font-size: 1rem; color: var(--sage-dark); }
+    .streak-pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; background: var(--gold-tint); border: 1px solid var(--gold-border); color: var(--gold-text); }
+    .streak-pill .streak-count { font-size: 0.82rem; color: inherit; }
+    .day-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .day-tile { border: none; background: transparent; font-family: inherit; color: var(--ink); cursor: pointer; padding: 4px 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .day-tile:active, .cat-tile:active, .dhikr-row:active, .sec-hit:active { transform: scale(0.97); }
+    .day-ring { position: relative; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+    .day-ico { position: relative; display: flex; color: var(--sage); }
+    .day-name { font-size: 0.8rem; font-weight: 700; color: var(--sage-dark); text-align: center; line-height: 1.25; }
+    .day-val { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .day-tile.is-done .mini-ring-fg { stroke: var(--gold); }
+    .day-tile.is-done .mini-ring-bg { fill: var(--gold-tint); }
+    .day-tile.is-done :is(.day-ico, .day-val) { color: var(--gold-text); }
+    .streak-days { margin-top: 0; }
+    #homeMenu > .now-ayah { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px 16px 12px; }
+
+    /* ===== Athkar: search and grouped sections ===== */
+    .search-box { position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 5; display: flex; align-items: center; gap: 9px; padding: 0 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); color: var(--muted); }
+    .search-box:focus-within { border-color: var(--sage); }
+    .search-box > svg { flex-shrink: 0; }
+    .search-box input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--ink); font-family: inherit; font-size: 1rem; padding: 12px 0; }
+    .search-box input::placeholder { color: var(--muted); opacity: 1; font-size: 0.9rem; }
+    .search-clear { flex-shrink: 0; width: 32px; height: 32px; margin-inline-end: -8px; border: none; border-radius: 50%; background: transparent; color: var(--muted); font-size: 0.95rem; cursor: pointer; }
+    .cat-groups, .search-results, .fav-pane { display: flex; flex-direction: column; }
+    .cat-groups { gap: 18px; padding-top: 4px; }
+    .search-results, .fav-pane { gap: 9px; }
+    .group-title { margin: 0 4px 9px; font-size: 0.98rem; font-weight: 700; color: var(--sage-dark); }
+    .tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (min-width: 560px) { .tile-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cat-tile { border: 1px solid var(--border); background: var(--card); border-radius: 17px; padding: 11px; font-family: inherit; text-align: start; color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; align-items: center; gap: 9px 10px; transition: transform 0.14s ease; }
+    .cat-tile .widget-icon { width: 38px; height: 38px; }
+    .cat-tile.is-done { border-color: var(--gold-border); background: linear-gradient(135deg, var(--card) 0%, var(--gold-tint) 100%), var(--card); }
+    .cat-tile.is-done .widget-icon { background: var(--gold-tint); color: var(--gold-text); }
+    .tile-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .tile-title { font-size: 0.92rem; font-weight: 700; line-height: 1.3; color: var(--sage-dark); }
+    .tile-sub { font-size: 0.75rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tile-bar { height: 4px; }
+    @media (max-width: 370px) { .cat-tile { padding: 9px; gap: 7px; } .cat-tile .widget-icon { width: 32px; height: 32px; border-radius: 10px; } .tile-title { font-size: 0.84rem; } .day-ring { width: 50px; height: 50px; } }
+
+    .sec-hits { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sec-hit { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 99px; border: 1px solid var(--gold-border); background: var(--card); color: var(--sage-dark); font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .sec-hit svg { width: 18px; height: 18px; }
+    .search-count { margin: 2px 4px 0; }
+    .search-none { margin: 26px 10px; text-align: center; color: var(--ink); font-size: 0.92rem; }
+    .dhikr-row { width: 100%; border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 11px 14px; font-family: inherit; text-align: start; color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; }
+    .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-title { font-size: 0.92rem; font-weight: 700; color: var(--sage-dark); line-height: 1.35; }
+    .row-sec { flex-shrink: 0; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--sage-tint); color: var(--sage); }
+    .row-ar { font-family: 'Amiri', Georgia, serif; font-size: 1rem; line-height: 1.9; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+    /* ===== Favourites ===== */
+    .fav-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fav-head .group-title { margin-bottom: 0; }
+    .fav-empty { margin-top: 24px; padding: 34px 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .fav-empty-ico { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; background: var(--gold-tint); color: var(--gold-text); }
+    .fav-empty strong { color: var(--sage-dark); font-size: 1.05rem; }
+    .fav-empty p { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ===== Reading a section: no app header, the counter docked at the bottom ===== */
+    body.reading .header { display: none; }
+    body.reading .app { gap: 11px; }
+    body.reading { padding-bottom: calc(122px + env(safe-area-inset-bottom)); }
+    body.reading.has-player { padding-bottom: calc(194px + env(safe-area-inset-bottom)); }
+    .sub-header { position: relative; gap: 7px; }
+    .sub-header .icon-btn { width: 42px; height: 42px; padding: 0; justify-content: center; box-shadow: var(--shadow-sm); }
+    .aa-btn { font-family: Georgia, serif; font-size: 1.02rem; font-weight: 700; }
+    .reader-title { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+    .reader-title .active-cat-title { flex: none; max-width: 100%; font-size: 1.04rem; }
+    .reader-title .nav-index { font-size: 0.78rem; font-weight: 500; }
+    .sub-header.aa-open { z-index: 43; }
+    .aa-backdrop, .aa-panel { display: none; }
+    .aa-open .aa-backdrop { display: block; }
+    .aa-open .aa-panel { display: flex; flex-direction: column; gap: 12px; position: absolute; z-index: 2; top: calc(100% + 7px); inset-inline-end: 0; width: min(290px, 100%); padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--border-strong); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26); }
+    .aa-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; font-weight: 700; color: var(--sage-dark); }
+    .aa-steps { display: inline-flex; align-items: center; gap: 7px; direction: ltr; }
+    .aa-scale { min-width: 3em; text-align: center; font-size: 0.8rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .aa-panel .mini-tool-btn, .aa-panel .toggle-en { min-width: 44px; min-height: 40px; font-size: 0.9rem; border-radius: 12px; border-color: var(--border-strong); color: var(--sage-dark); }
+    .aa-panel .toggle-en.active { background: var(--sage-btn); color: var(--sage-btn-ink); }
+    .progress-meta { display: none; }
+    .progress-track { height: 5px; }
+    .dp-num { display: none; }
+    .dp-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.4; }
+    .section-audio { padding: 7px 10px; box-shadow: none; flex-wrap: nowrap; }
+    .section-audio .audio-btn { flex-shrink: 0; }
+    .section-audio .audio-voice, .dhikr-audio .audio-voice { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-head { flex-wrap: nowrap; }
+    .card-head .pill { white-space: nowrap; }
+    .card-head .dhikr-audio { flex: 1; min-width: 0; flex-wrap: nowrap; margin: 0; }
+    .card-head .speak-btn { width: 44px; height: 44px; }
+    .card { min-height: 0; }
+    #dhikrCard { padding: 14px 18px 16px; gap: 12px; touch-action: pan-y; }
+    #dhikrCard.swiping { transition: none; }
+    #dhikrCard .dhikr-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fav-btn { width: 42px; height: 42px; margin: -4px; margin-inline-start: auto; flex-shrink: 0; border: none; border-radius: 50%; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease; }
+    .fav-btn:active { transform: scale(0.85); }
+    .fav-btn[aria-pressed="true"] { color: #C2566B; }
+    [data-theme="dark"] .fav-btn[aria-pressed="true"], [data-theme="amoled"] .fav-btn[aria-pressed="true"] { color: #E58597; }
+    .fav-btn[aria-pressed="true"] svg path { fill: currentColor; }
+    .arabic-text { font-size: calc(clamp(1.55rem, 5.6vw, 2.05rem) * var(--dhikr-scale)); }
+    .arabic-text.compact { font-size: calc(clamp(1.34rem, 4.7vw, 1.65rem) * var(--dhikr-scale)); }
+    .counter-area { flex-direction: row; justify-content: space-between; gap: 10px; }
+    .counter-hint { text-align: start; }
+    .undo-btn { flex-shrink: 0; margin: 0; }
+    .nav-bar {
+      position: fixed; z-index: 40; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 640px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom)); background: var(--card); border: 1px solid var(--border); border-bottom: none;
+      border-radius: 26px 26px 0 0; box-shadow: 0 -8px 26px rgba(20, 40, 32, 0.12);
+    }
+    .nav-bar .nav-btn { box-shadow: none; padding: 14px 10px; }
+    .nav-bar .counter-btn { width: 108px; height: 108px; margin: -36px 0 -2px; border-radius: 50%; background: var(--card); box-shadow: 0 -4px 14px rgba(20, 40, 32, 0.1); }
+    .counter-num { font-size: 1.95rem; }
+    .dhikr-picker.open { z-index: 42; }
+    body.reading .audio-player { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 104px); }
+    body.reading .toast { bottom: calc(124px + env(safe-area-inset-bottom)); }
+    body.reading.has-player .toast, body.reading.has-player .undo-snack { bottom: calc(196px + env(safe-area-inset-bottom)) !important; }
+    body.reading .undo-snack { bottom: calc(124px + env(safe-area-inset-bottom)); }
+    @media (max-width: 370px) { .sub-header .icon-btn { width: 38px; height: 38px; } .nav-bar { gap: 8px; padding-inline: 10px; } .nav-bar .counter-btn { width: 98px; height: 98px; } #dhikrCard { padding: 12px 13px 14px; } }
+    @media (prefers-reduced-motion: reduce) { #homeMenu, .card { animation: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -1292,30 +1408,45 @@
     </header>
 
     <div class="sub-header hidden" id="subHeader">
-      <button type="button" class="back-home-btn" id="backHomeBtn" aria-label="العودة للقائمة الرئيسية" data-en-aria-label="Back to home">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        <span data-en="Home">الرئيسية</span>
+      <button type="button" class="icon-btn back-home-btn" id="backHomeBtn" aria-label="رجوع" data-en-aria-label="Back" title="رجوع" data-en-title="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-      <span class="active-cat-title" id="activeCatTitle"></span>
-      <button type="button" class="sub-reset-btn" id="subResetBtn" aria-label="إعادة القسم من البداية" data-en-aria-label="Reset this section">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        <span data-en="Reset section">إعادة القسم</span>
+      <div class="reader-title">
+        <span class="active-cat-title" id="activeCatTitle"></span>
+        <span class="nav-index" id="navIndex">1 / 24</span>
+      </div>
+      <button type="button" class="icon-btn sub-reset-btn" id="subResetBtn" aria-label="إعادة القسم من البداية" data-en-aria-label="Reset this section" title="إعادة القسم" data-en-title="Reset section">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
+      <button type="button" class="icon-btn aa-btn" id="aaBtn" aria-haspopup="true" aria-expanded="false" aria-controls="aaPanel" aria-label="الخط والترجمة" data-en-aria-label="Text and translation" title="الخط والترجمة" data-en-title="Text and translation">Aa</button>
+      <button type="button" class="dp-backdrop aa-backdrop" id="aaBackdrop" tabindex="-1" aria-hidden="true"></button>
+      <div class="aa-panel" id="aaPanel">
+        <div class="aa-row">
+          <span data-en="Text size">حجم الخط</span>
+          <span class="aa-steps">
+            <button class="mini-tool-btn" id="cardFontDecBtn" type="button" aria-label="تصغير الخط" data-en-aria-label="Smaller text">A−</button>
+            <span class="aa-scale" id="aaScale">100%</span>
+            <button class="mini-tool-btn" id="cardFontIncBtn" type="button" aria-label="تكبير الخط" data-en-aria-label="Larger text">A+</button>
+          </span>
+        </div>
+        <div class="aa-row">
+          <span data-en="English translation">الترجمة الإنجليزية</span>
+          <button class="toggle-en" id="toggleEnBtn" type="button">EN</button>
+        </div>
+      </div>
     </div>
 
     <section class="menu-view" id="homeMenu" aria-label="القائمة الرئيسية للأذكار" data-en-aria-label="Main menu">
-        <div class="now-card" id="smartNowCard">
-    <div>
-      <span class="now-eyebrow" id="smartNowEyebrow">الوقت الآن</span>
-      <span class="now-title" id="smartNowTitle">أذكار الصباح</span>
-    </div>
-    <button type="button" class="now-cta" id="smartNowCta">ابدأ</button>
-    <div class="now-extra">
-      <div class="now-chips" id="nowChips"></div>
-      <div class="now-ayah"><span id="nowAyahText" lang="ar" dir="rtl"></span><small id="nowAyahRef"></small></div>
-    </div>
-  </div>
-      <div class="prayer-card" id="prayerCard" aria-label="الصلاة القادمة والتاريخ الهجري" data-en-aria-label="Next prayer and Hijri date">
+      <div class="now-card" id="smartNowCard" data-in="today">
+        <div>
+          <span class="now-eyebrow" id="smartNowEyebrow">الوقت الآن</span>
+          <span class="now-title" id="smartNowTitle">أذكار الصباح</span>
+        </div>
+        <button type="button" class="now-cta" id="smartNowCta">ابدأ</button>
+        <span class="now-prog hidden" id="nowProg"><i></i></span>
+        <div class="now-chips" id="nowChips"></div>
+      </div>
+      <div class="prayer-card" id="prayerCard" data-in="today" aria-label="الصلاة القادمة والتاريخ الهجري" data-en-aria-label="Next prayer and Hijri date">
         <div class="prayer-top">
           <div class="prayer-next-info">
             <span class="prayer-eyebrow" id="prayerNextLabel">الصلاة القادمة</span>
@@ -1341,47 +1472,34 @@
         <div class="prayer-times-strip" id="prayerTimesStrip"></div>
       </div>
 
-      <div class="streak-card" id="streakCard" aria-label="سلسلة الأيام اليومية" data-en-aria-label="Daily streak">
-        <div class="streak-main">
-          <span class="streak-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-3 5.5-3 9.5a4 4 0 0 0 8 0c0-2-1-3.5-2-5 0 1.5-1 2.5-2 2.5 0-2.5 1-4.5-1-7z"/><path d="M12 22a7 7 0 0 0 7-7c0-2.5-1.5-5-3-7"/></svg>
-          </span>
-          <div class="streak-text">
-            <span class="streak-count" id="streakCountText">0 يوم</span>
+      <div class="streak-card" id="streakCard" data-in="today" aria-label="أذكار يومك" data-en-aria-label="Your day">
+        <div class="day-head">
+          <div>
+            <strong data-en="Your day">أذكار يومك</strong>
             <span class="streak-best" id="streakBestText">أكمل الصباح أو المساء لبدء سلسلتك</span>
           </div>
+          <span class="streak-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4-3 5.5-3 9.5a4 4 0 0 0 8 0c0-2-1-3.5-2-5 0 1.5-1 2.5-2 2.5 0-2.5 1-4.5-1-7z"/><path d="M12 22a7 7 0 0 0 7-7c0-2.5-1.5-5-3-7"/></svg><span class="streak-count" id="streakCountText">0 يوم</span></span>
         </div>
-        <div class="streak-badges">
-          <span class="s-pill" id="streakMorningChip">الصباح</span>
-          <span class="s-pill" id="streakEveningChip">المساء</span>
-        </div>
+        <div class="day-grid" id="dayGrid"></div>
         <div class="streak-days" id="streakDaysStrip"></div>
       </div>
 
-      <button type="button" class="go-athkar-card" id="goAthkarCard">
-        <span class="go-athkar-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
-        </span>
-        <span class="go-athkar-text">
-          <span class="go-athkar-title" data-en="Daily athkar">أذكار اليوم والليلة</span>
-          <span class="go-athkar-sub" id="goAthkarSub">أقسام أذكار يومك</span>
-          <span class="go-athkar-track"><span class="go-athkar-fill" id="goAthkarFill"></span></span>
-        </span>
-        <span class="go-athkar-cta"><span data-en="Browse">تصفّح الأذكار</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      </button>
+      <div class="now-ayah" data-in="today"><span id="nowAyahText" lang="ar" dir="rtl"></span><small id="nowAyahRef"></small></div>
 
-      <div class="menu-caption">
-        <strong data-en="Daily sections">الأقسام اليومية</strong>
-        <span id="todayOverallText">0 مكتمل</span>
+      <div class="search-box" data-in="athkar" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input type="text" id="athkarSearch" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="ابحث عن ذكر أو قسم: سفر، كرب…" data-en-placeholder="Search a dhikr or section" aria-label="ابحث في الأذكار" data-en-aria-label="Search the athkar">
+        <button type="button" class="search-clear hidden" id="searchClear" aria-label="مسح البحث" data-en-aria-label="Clear search">✕</button>
       </div>
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="search-results hidden" id="searchResults" data-in="athkar" aria-live="polite"></div>
+      <div class="cat-groups" id="menuGrid" data-in="athkar"></div>
+
+      <div class="fav-pane" id="favPane" data-in="fav"></div>
     </section>
 
     <div class="section-audio hidden" id="sectionAudio">
       <button type="button" class="audio-btn" id="sectionAudioBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z" fill="currentColor"/></svg><span id="sectionAudioLabel">استمع للقسم كاملاً</span></button>
-      <span class="audio-voice" data-en="Sheikh Mishary Alafasy">بصوت الشيخ مشاري العفاسي</span>
+      <span class="audio-voice" data-en="Sheikh Mishary Alafasy">الشيخ مشاري العفاسي</span>
     </div>
 
     <div class="progress-wrap" id="progressWrap">
@@ -1411,18 +1529,14 @@
             <span class="pill period" id="periodBadge">الصباح والمساء</span>
             <span class="pill" id="repeatBadge">مرة واحدة</span>
           </div>
-          <div class="card-tools">
-            <button class="mini-tool-btn" id="cardFontDecBtn" type="button" title="تصغير الخط" data-en-title="Smaller text" aria-label="تصغير الخط" data-en-aria-label="Smaller text">A−</button>
-            <button class="mini-tool-btn" id="cardFontIncBtn" type="button" title="تكبير الخط" data-en-title="Larger text" aria-label="تكبير الخط" data-en-aria-label="Larger text">A+</button>
-            <button class="toggle-en" id="toggleEnBtn" type="button">EN</button>
+          <div class="dhikr-audio hidden" id="dhikrAudio">
+            <button type="button" class="speak-btn" id="dhikrAudioBtn" aria-label="استمع" data-en-aria-label="Listen" title="استمع" data-en-title="Listen"><svg class="i-idle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg class="i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <span class="audio-voice">الشيخ محمد صديق المنشاوي</span>
           </div>
+          <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" aria-label="أضف إلى المفضلة" data-en-aria-label="Add to favourites"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7z"/></svg></button>
         </div>
 
         <h2 class="dhikr-title" id="dhikrTitle">آية الكرسي</h2>
-        <div class="dhikr-audio hidden" id="dhikrAudio">
-          <button type="button" class="speak-btn" id="dhikrAudioBtn" aria-label="استمع" data-en-aria-label="Listen" title="استمع" data-en-title="Listen"><svg class="i-idle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg class="i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-          <span class="audio-voice">الشيخ محمد صديق المنشاوي</span>
-        </div>
 
         <div class="dhikr-body">
           <div class="bismillah hidden" id="bismillahText" lang="ar" dir="rtl"></div>
@@ -1436,16 +1550,6 @@
         <p class="virtue" id="virtueText"></p>
 
         <div class="counter-area">
-          <button class="counter-btn tap-ripple-host" id="counterBtn" type="button" aria-label="تسجيل قراءة الذكر" data-en-aria-label="Count this dhikr">
-            <svg class="counter-ring" viewBox="0 0 112 112" aria-hidden="true">
-              <circle class="ring-bg" cx="56" cy="56" r="49"></circle>
-              <circle class="ring-fg" id="ringFg" cx="56" cy="56" r="49"></circle>
-            </svg>
-            <div class="counter-label">
-              <span class="counter-num" id="counterNum">0</span>
-              <span class="counter-target" id="counterTarget">من 1</span>
-            </div>
-          </button>
           <span class="counter-hint" id="counterHint">اضغط للعد أو استخدم زر المسافة</span>
           <button type="button" class="undo-btn" id="dhikrUndoBtn" aria-label="تراجع عن آخر عدة" data-en-aria-label="Undo last count" data-en="−1 Undo">−1 تراجع</button>
         </div>
@@ -1518,19 +1622,35 @@
 
     <footer class="nav-bar" id="navBar">
       <button class="nav-btn" id="prevBtn" type="button" data-en="Previous">السابق</button>
-      <div class="nav-index" id="navIndex">1 / 24</div>
+      <button class="counter-btn tap-ripple-host" id="counterBtn" type="button" aria-label="تسجيل قراءة الذكر" data-en-aria-label="Count this dhikr">
+        <svg class="counter-ring" viewBox="0 0 112 112" aria-hidden="true">
+          <circle class="ring-bg" cx="56" cy="56" r="49"></circle>
+          <circle class="ring-fg" id="ringFg" cx="56" cy="56" r="49"></circle>
+        </svg>
+        <div class="counter-label">
+          <span class="counter-num" id="counterNum">0</span>
+          <span class="counter-target" id="counterTarget">من 1</span>
+        </div>
+      </button>
       <button class="nav-btn primary" id="nextBtn" type="button">التالي</button>
     </footer>
 
     <nav class="home-tabs hidden" id="homeTabs" aria-label="تبويبات الرئيسية" data-en-aria-label="Home tabs">
       <button type="button" class="home-tab" data-pane="today" aria-pressed="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
         <span data-en="Home">الرئيسية</span>
       </button>
       <button type="button" class="home-tab" data-pane="athkar" aria-pressed="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
         <span data-en="Athkar">الأذكار</span>
-        <span class="home-tab-badge" id="homeTabBadge"></span>
+      </button>
+      <button type="button" class="home-tab" data-pane="counter" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.9"/><circle cx="6" cy="7.5" r="1.9"/><circle cx="18" cy="7.5" r="1.9"/><circle cx="4.5" cy="13.5" r="1.9"/><circle cx="19.5" cy="13.5" r="1.9"/><circle cx="8.5" cy="17.5" r="1.9"/><circle cx="15.5" cy="17.5" r="1.9"/><path d="M12 19v3"/></svg>
+        <span data-en="Tasbih">السبحة</span>
+      </button>
+      <button type="button" class="home-tab" data-pane="fav" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7z"/></svg>
+        <span data-en="Favourites">المفضلة</span>
       </button>
     </nav>
   </div>
@@ -2374,7 +2494,7 @@
       return getLocalDateKey(new Date(y, m - 1, d + deltaDays));
     }
 
-    const VALID_TABS = new Set(['home', ...CATEGORIES.map((c) => c.id)]);
+    const VALID_TABS = new Set(['home', 'fav', ...CATEGORIES.map((c) => c.id)]);
     function getTabFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const val = (params.get('mode') || params.get('view') || '').toLowerCase();
@@ -2499,7 +2619,25 @@
       return String(n);
     }
 
+    /* Favourites: ids only; they open as a section of their own (tab «fav») */
+    const FAVS_KEY = 'hisn_favs_v1';
+    let favs = [];
+    try { const f = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]'); if (Array.isArray(f)) favs = f.map(Number).filter(Boolean); } catch {}
+    let allById = null;
+    function dhikrById(id) {
+      if (!allById) { allById = new Map(ADHKAR_DATA.map((x) => [x.id, x])); Object.values(EXTRA_ADHKAR).forEach((list) => list.forEach((x) => allById.set(x.id, x))); }
+      return allById.get(id);
+    }
+    function toggleFav(id) {
+      const on = !favs.includes(id);
+      if (on) favs.push(id); else favs = favs.filter((x) => x !== id);
+      try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch {}
+      showToast(on ? L('أضيف إلى المفضلة', 'Added to favourites') : L('أزيل من المفضلة', 'Removed from favourites'));
+      render();
+    }
+
     function getEntries(tab) {
+      if (tab === 'fav') return favs.map(dhikrById).filter(Boolean);
       if (tab === 'all') return ADHKAR_DATA;
       if (tab === 'morning' || tab === 'evening') return ADHKAR_DATA.filter((item) => item.period === 'both' || item.period === tab);
       return EXTRA_ADHKAR[tab] || [];
@@ -2525,7 +2663,6 @@
     const els = {
       homeMenu: document.getElementById('homeMenu'),
       menuGrid: document.getElementById('menuGrid'),
-      todayOverallText: document.getElementById('todayOverallText'),
       prayerNextLabel: document.getElementById('prayerNextLabel'),
       prayerNextName: document.getElementById('prayerNextName'),
       prayerNextTime: document.getElementById('prayerNextTime'),
@@ -2537,8 +2674,6 @@
       prayerTimesStrip: document.getElementById('prayerTimesStrip'),
       streakCountText: document.getElementById('streakCountText'),
       streakBestText: document.getElementById('streakBestText'),
-      streakMorningChip: document.getElementById('streakMorningChip'),
-      streakEveningChip: document.getElementById('streakEveningChip'),
       subHeader: document.getElementById('subHeader'),
       backHomeBtn: document.getElementById('backHomeBtn'),
       activeCatTitle: document.getElementById('activeCatTitle'),
@@ -2653,8 +2788,6 @@
       document.documentElement.dataset.theme = resolved;
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme && THEME_COLORS[resolved]) metaTheme.setAttribute('content', THEME_COLORS[resolved]);
-      const metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-      if (metaStatus) metaStatus.setAttribute('content', (resolved === 'dark' || resolved === 'amoled') ? 'black-translucent' : 'default');
       els.themeChips.forEach((chip) => {
         chip.classList.toggle('active', chip.dataset.themeChoice === prefs.theme);
       });
@@ -2706,6 +2839,7 @@
       prefs.fontScale = Math.max(0.85, Math.min(1.45, rounded));
       document.documentElement.style.setProperty('--dhikr-scale', String(prefs.fontScale));
       els.fontScaleLabel.textContent = `${Math.round(prefs.fontScale * 100)}%`;
+      document.getElementById('aaScale').textContent = els.fontScaleLabel.textContent;
       els.fontDecBtn.disabled = prefs.fontScale <= 0.85;
       els.fontIncBtn.disabled = prefs.fontScale >= 1.45;
       els.cardFontDecBtn.disabled = prefs.fontScale <= 0.85;
@@ -2803,18 +2937,11 @@
     function renderStreak() {
       const today = getLocalDateKey();
       const active = (streak.lastDate === today || streak.lastDate === shiftDateKey(today, -1)) ? (streak.count || 0) : 0;
-      const mDone = streak.morningDate === today || isTabComplete('morning');
-      const eDone = streak.eveningDate === today || isTabComplete('evening');
 
-      els.streakCountText.textContent = active > 0 ? L(`سلسلة ${formatArabicDays(active)}`, `Streak: ${formatArabicDays(active)}`) : L('ابدأ سلسلتك اليوم', 'Start your streak today');
+      els.streakCountText.textContent = formatArabicDays(active);
       els.streakBestText.textContent = (streak.best || 0) > 0
         ? L(`أفضل سلسلة: ${formatArabicDays(streak.best)}`, `Best streak: ${formatArabicDays(streak.best)}`)
         : L('أكمل الصباح أو المساء لاحتساب اليوم', 'Complete morning or evening to count today');
-
-      els.streakMorningChip.classList.toggle('done', mDone);
-      els.streakMorningChip.textContent = mDone ? L('الصباح ✓', 'Morning ✓') : L('الصباح', 'Morning');
-      els.streakEveningChip.classList.toggle('done', eDone);
-      els.streakEveningChip.textContent = eDone ? L('المساء ✓', 'Evening ✓') : L('المساء', 'Evening');
     }
 
     /* Next Prayer Countdown & Hijri Date (Egypt method=5) */
@@ -2921,11 +3048,11 @@
       const raw = t[p.key] ? String(t[p.key]).trim().split(' ')[0] : '';
       const label = (p.key === 'Dhuhr' && isFriday) ? L('الجمعة', "Jumu'ah") : p.name;
       const active = nextInfo && nextInfo.key === p.key ? ' next' : '';
-      return `<div class="pt-chip${active}"><span class="pt-name">${label}</span><span class="pt-time">${format12hArabic(raw)}</span></div>`;
+      return `<div class="pt-chip${active}"><span class="pt-name">${label}</span><span class="pt-time">${format12hArabic(raw).split(' ')[0]}</span></div>`;
     }).join('');
     if (t.Sunrise && els.prayerTimesStrip.children[0]) {
       const sr = String(t.Sunrise).trim().split(' ')[0];
-      els.prayerTimesStrip.children[0].insertAdjacentHTML('afterend', `<div class="pt-chip sunrise"><span class="pt-name">${L('الشروق', 'Sunrise')}</span><span class="pt-time">${format12hArabic(sr)}</span></div>`);
+      els.prayerTimesStrip.children[0].insertAdjacentHTML('afterend', `<div class="pt-chip sunrise"><span class="pt-name">${L('الشروق', 'Sunrise')}</span><span class="pt-time">${format12hArabic(sr).split(' ')[0]}</span></div>`);
     }
     els.prayerTimesStrip.classList.toggle('has-sunrise', Boolean(t.Sunrise));
   }
@@ -3160,73 +3287,188 @@
         </span>`;
     }
 
+    /* Sections, grouped. Only these five are part of a day's athkar, so only they show progress */
+    const DAILY_TABS = ['morning', 'evening', 'sleep', 'wake', 'after_salah'];
+    const CAT_GROUPS = [
+      { get title() { return L('يومي', 'Daily'); }, ids: ['morning', 'evening', 'sleep', 'wake', 'istighfar', 'all'] },
+      { get title() { return L('الصلاة', 'Prayer'); }, ids: ['wudu', 'adhan', 'masjid', 'salah', 'after_salah', 'witr'] },
+      { get title() { return L('الحياة اليومية', 'Everyday life'); }, ids: ['home_io', 'food', 'khala', 'dress', 'travel', 'social'] },
+      { get title() { return L('أحوال ومناسبات', 'Occasions'); }, ids: ['distress', 'weather', 'hajj', 'janaza', 'misc'] }
+    ];
+    const deckProgress = (tab) => { const list = getEntries(tab); return { done: list.filter((x) => getCount(tab, x.id) >= x.target).length, total: list.length }; };
+    function formatDhikrCount(n) {
+      if (isEn()) return n === 1 ? '1 dhikr' : `${n} athkar`;
+      if (n === 1) return 'ذكر واحد';
+      if (n === 2) return 'ذكران';
+      return n <= 10 ? `${n} أذكار` : `${n} ذكراً`;
+    }
+    function ringSVG(ratio) {
+      return `<svg class="mini-ring" viewBox="0 0 44 44"><circle class="mini-ring-bg" cx="22" cy="22" r="18"></circle><circle class="mini-ring-fg" cx="22" cy="22" r="18" style="stroke-dasharray:${MINI_RING_CIRC};stroke-dashoffset:${MINI_RING_CIRC * (1 - Math.min(1, ratio))};"></circle></svg>`;
+    }
+
+    /* Open a section (optionally at a given dhikr) and remember where the list was scrolled */
+    let savedScroll = 0;
+    let lastRenderedTab = null;
+    function openDeck(tab, idx = null) {
+      savedScroll = window.scrollY;
+      state.tab = tab;
+      tapLockUntil = 0;
+      if (idx !== null) state.indexByTab[tab] = idx;
+      state.showDoneForTab = idx === null && isTabComplete(tab) ? tab : null;
+      saveState();
+      render();
+      window.scrollTo(0, 0);
+    }
+
     function renderMenu() {
       syncStreakFromToday();
       renderStreak();
       refreshPrayerCard(false);
-      els.menuGrid.innerHTML = '';
-      let completedDecks = 0;
 
-      CATEGORIES.forEach((cat) => {
+      const meta = (id) => CATEGORIES.find((c) => c.id === id);
+      const dayGrid = document.getElementById('dayGrid');
+      dayGrid.innerHTML = '';
+      const short = { morning: L('الصباح', 'Morning'), evening: L('المساء', 'Evening'), after_salah: L('بعد الصلاة', 'After prayer'), sleep: L('النوم', 'Sleep') };
+      Object.keys(short).forEach((id) => {
+        const { done, total } = deckProgress(id);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'menu-widget';
-        let ratio = 0, label = '0', isDone = false, subText = cat.sub;
-
-        if (cat.id === 'counter') {
-          const c = getActiveCounter();
-          label = formatTabCounterBadge(c.count);
-          if (c.target && c.target > 0) {
-            ratio = Math.min(1, c.count / c.target);
-            isDone = c.count >= c.target;
-            subText = c.name.trim() || L(`الهدف: ${c.target}`, `Target: ${c.target}`);
-          } else {
-            const mod = c.count % 100;
-            ratio = (c.count > 0 && mod === 0) ? 1 : mod / 100;
-            subText = c.name.trim() || cat.sub;
-          }
-        } else {
-          const entries = getEntries(cat.id);
-          const doneCount = entries.filter((item) => getCount(cat.id, item.id) >= item.target).length;
-          ratio = entries.length ? doneCount / entries.length : 0;
-          isDone = entries.length > 0 && doneCount === entries.length;
-          label = isDone ? '✓' : `${doneCount}/${entries.length}`;
-          if (isDone) completedDecks += 1;
-        }
-
-        if (isDone) btn.classList.add('is-done');
-        btn.innerHTML = `
-          <div class="widget-main">
-            <span class="widget-icon">${ICONS[cat.icon] || ICONS.beads}</span>
-            <div class="widget-text">
-              <span class="widget-title">${cat.title}</span>
-              <span class="widget-sub">${subText}</span>
-            </div>
-          </div>
-          ${buildMiniWidgetHTML(ratio, label)}`;
-        btn.addEventListener('click', () => {
-          state.tab = cat.id;
-          state.showDoneForTab = cat.id === 'counter' ? null : (isTabComplete(cat.id) ? cat.id : null);
-          saveState();
-          render();
-        });
-        els.menuGrid.appendChild(btn);
+        btn.className = `day-tile${done === total ? ' is-done' : ''}`;
+        btn.innerHTML = `<span class="day-ring">${ringSVG(done / total)}<span class="day-ico">${ICONS[meta(id).icon]}</span></span><span class="day-name">${short[id]}</span><span class="day-val">${done === total ? L('تم ✓', 'Done ✓') : L(`${done} من ${total}`, `${done} / ${total}`)}</span>`;
+        btn.addEventListener('click', () => openDeck(id));
+        dayGrid.appendChild(btn);
       });
 
-      els.todayOverallText.textContent = L(`${completedDecks} / ${CATEGORIES.length - 1} مكتمل`, `${completedDecks} / ${CATEGORIES.length - 1} complete`);
+      els.menuGrid.innerHTML = '';
+      CAT_GROUPS.forEach((g) => {
+        const sec = document.createElement('section');
+        sec.className = 'cat-group';
+        sec.innerHTML = `<h2 class="group-title">${g.title}</h2><div class="tile-grid"></div>`;
+        const grid = sec.lastElementChild;
+        g.ids.forEach((id) => {
+          const cat = meta(id);
+          const { done, total } = deckProgress(id);
+          const daily = DAILY_TABS.includes(id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cat-tile${daily && done === total ? ' is-done' : ''}`;
+          btn.dataset.tab = id;
+          btn.innerHTML = `<span class="widget-icon">${ICONS[cat.icon] || ICONS.beads}</span><span class="tile-text"><span class="tile-title">${cat.title}</span><span class="tile-sub">${daily ? (done === total ? L('اكتمل اليوم ✓', 'Done today ✓') : L(`${done} من ${total}`, `${done} of ${total}`)) : formatDhikrCount(total)}</span></span>${daily ? `<span class="tile-bar"><i style="width:${Math.round((done / total) * 100)}%"></i></span>` : ''}`;
+          btn.addEventListener('click', () => openDeck(id));
+          grid.appendChild(btn);
+        });
+        els.menuGrid.appendChild(sec);
+      });
+      renderFavPane();
+      runSearch();
+    }
+
+    /* One row for a dhikr outside its section (search results and favourites) */
+    function dhikrRow(item, sectionName, onOpen) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dhikr-row';
+      btn.innerHTML = '<span class="row-top"><span class="row-title"></span><span class="row-sec"></span></span><span class="row-ar" lang="ar" dir="rtl"></span>';
+      btn.querySelector('.row-title').textContent = itemTitle(item);
+      btn.querySelector('.row-sec').textContent = sectionName;
+      btn.querySelector('.row-ar').textContent = item.arabic.replace(/\s+/g, ' ').slice(0, 320);
+      btn.addEventListener('click', onOpen);
+      return btn;
+    }
+
+    function renderFavPane() {
+      const pane = document.getElementById('favPane');
+      const list = getEntries('fav');
+      pane.innerHTML = '';
+      if (!list.length) {
+        pane.innerHTML = `<div class="fav-empty"><span class="fav-empty-ico">♥</span><strong>${L('لا توجد أذكار مفضلة بعد', 'No favourites yet')}</strong><p>${L('اضغط على القلب في أي ذكر ليظهر هنا، ثم اقرأ مفضلتك كلها كقسم واحد.', 'Tap the heart on any dhikr to keep it here, then read them all as one section.')}</p><button type="button" class="btn btn-primary">${L('تصفّح الأذكار', 'Browse the athkar')}</button></div>`;
+        pane.querySelector('button').addEventListener('click', () => document.querySelector('.home-tab[data-pane="athkar"]').click());
+        return;
+      }
+      const head = document.createElement('div');
+      head.className = 'fav-head';
+      head.innerHTML = `<h2 class="group-title">${L('المفضلة', 'Favourites')} <small class="tile-sub">${formatDhikrCount(list.length)}</small></h2><button type="button" class="now-cta">${L('اقرأها كلها', 'Read them all')}</button>`;
+      head.querySelector('button').addEventListener('click', () => openDeck('fav', isTabComplete('fav') ? null : Math.max(0, list.findIndex((x) => getCount('fav', x.id) < x.target))));
+      pane.appendChild(head);
+      list.forEach((item, i) => pane.appendChild(dhikrRow(item, formatPeriodLabel(item.period), () => openDeck('fav', i))));
+    }
+
+    /* Search: sections, titles, Arabic text (with or without tashkeel) and English */
+    const SEARCH_WORDS = { morning: 'صبح فجر', evening: 'مسا عصر', masjid: 'جامع', after_salah: 'تسبيح دبر', salah: 'ركوع سجود تشهد استفتاح', witr: 'قيام ليل', istighfar: 'توبه ذنب استغفر حوقله صلاه علي النبي', sleep: 'نوم ارق حلم كابوس', wake: 'صحيان تهجد', home_io: 'بيت خروج دخول', wudu: 'طهاره', adhan: 'اذان مؤذن اقامه', food: 'اكل شرب صيام افطار', khala: 'حمام دوره مياه', travel: 'سياره طياره ركوب مسافر', distress: 'حزن ضيق قلق خوف دين مرض', weather: 'رعد برق سحاب', hajj: 'طواف سعي عرفه احرام', janaza: 'ميت وفاه موت قبر عزاء', dress: 'لبس ثوب ملابس', social: 'زواج مولود غضب سلام', misc: 'سوق مجلس عطس استخاره', all: '' };
+    const normSearch = (t) => String(t).toLowerCase().replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    let searchIndex = null;
+    function buildSearchIndex() {
+      const secs = CATEGORIES.filter((c) => c.id !== 'counter');
+      searchIndex = {
+        secs: secs.map((c) => ({ cat: c, text: normSearch(`${c.title} ${c.sub} ${SEARCH_WORDS[c.id] || ''}`) })),
+        items: secs.filter((c) => c.id !== 'all').flatMap((c) => getEntries(c.id)
+          .filter((x) => !(c.id === 'evening' && x.period === 'both'))
+          .map((x) => ({ x, tab: c.id, title: normSearch(`${x.title} ${x.titleEn || ''}`), text: normSearch(`${x.title} ${x.titleEn || ''} ${c.title} ${x.bismillah || ''} ${x.arabic} ${x.translation || ''} ${x.virtue || ''}`) })))
+      };
+    }
+    function runSearch() {
+      const input = document.getElementById('athkarSearch');
+      const box = document.getElementById('searchResults');
+      const q = normSearch(input.value).split(' ').filter(Boolean).map((w) => (w.length > 4 && w.startsWith('ال') ? w.slice(2) : w));
+      const on = q.length > 0;
+      document.getElementById('searchClear').classList.toggle('hidden', !input.value);
+      box.classList.toggle('hidden', !on);
+      els.menuGrid.classList.toggle('hidden', on);
+      box.innerHTML = '';
+      if (!on) return;
+      if (!searchIndex || searchIndex.lang !== prefs.lang) { buildSearchIndex(); searchIndex.lang = prefs.lang; }
+      const has = (t) => q.every((w) => t.includes(w));
+      const secs = searchIndex.secs.filter((r) => has(r.text));
+      const hits = searchIndex.items.filter((r) => has(r.text));
+      const items = [...hits.filter((r) => has(r.title)), ...hits.filter((r) => !has(r.title))];
+      if (!secs.length && !items.length) {
+        const p = document.createElement('p');
+        p.className = 'search-none';
+        p.textContent = L('لا توجد نتائج. جرّب كلمة أقصر أو كلمة أخرى.', 'No results. Try a shorter or different word.');
+        box.appendChild(p);
+        return;
+      }
+      if (secs.length) {
+        const row = document.createElement('div');
+        row.className = 'sec-hits';
+        secs.forEach(({ cat }) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sec-hit';
+          b.innerHTML = `${ICONS[cat.icon] || ICONS.beads}<span>${cat.title}</span>`;
+          b.addEventListener('click', () => openDeck(cat.id));
+          row.appendChild(b);
+        });
+        box.appendChild(row);
+      }
+      if (items.length) {
+        const n = document.createElement('p');
+        n.className = 'tile-sub search-count';
+        n.textContent = items.length > 40 ? L(`أول 40 من ${items.length} نتيجة`, `First 40 of ${items.length} results`) : L(`الأذكار المطابقة: ${items.length}`, `Matching athkar: ${items.length}`);
+        box.appendChild(n);
+      }
+      items.slice(0, 40).forEach(({ x, tab }) => box.appendChild(dhikrRow(x, formatPeriodLabel(x.period), () => {
+        const target = x.period === 'both' && new Date().getHours() >= 15 ? 'evening' : tab;
+        openDeck(target, getEntries(target).findIndex((y) => y.id === x.id));
+      })));
     }
 
     function render(animateDir = null) {
       clearTimeout(advanceTimer);
       closeDhikrPicker();
       els.dhikrPicker.classList.add('hidden');
+      if (state.tab === 'fav' && !getEntries('fav').length) state.tab = 'home';
       const tab = state.tab;
       const isHome = tab === 'home';
-      const catMeta = CATEGORIES.find((c) => c.id === tab);
+      const isReading = !isHome && tab !== 'counter';
+      const catMeta = tab === 'fav' ? { title: L('المفضلة', 'Favourites') } : CATEGORIES.find((c) => c.id === tab);
+      const cameBack = isHome && lastRenderedTab && lastRenderedTab !== 'home' && lastRenderedTab !== 'counter';
+      lastRenderedTab = tab;
+      document.body.classList.toggle('reading', isReading);
 
       els.homeMenu.classList.toggle('hidden', !isHome);
       if (window.hisnApplyHomePane) window.hisnApplyHomePane(isHome);
-      els.subHeader.classList.toggle('hidden', isHome);
+      els.subHeader.classList.toggle('hidden', !isReading);
       els.openListBtn.classList.toggle('hidden', tab !== 'counter');
       els.resetBtn.classList.add('hidden');
 
@@ -3238,6 +3480,7 @@
         els.counterCard.classList.add('hidden');
         renderMenu();
         if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
+        if (cameBack) window.scrollTo(0, savedScroll);
         return;
       }
 
@@ -3272,7 +3515,10 @@
       const idx = Math.max(0, Math.min(entries.length - 1, state.indexByTab[tab] || 0));
       state.indexByTab[tab] = idx;
 
+      els.navIndex.textContent = L(`${idx + 1} من ${entries.length}`, `${idx + 1} / ${entries.length}`);
+
       if (doneEntries === entries.length && entries.length > 0 && state.showDoneForTab === tab) {
+        els.navIndex.textContent = formatDhikrCount(entries.length);
         els.dhikrCard.classList.add('hidden');
         els.navBar.classList.add('hidden');
         els.doneCard.classList.remove('hidden');
@@ -3303,6 +3549,11 @@
         const isDone = count >= item.target;
 
         els.periodBadge.textContent = formatPeriodLabel(item.period);
+        els.periodBadge.classList.toggle('hidden', tab !== 'fav' && tab !== 'all');
+        const isFav = favs.includes(item.id);
+        const favBtn = document.getElementById('favBtn');
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favBtn.setAttribute('aria-label', isFav ? L('إزالة من المفضلة', 'Remove from favourites') : L('أضف إلى المفضلة', 'Add to favourites'));
         els.repeatBadge.textContent = formatRepeatLabel(item.target);
         els.dhikrTitle.textContent = itemTitle(item);
         els.dhikrPickerNum.textContent = String(idx + 1);
@@ -3337,16 +3588,15 @@
         els.counterTarget.textContent = isDone ? L('اكتمل', 'Done') : L(`من ${item.target}`, `of ${item.target}`);
         els.counterHint.textContent = isDone
           ? L('تم هذا الذكر — اضغط «التالي» أو انتظر لحظة', 'Dhikr complete. Tap Next or wait a moment')
-          : L('اضغط في أي مكان بالبطاقة للعد أو استخدم زر المسافة', 'Tap anywhere on the card to count, or press Space');
+          : L('اضغط في أي مكان للعد، واسحب للتنقل', 'Tap anywhere to count, swipe to move');
 
-        els.navIndex.textContent = `${idx + 1} / ${entries.length}`;
         els.prevBtn.disabled = idx === 0;
         els.nextBtn.textContent = idx === entries.length - 1 ? L('إنهاء', 'Finish') : L('التالي', 'Next');
         if (window.hisnExtrasRefresh) window.hisnExtrasRefresh();
       };
 
       if (animateDir) {
-        const cls = animateDir === 'next' ? 'slide-out-left' : 'slide-out-right';
+        const cls = (animateDir === 'next') === isEn() ? 'slide-out-left' : 'slide-out-right';
         els.dhikrCard.classList.add(cls);
         setTimeout(() => { updateCardContent(); els.dhikrCard.classList.remove(cls); }, 140);
       } else {
@@ -3371,6 +3621,7 @@
       state.indexByTab[state.tab] = Math.max(0, newIdx);
       saveState();
       render(dir);
+      if (window.scrollY > 0) setTimeout(() => window.scrollTo(0, 0), dir ? 140 : 0);
     }
 
     /* After a dhikr completes, extra fast taps are ignored briefly so they don't count on the next one */
@@ -3468,16 +3719,33 @@
       fillDhikrList(els.dhikrList, () => els.listOverlay.classList.remove('open'));
     }
 
+    /* «Aa»: text size and translation */
+    const aaBtn = document.getElementById('aaBtn');
+    function closeAa() { els.subHeader.classList.remove('aa-open'); aaBtn.setAttribute('aria-expanded', 'false'); }
+    aaBtn.addEventListener('click', () => {
+      const open = !els.subHeader.classList.contains('aa-open');
+      closeDhikrPicker();
+      clearTimeout(advanceTimer);
+      els.subHeader.classList.toggle('aa-open', open);
+      aaBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.getElementById('aaBackdrop').addEventListener('click', closeAa);
+    document.getElementById('favBtn').addEventListener('click', () => { const item = getEntries(state.tab)[state.indexByTab[state.tab] || 0]; if (item) toggleFav(item.id); });
+    document.getElementById('athkarSearch').addEventListener('input', runSearch);
+    document.getElementById('athkarSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+    document.getElementById('searchClear').addEventListener('click', () => { const i = document.getElementById('athkarSearch'); i.value = ''; runSearch(); i.focus(); });
+
     /* Dropdown: jump to any dhikr in the open section */
     function closeDhikrPicker() {
       els.dhikrPicker.classList.remove('open');
+      closeAa();
       els.dhikrPickerBtn.setAttribute('aria-expanded', 'false');
     }
     function openDhikrPicker() {
       clearTimeout(advanceTimer);
       fillDhikrList(els.dhikrPickerList, closeDhikrPicker);
       if (window.hisnPickerNums) window.hisnPickerNums();
-      const room = window.innerHeight - els.dhikrPickerBtn.getBoundingClientRect().bottom - 22 - (document.body.classList.contains('has-player') ? 78 : 0);
+      const room = window.innerHeight - els.dhikrPickerBtn.getBoundingClientRect().bottom - 22 - els.navBar.offsetHeight - (document.body.classList.contains('has-player') ? 70 : 0);
       els.dhikrPickerList.style.maxHeight = `${Math.max(220, room)}px`;
       els.dhikrPicker.classList.add('open');
       els.dhikrPickerBtn.setAttribute('aria-expanded', 'true');
@@ -3520,8 +3788,8 @@
     els.fontDecBtn.addEventListener('click', () => stepFontScale(-0.1));
     els.fontIncBtn.addEventListener('click', () => stepFontScale(0.1));
     els.fontResetBtn.addEventListener('click', () => { prefs.fontScale = 1; applyFontScale(); savePrefs(); });
-    els.cardFontDecBtn.addEventListener('click', () => stepFontScale(-0.1, true));
-    els.cardFontIncBtn.addEventListener('click', () => stepFontScale(0.1, true));
+    els.cardFontDecBtn.addEventListener('click', () => stepFontScale(-0.1));
+    els.cardFontIncBtn.addEventListener('click', () => stepFontScale(0.1));
 
     els.tapPulseToggle.addEventListener('change', (e) => { prefs.tapPulse = e.target.checked; savePrefs(); });
     els.tapSoundToggle.addEventListener('change', (e) => {
@@ -3530,7 +3798,7 @@
       if (prefs.tapSound) playTapSound(false);
     });
 
-    els.toggleEnBtn.addEventListener('click', () => { state.showEn = !state.showEn; saveState(); render(); });
+    els.toggleEnBtn.addEventListener('click', () => { state.showEn = !state.showEn; saveState(); render(); els.subHeader.classList.add('aa-open'); aaBtn.setAttribute('aria-expanded', 'true'); });
     /* Fast taps: the circle counts the moment a finger lands (every finger); the card counts when a still tap lifts.
        The click that follows is ignored, except for keyboard / screen readers and for moving on from a finished dhikr. */
     const TAP_SKIP = 'button, a, input, select, textarea, label';
@@ -3575,6 +3843,34 @@
     }
     bindFastCircle(els.counterBtn, handleCountTap, canCountNow);
     bindFastSurface(els.dhikrCard, handleCountTap, canCountNow);
+    /* Swipe between athkar: towards the side the Next / Previous buttons sit on */
+    (() => {
+      const card = els.dhikrCard;
+      let st = null;
+      const end = () => { st = null; card.classList.remove('swiping'); card.style.transform = ''; };
+      card.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch' || !e.isPrimary || e.clientX < 24 || e.clientX > window.innerWidth - 24) { if (st) end(); return; }
+        st = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (!st || e.pointerId !== st.id) return;
+        const dx = e.clientX - st.x, dy = e.clientY - st.y;
+        if (!st.on && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.5) { st.on = true; card.classList.add('swiping'); }
+        if (st.on) card.style.transform = `translateX(${Math.max(-70, Math.min(70, dx * 0.5))}px)`;
+      });
+      card.addEventListener('pointercancel', end);
+      card.addEventListener('pointerup', (e) => {
+        if (!st || e.pointerId !== st.id) return;
+        const dx = e.clientX - st.x, go = st.on && Math.abs(dx) > 55;
+        end();
+        if (!go || hasTextSelection()) return;
+        const next = (dx > 0) !== isEn();
+        const idx = state.indexByTab[state.tab] || 0;
+        if (!next && idx === 0) return;
+        tapLockUntil = 0;
+        goToIndex(idx + (next ? 1 : -1), next ? 'next' : 'prev');
+      });
+    })();
     els.prevBtn.addEventListener('click', () => { tapLockUntil = 0; goToIndex((state.indexByTab[state.tab] || 0) - 1, 'prev'); });
     els.nextBtn.addEventListener('click', () => { tapLockUntil = 0; goToIndex((state.indexByTab[state.tab] || 0) + 1, 'next'); });
     els.resetBtn.addEventListener('click', () => { if (state.tab === 'counter') handleFreeReset(); else resetCurrentTab(); });
@@ -3582,6 +3878,7 @@
     els.doneSwitchBtn.addEventListener('click', () => {
       // back to the athkar menu (home → «الأذكار» tab)
       state.tab = 'home'; state.showDoneForTab = null; saveState(); render();
+      savedScroll = 0;
       const athkarTab = document.querySelector('.home-tab[data-pane="athkar"]');
       if (athkarTab) athkarTab.click();
       window.scrollTo({ top: 0 });
@@ -3643,6 +3940,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.subHeader.classList.contains('aa-open')) { closeAa(); aaBtn.focus(); return; }
       if (e.key === 'Escape' && els.dhikrPicker.classList.contains('open')) { closeDhikrPicker(); els.dhikrPickerBtn.focus(); return; }
       if (
         els.notifOverlay.classList.contains('open') ||
@@ -4381,17 +4679,20 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     if (eyebrow) eyebrow.textContent = rec.eyebrow;
     if (title) title.textContent = rec.title;
     if (cta) cta.textContent = rec.cta;
+    const prog = document.getElementById('nowProg');
+    const p = currentNowTarget === 'counter' ? null : deckProgress(currentNowTarget);
+    const started = Boolean(p && p.done > 0 && p.done < p.total);
+    prog.classList.toggle('hidden', !started);
+    if (started) { prog.firstElementChild.style.width = `${Math.round((p.done / p.total) * 100)}%`; if (cta) cta.textContent = L('أكمل', 'Continue'); }
     renderNowExtra();
   }
 
   const nowCtaEl = document.querySelector('.now-card .now-cta');
   if (nowCtaEl) {
+    nowCtaEl.closest('.now-card').addEventListener('click', (e) => { if (!e.target.closest('button')) nowCtaEl.click(); });
     nowCtaEl.addEventListener('click', () => {
       if (typeof state !== 'undefined' && typeof render === 'function') {
-        state.tab = currentNowTarget;
-        if (typeof saveState === 'function') saveState();
-        render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        openDeck(currentNowTarget);
       }
     });
   }
@@ -4664,6 +4965,9 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       applyNums(els.navIndex);
       applyNums(els.dhikrPickerNum);
       applyNums(els.repeatBadge);
+      applyNums(els.streakCountText);
+      applyNums(els.streakBestText);
+      document.querySelectorAll('.day-val, .tile-sub, #aaScale').forEach(applyNums);
 
       if (els.counterCard) {
         els.counterCard.querySelectorAll('.counter-num, .free-counter-num, #freeCounterNum').forEach(applyNums);
@@ -4753,60 +5057,86 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     }
   } catch {}
 
-  /* 10) Home tabs */
+  /* 10) Bottom tabs, and the phone's back button */
   const HOME_PANE_KEY = 'hisn_home_pane_v1';
   const homeTabs = document.getElementById('homeTabs');
   let homePane = 'today';
-  try { const v = localStorage.getItem(HOME_PANE_KEY); if (v === 'today' || v === 'athkar') homePane = v; } catch {}
+  try { const v = localStorage.getItem(HOME_PANE_KEY); if (['today', 'athkar', 'fav'].includes(v)) homePane = v; } catch {}
+  function setPane(v) { homePane = v; try { localStorage.setItem(HOME_PANE_KEY, v); } catch {} }
 
-  function updateHomeBadge() {
-    const badge = document.getElementById('homeTabBadge');
-    if (!badge || typeof CATEGORIES === 'undefined') return;
-    const decks = CATEGORIES.filter((c) => c.id !== 'counter' && c.id !== 'all');
-    const done = decks.filter((c) => isDeckDone(c.id)).length;
-    const n = (v) => (arNumsOn() ? toArDigits(v) : String(v));
-    const goSub = document.getElementById('goAthkarSub');
-    const goFill = document.getElementById('goAthkarFill');
-    if (goSub) {
-      if (done === 0) goSub.textContent = L(`${n(decks.length)} قسماً من أذكار يومك`, `${n(decks.length)} sections of daily athkar`);
-      else if (done < decks.length) goSub.textContent = L(`أكملت ${n(done)} من ${n(decks.length)} قسماً اليوم`, `${n(done)} of ${n(decks.length)} sections done today`);
-      else goSub.textContent = L('أتممت جميع أقسام اليوم، تقبّل الله', "All of today's sections are done. May Allah accept");
-    }
-    if (goFill) goFill.style.width = `${decks.length ? Math.round((done / decks.length) * 100) : 0}%`;
-    badge.textContent = done > 0 ? (arNumsOn() ? toArDigits(`${done}/${decks.length}`) : `${done}/${decks.length}`) : '';
-  }
-
-  window.hisnApplyHomePane = function (isHome) {
-    const menu = document.getElementById('homeMenu');
-    if (menu) menu.dataset.pane = homePane;
-    if (homeTabs) {
-      homeTabs.classList.toggle('hidden', !isHome);
-      homeTabs.querySelectorAll('.home-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pane === homePane)));
-    }
-    document.body.classList.toggle('has-home-tabs', Boolean(isHome));
-    updateHomeBadge();
+  window.hisnApplyHomePane = function () {
+    const onTabs = state.tab === 'home' || state.tab === 'counter';
+    const active = state.tab === 'counter' ? 'counter' : homePane;
+    els.homeMenu.dataset.pane = homePane;
+    homeTabs.classList.toggle('hidden', !onTabs);
+    homeTabs.querySelectorAll('.home-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pane === active)));
+    document.body.classList.toggle('has-home-tabs', onTabs);
   };
 
-  if (homeTabs) {
-    homeTabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('.home-tab');
-      if (!btn || btn.dataset.pane === homePane) return;
-      homePane = btn.dataset.pane;
-      try { localStorage.setItem(HOME_PANE_KEY, homePane); } catch {}
-      const menu = document.getElementById('homeMenu');
-      if (menu) { menu.style.animation = 'none'; void menu.offsetWidth; menu.style.animation = ''; }
-      window.hisnApplyHomePane(true);
-      window.scrollTo({ top: 0 });
-    });
+  homeTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.home-tab');
+    if (!btn) return;
+    const pane = btn.dataset.pane;
+    if (btn.getAttribute('aria-pressed') === 'true') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    disarmFreeReset();
+    if (pane === 'counter') state.tab = 'counter';
+    else { state.tab = 'home'; setPane(pane); }
+    state.showDoneForTab = null;
+    saveState();
+    render();
+    const menu = els.homeMenu;
+    menu.style.animation = 'none'; void menu.offsetWidth; menu.style.animation = '';
+    window.scrollTo(0, 0);
+  });
+
+  /* Back button: one history step per layer (tab → section → open sheet), so back closes the top layer and only leaves the app from the home tab */
+  const overlays = [...document.querySelectorAll('.overlay')];
+  const topOverlay = () => overlays.find((o) => o.classList.contains('open'));
+  const popoverOpen = () => els.dhikrPicker.classList.contains('open') || els.subHeader.classList.contains('aa-open');
+  function layers() {
+    const pane = homePane !== 'today' ? 1 : 0;
+    const base = state.tab === 'home' ? pane : (state.tab === 'counter' ? 1 : pane + 1);
+    return base + (topOverlay() || popoverOpen() ? 1 : 0);
   }
-  const goAthkarCard = document.getElementById('goAthkarCard');
-  if (goAthkarCard && homeTabs) {
-    goAthkarCard.addEventListener('click', () => {
-      const tab = homeTabs.querySelector('.home-tab[data-pane="athkar"]');
-      if (tab) tab.click();
-    });
+  function stepBack() {
+    const ov = topOverlay();
+    if (ov) { if (ov === welcomeOverlay) closeWelcome(); else ov.classList.remove('open'); return; }
+    if (popoverOpen()) { closeDhikrPicker(); return; }
+    if (state.tab !== 'home' && state.tab !== 'counter') { els.backHomeBtn.click(); return; }
+    setPane('today');
+    disarmFreeReset();
+    state.tab = 'home';
+    saveState();
+    render();
+    window.scrollTo(0, 0);
   }
-  window.hisnApplyHomePane(typeof state !== 'undefined' && state.tab === 'home');
+  let navBusy = false, navTimer = null, inPop = false, touched = false;
+  const depth = () => (history.state && history.state.hisnDepth) || 0;
+  function syncHistory() {
+    if (navBusy || inPop || !touched) return;
+    const want = layers(), have = depth();
+    if (want > have) { for (let d = have + 1; d <= want; d += 1) history.pushState({ hisnDepth: d }, ''); }
+    else if (want < have) {
+      navBusy = true;
+      clearTimeout(navTimer);
+      navTimer = setTimeout(() => { navBusy = false; }, 600);
+      history.go(want - have);
+    }
+  }
+  window.addEventListener('popstate', () => {
+    if (navBusy) { navBusy = false; clearTimeout(navTimer); syncHistory(); return; }
+    const to = depth();
+    inPop = true;
+    for (let i = 0; i < 6 && layers() > to; i += 1) stepBack();
+    inPop = false;
+    setTimeout(syncHistory, 0);
+  });
+  try { history.scrollRestoration = 'manual'; } catch {}
+  ['click', 'keydown'].forEach((ev) => document.addEventListener(ev, () => { touched = true; setTimeout(syncHistory, 0); }, true));
+  const layerWatch = new MutationObserver(() => syncHistory());
+  [...overlays, els.dhikrPicker, els.subHeader].forEach((o) => layerWatch.observe(o, { attributes: true, attributeFilter: ['class'] }));
+
+  window.hisnApplyHomePane();
 
   /* 11) One-tap section reset (with undo) */
   const subResetBtn = document.getElementById('subResetBtn');
@@ -4850,7 +5180,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   }
   if (typeof window.hisnExtrasRefresh === 'function') {
     const _r = window.hisnExtrasRefresh;
-    window.hisnExtrasRefresh = function () { _r(); syncSubReset(); if (undoData && state.tab !== undoData.tab) hideUndo(); };
+    window.hisnExtrasRefresh = function () { _r(); syncSubReset(); syncHistory(); if (undoData && state.tab !== undoData.tab) hideUndo(); };
   }
   syncSubReset();
 
@@ -5260,7 +5590,6 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
   window.hisnLangRefresh = function () {
     renderVersion();
     syncAthkarTimeUI();
-    updateHomeBadge();
     renderPlayerText();
     syncPresetChips();
   };
