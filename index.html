@@ -1591,7 +1591,7 @@
 <label class="pref-row">
   <div>
     <div class="pref-title" data-en="Hide tashkeel">إخفاء التشكيل</div>
-    <div class="pref-sub" data-en="Hides Arabic vowel marks for faster reading">لتسهيل القراءة السريعة عند الحاجة</div>
+    <div class="pref-sub" data-en="Hides Arabic vowel marks for faster reading. Quran verses always keep them.">لتسهيل القراءة السريعة عند الحاجة، وتبقى الآيات القرآنية مشكّلة دائماً</div>
   </div>
   <input type="checkbox" id="hideTashkeelToggle">
 </label>
@@ -3870,7 +3870,11 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
 
   const arNumsOn = () => Boolean(extrasPrefs.arNums);
   const toArDigits = (s) => String(s).replace(/\d/g, (d) => AR_DIGITS[d]);
-  const stripTashkeel = (s) => String(s).replace(TASHKEEL_RE, '');
+  /* Quran always keeps its tashkeel, whatever the setting: these athkar are entirely Quran... */
+  const QURAN_DHIKR_IDS = new Set([1, 2, 3, 4, 15, 30, 210, 211, 212, 213, 306, 307, 308, 315, 404, 1102, 1106]);
+  /* ...and this verse (Az-Zukhruf 13-14) sits inside the riding and travel supplications */
+  const QURAN_INSIDE_RE = /(سُبْحَانَ الَّذِي سَخَّرَ لَنَا.*?لَمُنْقَلِبُونَ)/;
+  const stripTashkeel = (s) => String(s).split(QURAN_INSIDE_RE).map((part, i) => (i % 2 ? part : part.replace(TASHKEEL_RE, ''))).join('');
 
   function getDateKey(d = new Date()) {
     if (typeof getLocalDateKey === 'function') return getLocalDateKey(d);
@@ -4428,8 +4432,11 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     updateUndoState();
 
     if (typeof els !== 'undefined') {
-      applyTashkeel(els.arabicText);
-      applyTashkeel(els.bismillahText);
+      const shown = currentItem();
+      if (!shown || !QURAN_DHIKR_IDS.has(shown.id)) {
+        applyTashkeel(els.arabicText);
+        applyTashkeel(els.bismillahText);
+      }
       applyTashkeel(els.dhikrTitle);
 
       applyNums(els.doneCountText);
