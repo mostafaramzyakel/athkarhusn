@@ -1452,12 +1452,7 @@
     .q-ayah-row .tile-title { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.12rem; line-height: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
     /* ===== Printed mushaf pages ===== */
-    [data-theme="mid"] .quran-card.is-mushaf { --paper: var(--card); }
-    [data-theme="dark"] .quran-card.is-mushaf { --paper: #101714; }
-    [data-theme="amoled"] .quran-card.is-mushaf { --paper: #000; }
     .m-track::-webkit-scrollbar { display: none; }
-    [data-theme="mid"] .m-stage img { mix-blend-mode: multiply; }
-    [data-theme="dark"] .m-stage img, [data-theme="amoled"] .m-stage img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
     .m-slide.is-loading::before { content: ''; position: absolute; inset: 38% 0 auto; margin: auto; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--gold); animation: mSpin 0.9s linear infinite; }
     @keyframes mSpin { to { transform: rotate(360deg); } }
     .m-miss { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--paper); font-family: 'Tajawal', system-ui, sans-serif; }
@@ -1474,7 +1469,6 @@
     .is-reciting .mw.hint { background: rgba(201, 154, 46, 0.16); }
     .is-reciting .mw.owed { background: rgba(201, 154, 46, 0.14); box-shadow: inset 0 -2px 0 rgba(201, 154, 46, 0.8); }
     .is-reciting .mw.err { background: rgba(200, 50, 25, 0.22); box-shadow: inset 0 -2.5px 0 #C23A20; }
-    [data-theme="dark"] .is-reciting .mw.err, [data-theme="amoled"] .is-reciting .mw.err { background: rgba(255, 110, 85, 0.34); box-shadow: inset 0 -2.5px 0 #FF9C88; }
     .is-reciting .mw.note { box-shadow: inset 0 -2.5px 0 var(--gold); }
     .q-save { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
     .q-save .tile-text { flex: 1; min-width: 0; gap: 2px; }
@@ -1494,10 +1488,7 @@
     body.reading-quran { padding-bottom: calc(var(--dock-h, 84px) + 20px); }
     body.reading-quran.has-player { padding-bottom: calc(var(--dock-h, 84px) + 96px); }
     body.page-view, body.page-view.has-player { overflow: hidden; padding-bottom: 0; }
-    .page-view .app { gap: 7px; }
     .reading-quran:not(.page-view) .sub-header { position: sticky; top: max(6px, env(safe-area-inset-top)); z-index: 30; padding: 5px 6px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow-sm); }
-    .quran-card.is-mushaf { --paper: #fff; padding: 0; margin-inline: -10px; border-radius: 14px; background: var(--paper); flex: none; }
-    .quran-card.is-mushaf::before { display: none; }
     .m-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--paper); }
     .m-slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden auto; scrollbar-width: none; scroll-snap-align: start; scroll-snap-stop: always; display: flex; }
     .m-slide::-webkit-scrollbar { display: none; }
@@ -1506,7 +1497,6 @@
     .m-stage img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
     .mw.picked { background: rgba(201, 154, 46, 0.3); }
     .mw.playing { background: rgba(47, 130, 96, 0.2); }
-    [data-theme="dark"] .mw.playing, [data-theme="amoled"] .mw.playing { background: rgba(120, 220, 170, 0.24); }
     .qa.playing { background: var(--sage-tint); box-shadow: 0 0 0 3px var(--sage-tint); }
     .mw.hid { background: linear-gradient(var(--ring-track), var(--ring-track)) center 62% / calc(100% - 5px) 34% no-repeat var(--paper) !important; box-shadow: 0 0 0 1.2px var(--paper) !important; }
     .q-name { margin: 0 0 4px; text-align: center; font-family: 'Amiri', Georgia, serif; font-size: 1.5rem; color: var(--sage-dark); }
@@ -1613,6 +1603,60 @@
     @keyframes spStars { from { opacity: 1; } to { opacity: 0.35; } }
     @keyframes spGone { to { opacity: 0; visibility: hidden; } }
     @media (prefers-reduced-motion: reduce) { .sp-sun, .sp-stars { animation: none; } }
+
+    /* ===== Full-screen page ===== */
+    #qSafe { position: fixed; visibility: hidden; pointer-events: none; width: 0; height: 0; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    .quran-card.is-mushaf { --paper: #fff; --cover: rgba(47, 79, 66, 0.13); position: fixed; inset: 0; z-index: 20; margin: 0; padding: 0; gap: 0; border: none; border-radius: 0; box-shadow: none; background: var(--paper); transition: none; animation: none; opacity: 1; transform: none; }
+    .quran-card.is-mushaf::before { content: ''; position: absolute; inset: 0 0 auto; height: env(safe-area-inset-top); background: #21372E; opacity: 1; }
+    .is-mushaf[data-paper="cream"] { --paper: #FBF4E2; }
+    .is-mushaf[data-paper="sand"] { --paper: #E6DCC6; }
+    .is-mushaf[data-paper="dark"] { --paper: #101714; --cover: rgba(220, 235, 226, 0.16); }
+    .is-mushaf[data-paper="black"] { --paper: #000; --cover: rgba(220, 235, 226, 0.18); }
+    .is-mushaf { --ring-track: var(--cover); }
+    .is-mushaf:is([data-paper="cream"], [data-paper="sand"]) .m-stage img { mix-blend-mode: multiply; }
+    .is-mushaf:is([data-paper="dark"], [data-paper="black"]) .m-stage img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
+    .is-mushaf:is([data-paper="dark"], [data-paper="black"]) .mw.playing { background: rgba(120, 220, 170, 0.24); }
+    .is-reciting.is-mushaf:is([data-paper="dark"], [data-paper="black"]) .mw.err { background: rgba(255, 110, 85, 0.34); box-shadow: inset 0 -2.5px 0 #FF9C88; }
+    .page-view .app { max-width: none; }
+    .page-view .sub-header { position: fixed; z-index: 41; top: 0; left: 0; right: 0; max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 7px) 12px 7px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: 0 6px 22px rgba(20, 40, 32, 0.12); }
+    .page-view .sub-header .icon-btn { box-shadow: none; }
+    .page-view .sub-header, .page-view .quran-dock, .page-view .audio-player { transition: transform 0.22s ease, opacity 0.18s ease, bottom 0.22s ease; }
+    .bars-off .sub-header, .head-off .sub-header { transform: translateY(-105%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform 0.22s ease, opacity 0.18s ease, visibility 0s 0.22s; }
+    .bars-off .quran-dock { transform: translate(-50%, 105%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform 0.22s ease, opacity 0.18s ease, visibility 0s 0.22s; }
+    body.reading-quran.bars-off .audio-player { bottom: max(6px, env(safe-area-inset-bottom)); }
+    body.reading-quran.bars-off .toast { bottom: calc(28px + env(safe-area-inset-bottom)) !important; }
+    .quran-dock[data-n="3"] { grid-template-columns: 1fr 1fr auto 1fr; }
+    .quran-dock[data-n="2"] { grid-template-columns: 1fr auto 1fr; }
+    .quran-dock[data-n="1"] { grid-template-columns: 1fr auto; }
+    .quran-dock[data-n="0"] { grid-template-columns: auto; justify-content: center; }
+    .quran-dock[data-n="2"] #qb1 { order: -1; } .quran-dock[data-n="2"] #qb2 { order: 1; }
+    .is-reciting.quran-dock { grid-template-columns: 1fr 1fr auto 1fr 1fr !important; }
+    .mw.pressing, .qa.pressing { background: rgba(201, 154, 46, 0.32) !important; }
+    .is-mushaf, .quran-card .qa { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .is-held .mw.cur { background: rgba(200, 50, 25, 0.2) !important; box-shadow: 0 0 0 2px #C23A20 !important; animation: qHeld 0.9s ease infinite alternate; }
+    .is-held .qw.cur { outline: 2px solid #C23A20; }
+    @keyframes qHeld { to { box-shadow: 0 0 0 4px rgba(194, 58, 32, 0.45); } }
+    .quran-status small { display: block; margin-top: 3px; font-size: 0.74rem; opacity: 0.9; text-decoration: underline; }
+    .quran-status.can-tap { cursor: pointer; }
+
+    /* ===== Reading options ===== */
+    #viewOverlay .sheet { gap: 0; }
+    .q-opt { padding: 14px 0 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; scroll-margin-top: 62px; }
+    .q-opt:last-child { border-bottom: none; padding-bottom: 0; }
+    .q-opt h4 { margin: 0 0 9px; font-size: 0.86rem; color: var(--gold-text); }
+    .q-opt .pref-row { padding-block: 9px; }
+    .q-opt .aa-row { margin-top: 12px; }
+    .q-papers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .q-papers button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 7px 1px; border: none; border-radius: 13px; background: transparent; color: var(--sage-dark); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .q-papers i { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-strong); }
+    .q-papers [aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px var(--sage-btn); }
+    .pp-auto { background: linear-gradient(115deg, #fff 50%, #101714 50%); } .pp-white { background: #fff; } .pp-cream { background: #FBF4E2; } .pp-sand { background: #E6DCC6; } .pp-dark { background: #1b2621; } .pp-black { background: #000; }
+    .q-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .q-bars button { position: relative; min-width: 0; min-height: 44px; padding: 6px 4px; border: 1px solid var(--border-strong); border-radius: 13px; background: transparent; color: var(--sage-dark); font-family: inherit; font-size: 0.76rem; font-weight: 700; line-height: 1.25; cursor: pointer; }
+    .q-bars [aria-pressed="true"] { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); }
+    .q-bars i { position: absolute; top: -6px; inset-inline-end: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--gold); color: #1D2823; font-size: 0.68rem; line-height: 18px; font-style: normal; }
+    .q-bars i:empty { display: none; }
+    .q-link { align-self: center; padding: 6px 10px; border: none; background: transparent; color: var(--sage); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
     /* ===== Qibla ===== */
     .qibla-row { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--prayer-chip-border); border-radius: 13px; background: var(--prayer-chip-bg); color: var(--prayer-ink); font-family: inherit; font-size: 0.88rem; text-align: start; cursor: pointer; }
@@ -1986,6 +2030,7 @@
       </article>
     </main>
 
+    <div id="qSafe" aria-hidden="true"></div>
     <div class="quran-status hidden" id="quranStatus" role="status" aria-live="polite"></div>
     <footer class="nav-bar quran-dock hidden" id="quranDock">
       <div class="q-strip hidden" id="quranStrip"><button type="button" data-hide="all" data-en="Whole page">الصفحة كلها</button><button type="button" data-hide="first" data-en="Keep first words">اترك أول الآية</button><button type="button" data-hide="half" data-en="Every other word">كلمة وكلمة</button></div>
@@ -2321,6 +2366,7 @@
         <p id="reciteDlText"></p>
         <div class="now-prog" id="reciteDlBar"><i></i></div>
       </div>
+      <button type="button" class="q-link" id="reciteMore" data-en="Beep, vibration and more options">الصوت والاهتزاز وخيارات أخرى</button>
       <button type="button" class="btn btn-primary" id="reciteStartBtn"></button>
       <p class="recite-note" data-en="The check runs on your phone: your voice is not saved or sent anywhere. It is a helper that can miss a mistake or flag a correct word, and does not replace a teacher. Hafs reading only.">التدقيق يتم على هاتفك، ولا يُحفظ صوتك ولا يُرسل إلى أي مكان. وهو أداة مساعدة قد يفوتها خطأ أو تنبّه على صواب، ولا تغني عن معلّم. برواية حفص فقط.</p>
     </div>
@@ -2362,14 +2408,28 @@
   </div>
   <div class="overlay" id="viewOverlay" role="dialog" aria-modal="true" aria-labelledby="viewHeading">
     <div class="sheet">
-      <div class="sheet-head"><h3 id="viewHeading" data-en="Page view">طريقة العرض</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
-      <div class="q-chips two big">
-        <button type="button" data-view="frame"><b data-en="Mushaf page">صفحة المصحف</b><small data-en="Fits the screen">بإطارها على مقاس الشاشة</small></button>
-        <button type="button" data-view="zoom"><b data-en="Larger lines">أسطر أكبر</b><small data-en="Same lines, no frame">الأسطر نفسها بلا إطار</small></button>
-        <button type="button" data-view="full"><b data-en="With margins">بالهوامش</b><small data-en="Margin ornaments as printed">وعلامات الأحزاب كما طُبعت</small></button>
-        <button type="button" data-view="text"><b data-en="Large text">نص كبير</b><small data-en="Any size, flowing text">بأي حجم تختاره</small></button>
-      </div>
-      <div class="aa-row hidden" id="viewFont"><span data-en="Text size">حجم الخط</span><span class="aa-steps"><button class="mini-tool-btn" id="viewFontDec" type="button" aria-label="تصغير الخط" data-en-aria-label="Smaller text">A−</button><span class="aa-scale" id="viewScale"></span><button class="mini-tool-btn" id="viewFontInc" type="button" aria-label="تكبير الخط" data-en-aria-label="Larger text">A+</button></span></div>
+      <div class="sheet-head"><h3 id="viewHeading" data-en="Reading options">خيارات القراءة</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
+      <section class="q-opt"><h4 data-en="Page">الصفحة</h4>
+        <div class="q-chips two big">
+          <button type="button" data-view="frame"><b data-en="Mushaf page">صفحة المصحف</b><small data-en="Fits the screen">بإطارها على مقاس الشاشة</small></button>
+          <button type="button" data-view="zoom"><b data-en="Larger lines">أسطر أكبر</b><small data-en="Same lines, no frame">الأسطر نفسها بلا إطار</small></button>
+          <button type="button" data-view="full"><b data-en="With margins">بالهوامش</b><small data-en="Margin ornaments as printed">وعلامات الأحزاب كما طُبعت</small></button>
+          <button type="button" data-view="text"><b data-en="Large text">نص كبير</b><small data-en="Any size, flowing text">بأي حجم تختاره</small></button>
+        </div>
+        <div class="aa-row hidden" id="viewFont"><span data-en="Text size">حجم الخط</span><span class="aa-steps"><button class="mini-tool-btn" id="viewFontDec" type="button" aria-label="تصغير الخط" data-en-aria-label="Smaller text">A−</button><span class="aa-scale" id="viewScale"></span><button class="mini-tool-btn" id="viewFontInc" type="button" aria-label="تكبير الخط" data-en-aria-label="Larger text">A+</button></span></div>
+      </section>
+      <section class="q-opt" id="viewPaper"><h4 data-en="Paper">لون الورق</h4><div class="q-papers"><button type="button" data-paper-pick="auto"><i class="pp-auto"></i><span data-en="Auto">تلقائي</span></button><button type="button" data-paper-pick="white"><i class="pp-white"></i><span data-en="White">أبيض</span></button><button type="button" data-paper-pick="cream"><i class="pp-cream"></i><span data-en="Cream">كريمي</span></button><button type="button" data-paper-pick="sand"><i class="pp-sand"></i><span data-en="Sand">رملي</span></button><button type="button" data-paper-pick="dark"><i class="pp-dark"></i><span data-en="Dark">داكن</span></button><button type="button" data-paper-pick="black"><i class="pp-black"></i><span data-en="Black">أسود</span></button></div></section>
+      <section class="q-opt"><h4 data-en="Screen">الشاشة</h4>
+        <label class="pref-row" id="optFull"><div><div class="pref-title" data-en="Hide the phone’s bar">إخفاء شريط الهاتف</div><div class="pref-sub" data-en="The clock and notifications while reading">الساعة والإشعارات أثناء القراءة</div></div><input type="checkbox" data-q-opt="full"></label>
+        <label class="pref-row" id="optPin"><div><div class="pref-title" data-en="Keep the buttons visible">إبقاء الأزرار ظاهرة</div><div class="pref-sub" data-en="Instead of tapping the page to show them">بدلاً من إظهارها بالضغط على الصفحة</div></div><input type="checkbox" data-q-opt="pin"></label>
+        <label class="pref-row"><div><div class="pref-title" data-en="Keep the screen on">إبقاء الشاشة مضيئة</div><div class="pref-sub" data-en="Only while reading">أثناء القراءة فقط</div></div><input type="checkbox" data-q-opt="awake"></label>
+      </section>
+      <section class="q-opt"><h4 data-en="Buttons in the bar (choose up to four)">أزرار الشريط (اختر حتى أربعة)</h4><div class="q-bars"><button type="button" data-bar="hide"><i></i><span data-en="Hide">إخفاء</span></button><button type="button" data-bar="listen"><i></i><span data-en="Listen">استماع</span></button><button type="button" data-bar="tafsir"><i></i><span data-en="Tafsir">التفسير</span></button><button type="button" data-bar="index"><i></i><span data-en="Index">الفهرس</span></button><button type="button" data-bar="mark"><i></i><span data-en="Bookmark">علامة</span></button><button type="button" data-bar="zoom"><i></i><span data-en="Larger">تكبير</span></button><button type="button" data-bar="night"><i></i><span data-en="Dark paper">ورق داكن</span></button><button type="button" data-bar="options"><i></i><span data-en="Options">الخيارات</span></button></div></section>
+      <section class="q-opt" id="optRecite"><h4 data-en="Reciting">التسميع</h4>
+        <label class="pref-row"><div><div class="pref-title" data-en="Beep on a mistake">صوت تنبيه عند الخطأ</div><div class="pref-sub" data-en="A short tone as soon as it is caught">نغمة قصيرة فور اكتشاف الخطأ</div></div><input type="checkbox" data-q-opt="beep"></label>
+        <label class="pref-row"><div><div class="pref-title" data-en="Vibrate on a mistake">اهتزاز عند الخطأ</div><div class="pref-sub" data-en="Not available on iPhone">لا يعمل على iPhone</div></div><input type="checkbox" data-q-opt="buzz"></label>
+        <label class="pref-row"><div><div class="pref-title" data-en="Hold my place">الثبات في موضعي</div><div class="pref-sub" data-en="If you say words from another ayah, it warns you and does not jump there">إن قرأت كلمة من آية أخرى ينبّهك ولا ينتقل إليها</div></div><input type="checkbox" data-q-opt="strict"></label>
+      </section>
     </div>
   </div>
   <div class="overlay" id="pagerOverlay" role="dialog" aria-modal="true" aria-labelledby="pagerHeading">
@@ -6263,7 +6323,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const Q_KEY = 'hisn_quran_v1';
     const $ = (id) => document.getElementById(id);
     const card = $('quranCard'), dock = $('quranDock'), pane = $('quranPane'), statusEl = $('quranStatus');
-    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'frame', qari: 'minshawi', rep: 1, loops: 1, saved: false };
+    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'frame', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, bar: ['hide', 'listen', 'tafsir', 'index'], tips: 0 };
     try { Object.assign(store, JSON.parse(localStorage.getItem(Q_KEY) || '{}')); } catch {}
     if (store.mark) { store.marks = [{ s: store.mark.s, a: store.mark.a }]; delete store.mark; } /* saved by the earlier version */
     if (!['frame', 'zoom', 'full', 'text'].includes(store.view)) store.view = store.zoom ? 'zoom' : 'frame';
@@ -6311,7 +6371,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
 
     const pad2 = (n) => String(n).padStart(2, '0');
     const svg = (d) => `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-    const ICO = { play: svg('<path d="M7 4.5v15l12-7.5z"/>'), mic: svg('<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>'), hide: svg('<path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5.5 0 9 6 9 6a16 16 0 0 1-3 3.6M6.4 7.6A16 16 0 0 0 3 12s3.5 6 9 6a9 9 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'), eye: svg('<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.8"/>'), word: svg('<rect x="8" y="9" width="8" height="6" rx="2"/><path d="M20 12h1M3 12h1"/>'), ayah: svg('<path d="M4 7h16M4 12h16M10 17h10"/><circle cx="6" cy="17" r="1.6"/>'), close: svg('<path d="M6 6l12 12M18 6L6 18"/>'), tafsir: svg('<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/>'), index: svg('<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'), find: svg('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>'), again: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>') };
+    const ICO = { play: svg('<path d="M7 4.5v15l12-7.5z"/>'), mic: svg('<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>'), hide: svg('<path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5.5 0 9 6 9 6a16 16 0 0 1-3 3.6M6.4 7.6A16 16 0 0 0 3 12s3.5 6 9 6a9 9 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'), eye: svg('<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.8"/>'), word: svg('<rect x="8" y="9" width="8" height="6" rx="2"/><path d="M20 12h1M3 12h1"/>'), ayah: svg('<path d="M4 7h16M4 12h16M10 17h10"/><circle cx="6" cy="17" r="1.6"/>'), close: svg('<path d="M6 6l12 12M18 6L6 18"/>'), tafsir: svg('<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/>'), index: svg('<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'), find: svg('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>'), mark: svg('<path d="M6 3h12v18l-6-4.5L6 21z"/>'), zoom: svg('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M8 11h6M11 8v6"/>'), night: svg('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'), options: svg('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'), again: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>') };
     /* the 240 quarters of the 60 hizbs, stored as distances between their first ayahs */
     const RUB = [];
     [1,32,18,16,15,17,14,18,18,16,19,12,14,16,14,10,10,10,9,11,18,18,19,23,18,20,20,20,18,15,15,11,12,12,22,16,14,12,14,21,13,15,14,11,15,14,10,16,15,15,12,24,23,23,15,21,16,16,14,10,15,30,16,18,23,29,25,14,15,18,18,21,19,20,15,18,15,12,14,15,18,18,11,18,15,27,18,19,25,18,17,20,23,24,22,23,23,24,24,15,14,16,18,18,25,48,51,29,21,24,15,21,18,22,27,20,29,29,15,19,24,24,33,37,40,54,28,28,25,28,22,32,30,18,19,22,19,35,39,44,20,14,18,12,20,32,25,51,59,70,47,26,29,26,23,17,22,25,13,25,20,24,30,23,28,23,20,17,13,20,9,23,14,22,23,26,32,32,45,61,62,58,31,44,24,21,23,20,20,25,28,16,22,20,14,24,26,33,49,54,26,20,24,23,23,12,13,31,49,53,51,45,47,78,74,37,14,13,19,20,21,14,26,12,12,30,52,70,54,47,57,58,63,86,71,55,64,75,67,64].reduce((g, n) => { const x = g + n; let s = 1; while (s < 114 && SURAH_START[s] < x) s += 1; RUB.push([s, x - SURAH_START[s - 1]]); return x; }, 0);
@@ -6407,7 +6467,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       });
       pane.appendChild(seg);
       if (store.seg === 'marks') {
-        if (!store.marks.length) { const p = document.createElement('p'); p.className = 'search-none'; p.textContent = L('لا توجد علامات بعد. اضغط زر العلامة أعلى الصفحة، أو اضغط على أي آية.', 'No bookmarks yet. Tap the bookmark button above a page, or tap any ayah.'); pane.appendChild(p); return; }
+        if (!store.marks.length) { const p = document.createElement('p'); p.className = 'search-none'; p.textContent = L('لا توجد علامات بعد. اضغط زر العلامة أعلى الصفحة، أو اضغط مطوّلاً على أي آية.', 'No bookmarks yet. Tap the bookmark button above a page, or press and hold any ayah.'); pane.appendChild(p); return; }
         store.marks.forEach((m) => listEl.appendChild(row(num(pageOf(m.s, m.a)), refText(m.s, m.a), Q.s[m.s - 1][3][m.a - 1].slice(0, 70), () => openSurah(m.s, m.a), null,
           { ico: '✕', label: L('حذف العلامة', 'Delete the bookmark'), run: () => { toggleMark(m.s, m.a); renderPane(); } })));
       } else if (store.seg === 'juz') {
@@ -6522,14 +6582,29 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (p <= 2) { const mid = p === 1 ? 546 : 533, w = v === 'zoom' ? 690 : 740, h = v === 'zoom' ? 1040 : 1217; return [mid - w / 2, 784 - h / 2, w, h]; }
       return v === 'zoom' ? [p % 2 ? 69 : 203, 133, 808, 1302] : [p % 2 ? 0 : 134, 2, 946, 1556];
     }
+    /* The page has the whole screen. The title and the buttons lie on top of it and come and go with a tap;
+       they only take room of their own while something needs them: hiding, reciting, the player, or if they are pinned */
+    const safe = $('qSafe'), head = els.subHeader;
+    const barsFixed = () => Boolean(R) || Boolean(H) || store.pin;
+    let barsTimer = null, barsOn = true;
+    function setBars(on, hideAfter = 0) {
+      clearTimeout(barsTimer);
+      if (!inPages()) { barsOn = true; document.body.classList.remove('bars-off', 'head-off'); return; }
+      barsOn = on || barsFixed();
+      document.body.classList.toggle('bars-off', !barsOn);
+      document.body.classList.toggle('head-off', Boolean(H) && !store.pin);
+      if (barsOn && hideAfter && !barsFixed()) barsTimer = setTimeout(() => { if (reading() && !document.querySelector('.overlay.open')) setBars(false); }, hideAfter);
+    }
     function fit() {
       if (!track) return;
       window.scrollTo(0, 0);
-      const player = $('audioPlayer'), up = player.classList.contains('hidden') ? 0 : player.offsetHeight + 8;
-      const aw = track.clientWidth, ah = Math.max(260, window.innerHeight - track.getBoundingClientRect().top - dock.offsetHeight - up - 5);
+      const cs = getComputedStyle(safe), st = parseFloat(cs.paddingTop) || 0, sb = parseFloat(cs.paddingBottom) || 0;
+      const player = $('audioPlayer'), up = player.classList.contains('hidden') ? 0 : player.offsetHeight + 10;
+      const top = R || store.pin ? head.offsetHeight : st, bottom = (barsFixed() ? dock.offsetHeight : sb) + up;
       document.documentElement.style.setProperty('--dock-h', `${dock.offsetHeight}px`);
+      const aw = track.clientWidth, ah = Math.max(240, window.innerHeight - top - bottom);
       geo = { aw, ah };
-      track.style.height = `${ah}px`;
+      track.style.height = `${ah}px`; track.style.marginTop = `${top}px`;
       [cur - 2, cur - 1, cur, cur + 1, cur + 2].forEach(layoutPage);
     }
     function layoutPage(p) {
@@ -6537,7 +6612,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (!view || !geo) return;
       const [x, y, w, h] = cropOf(p);
       let W = store.view === 'zoom' ? geo.aw : Math.min(geo.aw, geo.ah * (w / h));
-      if (W < geo.aw * 0.8 && geo.aw < 600) W = geo.aw; /* a short screen: keep the script readable and let the page scroll */
+      if (W < geo.aw * 0.74 && geo.aw < 600) W = geo.aw; /* a short screen: keep the script readable and let the page scroll */
       const k = W / w, st = view.firstChild.style;
       view.style.width = `${W}px`; view.style.height = `${h * k}px`;
       st.width = `${1080 * k}px`; st.height = `${1563 * k}px`; st.left = `${-x * k}px`; st.top = `${-y * k}px`;
@@ -6601,6 +6676,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       trackTimer = setTimeout(() => {
         if (!track || p === cur || !reading()) return;
         showPage(p);
+        if (barsOn && !barsFixed()) setBars(false);
         if (playingKey) follow = boxesOf(playingKey).length > 0 && pageOf(...playingKey.split(':').map(Number)) === p;
         if (R) return;
         [store.surah, store.ayah] = Q.pages[p - 1]; persist(); heading(); syncDock();
@@ -6626,7 +6702,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         track = card.firstChild;
         track.addEventListener('scroll', onTrack, { passive: true });
       }
-      cur = want; fit(); goPage(want);
+      cur = want; syncPaper(); setBars(barsOn); fit(); goPage(want);
       requestAnimationFrame(() => { if (!track || !reading()) return; fit(); track.scrollTo({ left: -(cur - 1) * track.clientWidth, behavior: 'instant' }); if (a) { const k = `${store.surah}:${a}`; bringIn(boxesOf(k)[0]); if (a > 1 && !R && !H) flash(k); } });
     }
     document.addEventListener('keydown', (e) => {
@@ -6669,14 +6745,79 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     pagerNum.addEventListener('keydown', (e) => { if (e.key === 'Enter') pagerDone(); });
 
     /* ---- how the page is shown ---- */
-    function syncViews() {
-      document.querySelectorAll('[data-view]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === store.view)); b.disabled = !M && b.dataset.view !== 'text'; });
-      $('viewFont').classList.toggle('hidden', store.view !== 'text');
-      $('viewScale').textContent = $('aaScale').textContent;
+    function syncPaper() {
+      const theme = document.documentElement.dataset.theme;
+      card.dataset.paper = store.paper !== 'auto' ? store.paper : { mid: 'sand', dark: 'dark', amoled: 'black' }[theme] || 'white';
+      document.body.dataset.paper = inPages() && reading() ? card.dataset.paper : '';
     }
-    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); if (b.dataset.view !== 'text') $('viewOverlay').classList.remove('open'); }));
+    /* the phone's own bars, where the browser can hide them (not on iPhone); it has to follow a tap */
+    const canFull = Boolean(document.documentElement.requestFullscreen) && matchMedia('(pointer: coarse)').matches;
+    let weFull = false;
+    function phoneFull(on) {
+      if (!canFull) return;
+      if (on && store.full && !document.fullscreenElement) { weFull = true; document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { weFull = false; }); }
+      else if (!on && document.fullscreenElement && weFull) { weFull = false; document.exitFullscreen().catch(() => {}); }
+    }
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && weFull) { weFull = false; if (reading()) setBars(true, 4000); } });
+    let lamp = null;
+    async function syncLamp() {
+      const want = store.awake && reading() && !document.hidden;
+      if (want && !lamp && navigator.wakeLock) { try { lamp = await navigator.wakeLock.request('screen'); lamp.addEventListener('release', () => { lamp = null; }); if (!(store.awake && reading())) lamp.release(); } catch { lamp = null; } }
+      else if (!want && lamp) { lamp.release().catch(() => {}); lamp = null; }
+    }
+    document.addEventListener('visibilitychange', () => syncLamp());
+    function syncViews() {
+      const text = store.view === 'text';
+      document.querySelectorAll('[data-view]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === store.view)); b.disabled = !M && b.dataset.view !== 'text'; });
+      document.querySelectorAll('[data-paper-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paperPick === store.paper)));
+      document.querySelectorAll('[data-q-opt]').forEach((c) => { c.checked = Boolean(store[c.dataset.qOpt]); });
+      $('viewFont').classList.toggle('hidden', !text); $('viewPaper').classList.toggle('hidden', text); $('optPin').classList.toggle('hidden', text);
+      $('optFull').classList.toggle('hidden', !canFull);
+      $('viewScale').textContent = $('aaScale').textContent;
+      document.querySelectorAll('[data-bar]').forEach((b) => { const n = store.bar.indexOf(b.dataset.bar); b.setAttribute('aria-pressed', String(n >= 0)); b.querySelector('i').textContent = n >= 0 ? num(n + 1) : ''; });
+    }
+    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); }));
+    document.querySelectorAll('[data-paper-pick]').forEach((b) => b.addEventListener('click', () => { store.paper = b.dataset.paperPick; persist(); syncPaper(); syncViews(); }));
+    document.querySelectorAll('[data-q-opt]').forEach((c) => c.addEventListener('change', () => {
+      const k = c.dataset.qOpt;
+      store[k] = c.checked; persist(); syncViews();
+      if (k === 'full') phoneFull(c.checked && reading());
+      else if (k === 'pin') { setBars(true); if (track) { fit(); goPage(cur); } }
+      else if (k === 'awake') syncLamp();
+      else if (k === 'beep' && c.checked) beep();
+      else if (k === 'buzz' && c.checked && navigator.vibrate) navigator.vibrate(70);
+    }));
+    document.querySelectorAll('[data-bar]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.bar, n = store.bar.indexOf(k);
+      if (n >= 0) store.bar.splice(n, 1);
+      else if (store.bar.length < 4) store.bar.push(k);
+      else { showToast(L('الشريط يتسع لأربعة أزرار. ألغِ زراً أولاً.', 'The bar holds four buttons. Turn one off first.')); return; }
+      persist(); syncViews(); if (!R && reading()) syncDock();
+    }));
     [['viewFontDec', 'cardFontDecBtn'], ['viewFontInc', 'cardFontIncBtn']].forEach(([a, b]) => $(a).addEventListener('click', () => { $(b).click(); syncViews(); }));
-    $('qViewBtn').addEventListener('click', () => { if (R) return; syncViews(); $('viewOverlay').classList.add('open'); });
+    function openOptions() { if (R || !Q) return; syncViews(); $('viewOverlay').classList.add('open'); }
+    $('qViewBtn').addEventListener('click', openOptions);
+    $('reciteMore').addEventListener('click', () => { $('reciteOverlay').classList.remove('open'); openOptions(); requestAnimationFrame(() => $('optRecite').scrollIntoView({ block: 'start' })); });
+
+    /* a short falling tone: heard over a recitation, over before the next word */
+    function beep(ctx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const own = !ctx || ctx.state === 'closed', a = own ? new Ctx() : ctx, t = a.currentTime + 0.01, o = a.createOscillator(), g = a.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(620, t + 0.11);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.015); g.gain.setValueAtTime(0.5, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.3);
+      if (own) o.onended = () => a.close().catch(() => {});
+    }
+    /* once for each slip, never twice for the same one */
+    function alarm() {
+      if (!R || R.closing) return;
+      const now = Date.now();
+      if (R.alarmAt && now - R.alarmAt < 900) return;
+      R.alarmAt = now; R.alarms = (R.alarms || 0) + 1;
+      if (store.beep) beep(R.ctx);
+      if (store.buzz && navigator.vibrate) navigator.vibrate([90, 60, 90]);
+    }
 
     /* ---- bookmarks ---- */
     function toggleMark(s, a) {
@@ -6709,7 +6850,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (!reading()) return;
       syncDock();
       if (!track) window.hisnRenderSurah(true);
-      paintHide(); fit(); goPage(cur);
+      paintHide(); setBars(true); fit(); goPage(cur);
       syncHistory();
     }
     function paintHide() {
@@ -6861,7 +7002,12 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     function openSurah(s, a = 1) {
       store.surah = s; store.ayah = a; persist();
       jumpTo = a;
-      if (reading()) { window.hisnRenderSurah(); syncDock(); } else openDeck('quran');
+      if (reading()) { window.hisnRenderSurah(); syncDock(); return; }
+      phoneFull(true);
+      openDeck('quran');
+      syncLamp();
+      setBars(true, 3500);
+      if (store.tips < 3) { store.tips += 1; persist(); setTimeout(() => { if (reading() && !document.querySelector('.overlay.open')) showToast(inPages() ? L('اضغط على الصفحة لإظهار الأزرار، ومطوّلاً على الآية لخياراتها', 'Tap the page for the buttons. Press and hold an ayah for its options') : L('اضغط مطوّلاً على أي آية لخياراتها', 'Press and hold any ayah for its options')); }, 900); }
     }
     function heading() {
       const s = store.surah, p = inPages() && cur ? cur : pageOf(s, store.ayah);
@@ -6883,7 +7029,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (!R) syncDock();
       card.classList.toggle('is-mushaf', inPages());
       if (inPages()) { renderPages(force); jumpTo = null; return; }
-      track = null; cur = 0;
+      track = null; cur = 0; clearTimeout(barsTimer); document.body.classList.remove('bars-off', 'head-off'); document.body.dataset.paper = '';
       heading();
       const key = `${s}|${prefs.lang}|${extrasPrefs.arNums}`;
       if (shown !== key || force) {
@@ -6930,6 +7076,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     let dockRun = [];
     function setDock(items) {
       dockRun = items.map((x) => x.run);
+      [1, 2, 3, 4].forEach((i) => $(`qb${i}`).classList.toggle('hidden', i > items.length));
       items.forEach((x, i) => {
         const b = $(`qb${i + 1}`);
         b.innerHTML = `${x.ico}<span></span>`; b.lastChild.textContent = x.text; b.disabled = Boolean(x.off);
@@ -6937,11 +7084,22 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       });
     }
     [1, 2, 3, 4].forEach((i) => $(`qb${i}`).addEventListener('click', () => { if (dockRun[i - 1]) dockRun[i - 1](); }));
+    const TOOLS = {
+      hide: () => ({ ico: ICO.hide, text: L('إخفاء', 'Hide'), run: () => setHide(true), off: !M }),
+      listen: () => ({ ico: ICO.play, text: L('استماع', 'Listen'), run: () => openListen() }),
+      tafsir: () => ({ ico: ICO.tafsir, text: L('التفسير', 'Tafsir'), run: () => openTafsir(inPages() ? cur : pageOf(store.surah, store.ayah), [store.surah, store.ayah]) }),
+      index: () => ({ ico: ICO.index, text: L('الفهرس', 'Index'), run: openPager }),
+      mark: () => ({ ico: ICO.mark, text: L('علامة', 'Bookmark'), run: () => $('qMarkBtn').click() }),
+      zoom: () => ({ ico: ICO.zoom, text: store.view === 'zoom' ? L('الصفحة', 'Full page') : L('تكبير', 'Larger'), run: () => { setView(store.view === 'zoom' ? 'frame' : 'zoom'); syncDock(); }, off: !M }),
+      night: () => { const dark = ['dark', 'black'].includes(card.dataset.paper); return { ico: ICO.night, text: dark ? L('ورق فاتح', 'Light') : L('ورق داكن', 'Dark'), run: () => { store.paper = dark ? 'white' : 'black'; persist(); syncPaper(); syncDock(); }, off: !inPages() }; },
+      options: () => ({ ico: ICO.options, text: L('الخيارات', 'Options'), run: openOptions })
+    };
     function syncDock() {
       dock.classList.remove('is-reciting');
       $('quranStrip').classList.toggle('hidden', !H);
+      dock.dataset.n = H ? 4 : store.bar.length;
       if (H) setDock([{ ico: ICO.word, text: L('كلمة', 'Word'), run: showWord }, { ico: ICO.ayah, text: L('آية', 'Ayah'), run: showAyah }, { ico: ICO.hide, text: L('أظهر الكل', 'Show all'), run: hideAgain }, { ico: ICO.close, text: L('إنهاء', 'Done'), run: () => setHide(false) }]);
-      else setDock([{ ico: ICO.hide, text: L('إخفاء', 'Hide'), run: () => setHide(true), off: !M }, { ico: ICO.play, text: L('استماع', 'Listen'), run: () => openListen() }, { ico: ICO.tafsir, text: L('التفسير', 'Tafsir'), run: () => openTafsir(inPages() ? cur : pageOf(store.surah, store.ayah), [store.surah, store.ayah]) }, { ico: ICO.index, text: L('الفهرس', 'Index'), run: openPager }]);
+else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       if (H) syncHideLabel();
       $('quranMicLabel').textContent = L('سمّع', 'Recite');
       $('quranMicIco').innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>';
@@ -6951,15 +7109,43 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
 
     /* ---- one ayah ---- */
     let picked = [1, 1];
+    let press = null, eatClick = 0;
+    const ayahAt = (t) => { const el = t.closest('.mw, .qa'); return el ? (el.classList.contains('mw') ? el.dataset.k.split(':').map(Number) : [store.surah, Number(el.dataset.a)]) : null; };
+    const dropPress = () => { if (!press) return; clearTimeout(press.timer); if (!press.done) card.querySelectorAll('.pressing').forEach((x) => x.classList.remove('pressing')); press = null; };
+    function longPress(at) {
+      eatClick = Date.now() + 700;
+      if (navigator.vibrate) navigator.vibrate(18);
+      openAyah(...at);
+    }
+    card.addEventListener('pointerdown', (e) => {
+      dropPress();
+      if (R || !Q || e.button > 0) return;
+      const at = ayahAt(e.target);
+      if (!at) return;
+      const p = press = { x: e.clientX, y: e.clientY, timer: 0 };
+      p.timer = setTimeout(() => {
+        (inPages() ? [...boxesOf(at.join(':'))] : [ayahEl(at[1])]).forEach((x) => x && x.classList.add('pressing'));
+        p.timer = setTimeout(() => { p.done = true; card.querySelectorAll('.pressing').forEach((x) => x.classList.remove('pressing')); longPress(at); }, 260);
+      }, 170);
+    });
+    card.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) dropPress(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => card.addEventListener(t, dropPress));
+    window.addEventListener('scroll', dropPress, { passive: true });
+    /* the phone's own menu for a long press would cover ours; a right click does the same as holding */
+    card.addEventListener('contextmenu', (e) => { e.preventDefault(); if (R || !Q || Date.now() < eatClick || (e.pointerType && e.pointerType !== 'mouse')) return; const at = ayahAt(e.target); if (at) { dropPress(); longPress(at); } });
+    document.addEventListener('pointerdown', () => { eatClick = 0; }, true); /* a new touch is a new intention */
+    document.addEventListener('click', (e) => { if (Date.now() < eatClick) { eatClick = 0; e.stopPropagation(); e.preventDefault(); } }, true);
     card.addEventListener('click', (e) => {
-      const box = e.target.closest('.mw'), el = box || e.target.closest('.qa');
-      if (!el || R || (window.getSelection && String(window.getSelection()))) return;
-      if (H && box) {
+      if (!Q || !inPages() || e.target.closest('button, a')) return;
+      if (R) return;
+      const box = e.target.closest('.mw');
+      if (H) {
+        if (!box) return;
         const l = [...boxesOf(box.dataset.k)], hid = l.filter((x) => x.classList.contains('hid'));
         if (hid.length) unhide(hid); else { l.forEach((x) => H.shown.delete(`${x.dataset.k}:${x.dataset.w}`)); paintHide(); }
         return;
       }
-      openAyah(...(box ? box.dataset.k.split(':').map(Number) : [store.surah, Number(el.dataset.a)]));
+      if (!store.pin) setBars(!barsOn);
     });
     function openAyah(s, a) {
       picked = [s, a];
@@ -7001,7 +7187,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const SHEETS = ['reciteOverlay', 'ayahOverlay', 'reportOverlay', 'pagerOverlay', 'listenOverlay', 'viewOverlay', 'tafsirOverlay'];
     SHEETS.forEach((id) => {
       const ov = $(id);
-      ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close-sheet]')) ov.classList.remove('open'); });
+      ov.addEventListener('click', (e) => { if ((e.target === ov && Date.now() > eatClick) || e.target.closest('[data-close-sheet]')) ov.classList.remove('open'); });
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') SHEETS.forEach((id) => $(id).classList.remove('open')); });
 
@@ -7011,7 +7197,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const base = () => new URL(BASE, location.href).href;
     function getWorker() {
       if (worker) return worker;
-      worker = new Worker(`${BASE}checker-v3.js`, { type: 'module' });
+      worker = new Worker(`${BASE}checker-v4.js`, { type: 'module' });
       worker.onmessage = (ev) => onWorker(ev.data);
       worker.onerror = () => { worker = null; engineReady = false; onWorker({ type: 'error', stage: 'load' }); };
       return worker;
@@ -7082,7 +7268,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (!(store.engine || engineReady)) {
         engineBusy = true; syncSetup(); setProgress(0);
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-        cachedGet(`${BASE}checker-v3.js`).then(() => getWorker().postMessage({ type: 'load', base: base() })).catch(() => onWorker({ type: 'error', stage: 'load' }));
+        cachedGet(`${BASE}checker-v4.js`).then(() => getWorker().postMessage({ type: 'load', base: base() })).catch(() => onWorker({ type: 'error', stage: 'load' }));
         return;
       }
       begin(+fromEl.value, +toEl.value);
@@ -7119,10 +7305,52 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       $('quranMicBtn').style.setProperty('--lvl', 0);
     }
 
+    /* Keeps the reciter's place. A correct recitation moves one word at a time; the engine only leaps when it heard words from
+       somewhere else, so a leap never moves the page. The place is held at the last right word until the recitation returns to it.
+       say(kind, info): 'step' (words up to i are right), 'near' (i was said again), 'hold' (left the place), 'back' (returned), 'doubt' (something is off) */
+    function createGuide(count, say, strict = true) {
+      const MEMORY = new Set(['wrong_word', 'omitted_word', 'added_word', 'skipped_passage']);
+      const g = { cur: -1, held: null, far: [], open: new Map(), doubted: new Set() };
+      const release = () => { if (g.held) { g.held = null; say('back'); } g.far = []; };
+      const step = (i) => { release(); g.cur = i; say('step', { i }); };
+      const hold = (ref, i) => { if (g.cur < 0 || g.cur >= count - 2) return; if (g.held) { g.held.ref = ref; return; } g.held = { ref, i }; say('hold', { ref }); };
+      const issue = (due) => [...g.open.values()].some((x) => x.i >= g.cur - 1 && (!due || x.due));
+      /* i: the word's number in the passage, or undefined when it is outside it; ref: where it is in the Quran;
+         from: where the unbroken run of words ending at i started, so a run that began here is a true continuation even if its first words came late */
+      g.position = (i, ref, from) => {
+        if (i !== undefined && i <= g.cur) { g.far = []; say('near', { i }); return; }
+        if (i !== undefined && (g.cur < 0 ? i <= 6 : i <= g.cur + 2)) { step(i); return; }
+        if (i !== undefined && from !== undefined && from <= g.cur + 2 && i <= g.cur + 12 && (g.held || !issue(false))) { step(i); return; }
+        if (!strict) { if (i !== undefined) step(i); else if (g.cur >= 0) { g.far.push(ref); if (g.far.length === 3) hold(ref); } return; }
+        const last = g.far[g.far.length - 1];
+        g.far.push({ i, ref });
+        if (g.held) {
+          g.held.ref = ref; g.held.i = i; g.held.run = last && i !== undefined && i === last.i + 1 ? (g.held.run || 1) + 1 : 1;
+          /* the engine took its suspicion back and the words keep coming in order: it was unclear sound, not a jump */
+          if (!g.held.sure && !issue(false) && g.held.run >= 4) step(i);
+          return;
+        }
+        /* the engine also noticed a missing or different word: the reciter really left the place */
+        if (issue(false) || i === undefined) { if (i !== undefined || g.far.length > 1) hold(ref, i); return; }
+        /* nothing missing was noticed: the sound was unclear for a moment, so follow once a few words in a row agree */
+        if (last && i === last.i + 1 && g.far.length >= 3) step(i);
+      };
+      g.checker = (e, i) => {
+        if (!MEMORY.has(e.errorClass)) return;
+        if (e.state === 'suspected') {
+          g.open.set(e.id, { i: i === undefined ? -9 : i, due: Boolean(e.due), cls: e.errorClass, since: e.timeMs });
+          if (strict && e.errorClass === 'skipped_passage' && e.due && !g.held && i !== undefined && i >= g.cur) hold(g.far.length ? g.far[g.far.length - 1].ref : null, g.far.length ? g.far[g.far.length - 1].i : undefined);
+          else if (!strict || !g.held) { if (g.far.length && issue(false)) hold(g.far[g.far.length - 1].ref, g.far[g.far.length - 1].i); }
+        } else { g.open.delete(e.id); if (e.state === 'confirmed' && g.held && e.errorClass === 'skipped_passage') g.held.sure = true; }
+      };
+      g.follow = () => { const i = g.held && g.held.i; if (i === undefined || i === null) return false; step(i); return true; };
+      return g;
+    }
+
     /* ---- reciting ---- */
     window.hisnReciting = () => Boolean(R);
     window.hisnStopReciting = () => { if (R && R.max >= 0) finish(); else abort(); };
-    function setStatus(t, bad = false) { statusEl.textContent = t; statusEl.classList.toggle('hidden', !t); statusEl.classList.toggle('bad', bad); }
+    function setStatus(t, bad = false, sub = '') { statusEl.textContent = t; if (sub) { const m = document.createElement('small'); m.textContent = sub; statusEl.appendChild(m); } statusEl.classList.toggle('can-tap', Boolean(sub)); statusEl.classList.toggle('hidden', !t); statusEl.classList.toggle('bad', bad); }
     function begin(from, to) {
       if (R) return;
       stopAll();
@@ -7136,6 +7364,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       const s = store.surah;
       R = { run: ++run, s, from, to, ctx, words: [], at: new Map(), cur: -1, max: -1, errs: new Map(), unsure: new Set(), hints: 0, sent: 0, acked: 0, heard: false };
       const pages = inPages();
+      setBars(true);
       if (pages) {
         R.boxes = new Map();
         for (let a = from; a <= to; a += 1) Q.s[s - 1][3][a - 1].split(' ').forEach((w, i) => {
@@ -7162,6 +7391,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         el.append(n);
       }
       card.classList.add('is-reciting'); dock.classList.add('is-reciting');
+      R.guide = createGuide(R.words.length, onGuide, store.strict);
       card.classList.toggle('hide-words', store.hide);
       reciteDock(); countMistakes();
       $('quranMicLabel').textContent = L('إنهاء', 'Finish');
@@ -7201,41 +7431,66 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (R.boxes && R.words[i].p !== cur) goPage(R.words[i].p, true);
       bringIn(R.words[i].el);
     }
+    const placeName = (ref) => (ref ? `${ref.surah === R.s ? '' : `${surahName(ref.surah)}${L('، ', ', ')}`}${L('الآية', 'ayah')} ${num(ref.ayah)}` : L('موضع آخر', 'another place'));
+    function point(i) {
+      if (R.mark !== undefined && R.words[R.mark]) R.words[R.mark].el.classList.remove('cur');
+      R.mark = i; R.words[i].el.classList.add('cur');
+    }
+    function onGuide(kind, d = {}) {
+      if (kind === 'near') { if (!R.closing) point(d.i); return; }
+      if (kind === 'step') {
+        const { i } = d, was = R.cur, far = i - was > 12, w = R.words[i];
+        if (far) reveal(i); else for (let k = was + 1; k <= i; k += 1) reveal(k);
+        point(i);
+        if (R.boxes && w.p !== cur && (was < 0 || far || R.words[was].p !== w.p)) goPage(w.p, true);
+        if (!R.closing && (was < 0 || R.words[was].a !== w.a || far)) {
+          if (R.boxes) bringIn(w.el);
+          else { const b = w.el.getBoundingClientRect(); if (b.top < 120 || b.bottom > window.innerHeight - 210) w.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        }
+        R.cur = i; R.max = Math.max(R.max, i);
+        if (!R.badUntil || Date.now() > R.badUntil) setStatus('');
+        R.heard = true;
+        if (i === R.words.length - 1 && !R.closing) R.endTimer = setTimeout(() => { if (R && R.cur === R.words.length - 1) finish(); }, 3500);
+        return;
+      }
+      if (kind === 'back') {
+        clearTimeout(R.holdTimer); card.classList.remove('is-held'); R.badUntil = 0; setStatus('');
+        return;
+      }
+      /* hold: a moment's grace, because the engine sometimes finds its own way back */
+      clearTimeout(R.holdTimer);
+      const r = R;
+      const tell = () => {
+        if (r !== R || !R.guide.held) return;
+        const h = R.guide.held, to = placeName(h.ref);
+        if (!h.told) { h.told = { i: R.cur, j: R.cur, state: 'confirmed', cls: 'moved', to }; R.errs.set(`away-${R.errs.size}-${R.sent}`, h.told); countMistakes(); card.classList.add('is-held'); point(R.cur); alarm(); if (R.boxes && R.words[R.cur].p !== cur) goPage(R.words[R.cur].p, true); bringIn(R.words[R.cur].el); }
+        if (h.ref) h.told.to = to;
+        setStatus(h.ref ? L(`خطأ: هذه من ${to}. ارجع إلى ما بعد «${R.words[R.cur].t}»`, `Mistake: that is ${to}. Go back to what follows “${R.words[R.cur].t}”`) : L(`خطأ: ارجع إلى ما بعد «${R.words[R.cur].t}»`, `Mistake: go back to what follows “${R.words[R.cur].t}”`), true, h.i !== undefined && h.i > R.cur ? L('إن كنت تريد المتابعة من هناك فاضغط هنا', 'To carry on from there instead, tap here') : '');
+        R.holdTimer = setTimeout(tell, 1200);
+      };
+      R.holdTimer = setTimeout(tell, R.closing ? 0 : 450);
+    }
+    statusEl.addEventListener('click', () => { if (R && !R.closing && statusEl.classList.contains('can-tap')) R.guide.follow(); });
+    /* The engine has settled on the other place. Start it afresh at the ayah being held, so it hears the return at once */
+    function rewind() {
+      const h = R.guide.held;
+      if (!h || h.rewound || R.closing) return;
+      h.rewound = true; h.sure = true;
+      R.guide.open.clear(); R.guide.far = []; R.floor = R.cur; R.take = (R.take || 0) + 1;
+      R.errs.forEach((x, k) => { if (x.state !== 'confirmed') { paint(x, false); R.errs.delete(k); } });
+      worker.postMessage({ type: 'rewind', run: R.run, take: R.take, passage: { surah: R.s, fromAyah: R.words[Math.min(R.cur + 1, R.words.length - 1)].a, toAyah: R.to }, pronunciation: store.pron });
+    }
     function onPosition(e) {
       if (R.closing && e.state !== 'locked') return;
       if (e.state !== 'locked' || !e.observed[0]) {
-        if (e.state === 'lost' && R.heard) setStatus(L('لم أتعرّف على الموضع، أعد من أول الآية', 'I lost the place. Go back to the start of the ayah'));
+        if (e.state === 'lost' && R.heard && !R.guide.held) setStatus(L('لم أتعرّف على الموضع، أعد من أول الآية', 'I lost the place. Go back to the start of the ayah'));
         return;
       }
-      const w = e.observed[0].word;
-      const i = w.surah === R.s ? R.at.get(`${w.ayah}:${w.word}`) : undefined;
+      const { word: w, span } = e.observed[0], find = (x) => (x.surah === R.s ? R.at.get(`${x.ayah}:${x.word}`) : undefined), i = find(w);
       clearTimeout(R.endTimer);
-      if (i === undefined) {
-        const last = R.words.length - 1;
-        if (R.cur >= last - 1 && ((w.surah === R.s && w.ayah > R.to) || w.surah === R.s + 1)) { if (!R.closing) finish(); return; }
-        /* three words in a row from elsewhere: the reciter moved to another place */
-        const k = `${w.surah}:${w.ayah}:${w.word}`;
-        if (k !== R.awayKey) { R.awayKey = k; R.away = (R.away || 0) + 1; }
-        if (R.heard && R.away === 3) { R.errs.set(`away-${R.sent}`, { i: R.cur, j: R.cur, state: 'confirmed', cls: 'moved', to: `${surahName(w.surah)}، ${L('الآية', 'ayah')} ${num(w.ayah)}` }); R.errs.forEach((x) => paint(x, true)); countMistakes(); if (navigator.vibrate) navigator.vibrate(70); }
-        if (R.heard) setStatus(L(`هذا الموضع من ${surahName(w.surah)}، الآية ${num(w.ayah)}`, `That is ${surahName(w.surah)}, ayah ${num(w.ayah)}`), true);
-        return;
-      }
-      R.away = 0; R.awayKey = '';
-      const jumped = i - R.cur > 8;
-      if (jumped) reveal(i); else for (let k = R.cur + 1; k <= i; k += 1) reveal(k);
-      if (R.words[R.cur]) R.words[R.cur].el.classList.remove('cur');
-      const el = R.words[i].el;
-      el.classList.add('cur');
-      if (R.boxes && R.words[i].p !== cur && (R.cur < 0 || jumped || R.words[R.cur].p !== R.words[i].p)) goPage(R.words[i].p, true);
-      if (!R.closing && (R.cur < 0 || R.words[R.cur].a !== R.words[i].a || jumped)) {
-        const b = el.getBoundingClientRect();
-        if (R.boxes) bringIn(el);
-        else if (b.top < 120 || b.bottom > window.innerHeight - 210) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }
-      R.cur = i; R.max = Math.max(R.max, i);
-      if (!R.heard || !R.badUntil || Date.now() > R.badUntil) setStatus('');
-      R.heard = true;
-      if (i === R.words.length - 1 && !R.closing) R.endTimer = setTimeout(() => { if (R && R.cur === R.words.length - 1) finish(); }, 3500);
+      if (i === undefined && R.cur >= R.words.length - 2 && ((w.surah === R.s && w.ayah > R.to) || w.surah === R.s + 1)) { if (!R.closing) finish(); return; }
+      R.guide.position(i, w, find(span.start));
+      if (i === R.words.length - 1 && R && R.cur === i && !R.closing) { clearTimeout(R.endTimer); R.endTimer = setTimeout(() => { if (R && R.cur === R.words.length - 1) finish(); }, 3500); }
     }
     const NOTE_LABEL = {
       short_vowel: () => L('راجع الحركة', 'Check the vowel'), long_vowel: () => L('راجع حرف المد', 'Check the long vowel'), vowel_length: () => L('راجع طول المد', 'Check the vowel length'),
@@ -7245,13 +7500,23 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const MEM = { wrong_word: () => L('كلمة مختلفة', 'Different word'), omitted_word: () => L('كلمة ناقصة', 'Missed word'), added_word: () => L('زيادة عند هذا الموضع', 'Extra words here'), skipped_passage: () => L('موضع لم يُقرأ', 'Skipped part') };
     const labelOf = (c, x) => c === 'moved' ? L(`انتقلت بعدها إلى ${x.to}`, `Then you moved to ${x.to}`) : (MEM[c] || NOTE_LABEL[c] || (() => L('راجع نطق الحرف', 'Check the letter')))();
     function paint(x, on) {
+      if (x.cls === 'moved') return; /* the word before the slip was right */
       for (let k = x.i; k <= x.j; k += 1) {
         const el = R.words[k].el;
         el.classList.remove('err', 'owed', 'note');
         if (on) el.classList.add(x.state !== 'confirmed' ? 'owed' : (x.note ? 'note' : 'err'));
       }
     }
-    function onChecker(e) {
+    function onChecker(raw) {
+      const at = raw.location.surah === R.s ? R.at.get(`${raw.location.ayah}:${raw.location.word}`) : undefined, e = { ...raw, id: `${R.take || 0}-${raw.id}` };
+      R.guide.checker(raw, at);
+      if (raw.errorClass === 'skipped_passage' && store.strict) {
+        /* the place is being held, so nothing was skipped yet: the hold itself is the mistake */
+        if (R.guide.held && (raw.due || raw.state === 'confirmed')) rewind();
+        return;
+      }
+      if (at !== undefined && R.floor !== undefined && at <= R.floor) return;
+      if (R.guide.held && !R.errs.has(e.id)) return;
       const old = R.errs.get(e.id);
       if (old) { paint(old, false); R.errs.delete(e.id); }
       if (e.state === 'uncertain' && MEM[e.errorClass]) R.unsure.add(e.id);
@@ -7266,7 +7531,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         if (e.state === 'confirmed' && !x.note && !R.closing) {
           setStatus(`${labelOf(x.cls)}: ${R.words[i].t}${j > i ? ' …' : ''}`, true);
           R.badUntil = Date.now() + 3500;
-          if (navigator.vibrate) navigator.vibrate(70);
+          alarm();
         }
       }
       R.errs.forEach((x) => paint(x, true)); /* marks that share a word stay visible */
@@ -7279,10 +7544,10 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       worker.postMessage({ type: 'stop', run: R.run });
     }
     function leave() {
-      card.classList.remove('is-reciting', 'hide-words'); setStatus('');
+      clearTimeout(R.holdTimer); card.classList.remove('is-reciting', 'hide-words', 'is-held'); setStatus('');
       if (R.boxes && R.max >= 0) store.ayah = R.words[R.max].a;
       R = null;
-      if (reading()) window.hisnRenderSurah(true); else shown = '';
+      if (reading()) { window.hisnRenderSurah(true); if (inPages()) setBars(true, 5000); } else shown = '';
       syncHistory();
     }
     function abort() { if (!R) return; clearTimeout(R.endTimer); closeMic(R); if (worker) worker.postMessage({ type: 'cancel' }); leave(); }
@@ -7328,7 +7593,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden && R && !R.closing) window.hisnStopReciting(); });
     const _refresh = window.hisnExtrasRefresh;
-    window.hisnExtrasRefresh = function () { if (!reading()) { if (R) abort(); if (H) { H = null; $('quranStrip').classList.add('hidden'); } document.body.classList.remove('page-view'); } _refresh(); };
+    window.hisnExtrasRefresh = function () { if (!reading()) { if (R) abort(); if (H) { H = null; $('quranStrip').classList.add('hidden'); } clearTimeout(barsTimer); document.body.classList.remove('page-view', 'bars-off', 'head-off'); document.body.dataset.paper = ''; phoneFull(false); syncLamp(); } else if (Q && inPages()) syncPaper(); _refresh(); };
     if (homePane === 'quran' || reading()) setTimeout(render, 0);
   })();
 
