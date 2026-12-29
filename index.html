@@ -2543,6 +2543,7 @@
       </div>
       <div class="q-chips"><button type="button" data-reach="page" data-en="This page">هذه الصفحة</button><button type="button" data-reach="one" data-en="One ayah">آية واحدة</button><button type="button" data-reach="surah" data-en="Whole surah">السورة كاملة</button></div>
       <label class="pref-row"><div><div class="pref-title" data-en="Hide the text">إخفاء النص</div><div class="pref-sub" data-en="Recite from memory. Each word appears once you say it.">للتسميع من الحفظ، وتظهر كل كلمة بعد قراءتها</div></div><input type="checkbox" id="reciteHide"></label>
+      <div class="q-field"><span class="setting-label" data-en="How closely to check">دقة التنبيه</span><div class="q-chips two" data-sens-box><button type="button" data-sens="normal"><span data-en="Normal">عادي</span></button><button type="button" data-sens="fine"><span data-en="Precise">دقيق</span></button></div><p class="recite-note" data-en="Normal: wrong, missing, extra or swapped words. Precise: single letters and vowels too, and it may sometimes warn about a correct word.">عادي: الكلمة المختلفة أو الناقصة أو الزائدة أو المقدَّمة. دقيق: الحرف والحركة أيضاً، وقد ينبّه أحياناً على صواب.</p></div>
       <label class="pref-row"><div><div class="pref-title" data-en="Check pronunciation (experimental)">تدقيق النطق (تجريبي)</div><div class="pref-sub" data-en="Notes on vowels, shadda, madd and ghunna. Less accurate, so treat it as a hint.">ملاحظات على الحركات والشدة والمد والغنة، ودقتها أقل فاعتبرها إشارة للمراجعة</div></div><input type="checkbox" id="recitePron"></label>
       <div class="recite-dl hidden" id="reciteDl">
         <p id="reciteDlText"></p>
@@ -6535,7 +6536,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const Q_KEY = 'hisn_quran_v1';
     const $ = (id) => document.getElementById(id);
     const card = $('quranCard'), dock = $('quranDock'), pane = $('quranPane'), statusEl = $('quranStatus');
-    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'wide', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, bar: ['hide', 'tafsir', 'mark', 'night'], tips: 0, back: 0, ui: 0 };
+    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'wide', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, sens: 'normal', bar: ['hide', 'tafsir', 'mark', 'night'], tips: 0, back: 0, ui: 0 };
     try { Object.assign(store, JSON.parse(localStorage.getItem(Q_KEY) || '{}')); } catch {}
     if (store.mark) { store.marks = [{ s: store.mark.s, a: store.mark.a }]; delete store.mark; } /* saved by the earlier version */
     if (store.ui < 2) { /* first time with the full-screen page: the index and listening now have places of their own */
@@ -7626,7 +7627,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     const base = () => new URL(BASE, location.href).href;
     function getWorker() {
       if (worker) return worker;
-      worker = new Worker(`${BASE}checker-v4.js`, { type: 'module' });
+      worker = new Worker(`${BASE}checker-v5.js`, { type: 'module' });
       worker.onmessage = (ev) => onWorker(ev.data);
       worker.onerror = () => { worker = null; engineReady = false; onWorker({ type: 'error', stage: 'load' }); };
       return worker;
@@ -7645,6 +7646,8 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
         } else { showToast(L('توقّف التدقيق بسبب خطأ. أعد المحاولة.', 'The check stopped because of an error. Please try again.')); abort(); }
       } else if (R && m.run === R.run) {
         if (m.type === 'started') { if (!R.heard) setStatus(L('أستمع… ابدأ القراءة', 'Listening… start reciting')); }
+        else if (m.type === 'forms') startFollow(m);
+        else if (m.type === 'heard') onHeard(m);
         else if (m.type === 'event') { if (m.e.type === 'position') onPosition(m.e); else if (m.e.type === 'checker') onChecker(m.e); }
         else if (m.type === 'pushed') { R.acked = m.seq; if (R.sent - R.acked > 6 && !R.slow) { R.slow = true; setStatus(L('هاتفك يحتاج وقتاً أطول، أكمل وسيلحق بك التدقيق', 'Your phone needs more time. Keep going, the check will catch up')); } }
         else if (m.type === 'ended') report();
@@ -7681,6 +7684,9 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
     }));
     fromEl.addEventListener('change', () => { if (+toEl.value < +fromEl.value) toEl.value = defaultEnd(store.surah, +fromEl.value); });
     toEl.addEventListener('change', () => { if (+toEl.value < +fromEl.value) fromEl.value = toEl.value; });
+    const syncSens = () => document.querySelectorAll('[data-sens]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sens === store.sens)));
+    document.querySelectorAll('[data-sens]').forEach((b) => b.addEventListener('click', () => { store.sens = b.dataset.sens; persist(); syncSens(); }));
+    syncSens();
     $('reciteHide').addEventListener('change', (e) => { store.hide = e.target.checked; persist(); });
     $('recitePron').addEventListener('change', (e) => { store.pron = e.target.checked; persist(); });
     function syncSetup(err = '') {
@@ -7697,7 +7703,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       if (!(store.engine || engineReady)) {
         engineBusy = true; syncSetup(); setProgress(0);
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-        cachedGet(`${BASE}checker-v4.js`).then(() => getWorker().postMessage({ type: 'load', base: base() })).catch(() => onWorker({ type: 'error', stage: 'load' }));
+        cachedGet(`${BASE}checker-v5.js`).then(() => getWorker().postMessage({ type: 'load', base: base() })).catch(() => onWorker({ type: 'error', stage: 'load' }));
         return;
       }
       begin(+fromEl.value, +toEl.value);
@@ -7734,46 +7740,141 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       $('quranMicBtn').style.setProperty('--lvl', 0);
     }
 
-    /* Keeps the reciter's place. A correct recitation moves one word at a time; the engine only leaps when it heard words from
-       somewhere else, so a leap never moves the page. The place is held at the last right word until the recitation returns to it.
-       say(kind, info): 'step' (words up to i are right), 'near' (i was said again), 'hold' (left the place), 'back' (returned), 'doubt' (something is off) */
-    function createGuide(count, say, strict = true) {
-      const MEMORY = new Set(['wrong_word', 'omitted_word', 'added_word', 'skipped_passage']);
-      const g = { cur: -1, held: null, far: [], open: new Map(), doubted: new Set() };
-      const release = () => { if (g.held) { g.held = null; say('back'); } g.far = []; };
-      const step = (i) => { release(); g.cur = i; say('step', { i }); };
-      const hold = (ref, i) => { if (g.cur < 0 || g.cur >= count - 2) return; if (g.held) { g.held.ref = ref; return; } g.held = { ref, i }; say('hold', { ref }); };
-      const issue = (due) => [...g.open.values()].some((x) => x.i >= g.cur - 1 && (!due || x.due));
-      /* i: the word's number in the passage, or undefined when it is outside it; ref: where it is in the Quran;
-         from: where the unbroken run of words ending at i started, so a run that began here is a true continuation even if its first words came late */
-      g.position = (i, ref, from) => {
-        if (i !== undefined && i <= g.cur) { g.far = []; say('near', { i }); return; }
-        if (i !== undefined && (g.cur < 0 ? i <= 6 : i <= g.cur + 2)) { step(i); return; }
-        if (i !== undefined && from !== undefined && from <= g.cur + 2 && i <= g.cur + 12 && (g.held || !issue(false))) { step(i); return; }
-        if (!strict) { if (i !== undefined) step(i); else if (g.cur >= 0) { g.far.push(ref); if (g.far.length === 3) hold(ref); } return; }
-        const last = g.far[g.far.length - 1];
-        g.far.push({ i, ref });
-        if (g.held) {
-          g.held.ref = ref; g.held.i = i; g.held.run = last && i !== undefined && i === last.i + 1 ? (g.held.run || 1) + 1 : 1;
-          /* the engine took its suspicion back and the words keep coming in order: it was unclear sound, not a jump */
-          if (!g.held.sure && !issue(false) && g.held.run >= 4) step(i);
-          return;
+    /* Compares the sounds the engine hears with the sounds of the passage, word by word, and keeps the reciter's place.
+       Every way of reading the sounds so far is a path: right words, a missing or different word, going back to repeat (allowed),
+       or words from somewhere else ("away"). The cheapest path wins, so one unclear sound never moves the place.
+       words: [[form, form, ...], ...] each form a string of sounds (joined, stopping and starting forms).
+       The first `pre` words are the opening (isti'adhah, basmala): each may be left out, starts says where one may begin.
+       say(kind, info): 'step' {i} right up to i · 'near' {i} repeated · 'wrong' {i, kind} · 'hold' left the place · 'back' returned */
+    function createFollower(words, say, { pre = 0, starts = [0], tune = {} } = {}) {
+      const T = { ins: 0.9, del: 0.95, skip: 2.4, back: 2.1, again: 0.9, away: 2.6, awayTok: 0.62, ret: 0.9, bad: 0.4, stop: 0.32, awayMin: 7, pauseMin: 2, deaf: 1.2, drift: 9, driftCost: 0.42, letters: 2, vowels: 9, ...tune };
+      const FOLD = { 'ɫ': 'ل', 'ʀ': 'ر', 'ŋ': 'ن', 'ɱ': 'م', Q: 'ق', T: 'ط', B: 'ب', J: 'ج', D: 'د' }, fold = (c) => FOLD[c] || c;
+      const NEAR = {}; ['aā', 'iī', 'uū'].forEach((p) => { NEAR[p] = 0.25; });
+      ['صس', 'سث', 'تط', 'دض', 'ذز', 'ظذ', 'ظض', 'قك', 'هح', 'ءع', 'زس', 'دت', 'من', 'غخ', 'حخ', 'فث', 'ظز', 'طد', 'بم', 'لن', 'لر'].forEach((p) => { NEAR[p] = 0.6; });
+      ['ai', 'au', 'iu', 'āa', 'āi', 'īa', 'ūu', 'āu', 'īu', 'ūi', 'ūī', 'āī', 'āū', 'aī', 'aū'].forEach((p) => { if (!NEAR[p]) NEAR[p] = 0.7; });
+      const VOWEL = new Set('aiuāīū'), cost = (a, b) => { a = fold(a); b = fold(b); return a === b ? 0 : NEAR[a + b] ?? NEAR[b + a] ?? 1; };
+      const delOf = (c) => (VOWEL.has(c) ? 0.6 : 'ءهن'.includes(fold(c)) ? 0.75 : T.del);
+      const N = words.length, f = { cur: pre - 1, held: null, max: -1, lastAt: 0, tokens: 0 };
+      /* path: {c cost, w word, k form, j sounds of it already passed, e edits inside it, m matched inside it, n heard inside it, h history, a away count} */
+      let paths = [], told = new Map(), floor = 0;
+      let base = 0, before = null, mark = { n: 0, c: 0 }; /* where the last new word was reached, and what the path had cost by then */
+      const deaf = []; /* moments when there was a voice but the engine heard no sounds in it: nothing there can be judged */
+      const lo = () => Math.max(f.cur >= pre ? pre : 0, f.cur - 70);
+      const keyOf = (p) => (p.a ? -1 - p.w * 2 - (p.a > 3 ? 1 : 0) : (p.w * 24 + p.k + 2) * 64 + p.j);
+      const put = (map, p) => { const key = keyOf(p), o = map.get(key); if (!o || p.c < o.c) map.set(key, p); };
+      const node = (h, x) => ({ ...x, prev: h, len: (h ? h.len : 0) + 1 });
+      /* moves that need no sound: finishing a word, missing sounds, missing words, going back, leaving */
+      function spread(map) {
+        const list = [...map.values()].sort((x, y) => x.c - y.c), done = new Map();
+        const best = list.length ? list[0].c : 0, limit = best + 5.5;
+        for (let q = 0; q < list.length; q += 1) {
+          const p = list[q], add = (n) => { if (n.c > limit) return; const key = keyOf(n), was = done.get(key); if (was !== undefined && was <= n.c) return; done.set(key, n.c); put(map, n); list.push(n); };
+          if (p.a) continue;
+          if (p.k < 0) { /* between words */
+            if (p.w < N) words[p.w].forEach((_, k) => add({ ...p, k, j: 0, e: 0, m: 0, n: 0, x: 0, v: 0, s: 0, z: 0 }));
+            if (p.w < N && p.w >= pre && p.c - best < 3) { const L = Math.min(5, words[p.w][0].length); add({ ...p, c: p.c + T.skip * (0.55 + L * 0.09), w: p.w + 1, h: node(p.h, { w: p.w, skip: true, at: f.tokens }) }); }
+            continue;
+          }
+          const form = words[p.w][p.k];
+          if (p.j < form.length) { const g = 'وي'.includes(form[p.j]) && form[p.j - 1] === 'a' ? 0.45 : 1, d = delOf(form[p.j]) * g; add({ ...p, c: p.c + d, j: p.j + 1, e: p.e + d, z: (p.z || 0) + (d > 0.9 ? 1 : 0) }); }
+          else add({ c: p.c, w: p.w + 1, k: -1, j: 0, e: 0, m: 0, n: 0, a: 0, h: node(p.h, { w: p.w, e: p.e, m: p.m, L: form.length, n: p.n, x: p.x, v: p.v, s: p.s, z: p.z, at: f.tokens }) });
         }
-        /* the engine also noticed a missing or different word: the reciter really left the place */
-        if (issue(false) || i === undefined) { if (i !== undefined || g.far.length > 1) hold(ref, i); return; }
-        /* nothing missing was noticed: the sound was unclear for a moment, so follow once a few words in a row agree */
-        if (last && i === last.i + 1 && g.far.length >= 3) step(i);
-      };
-      g.checker = (e, i) => {
-        if (!MEMORY.has(e.errorClass)) return;
-        if (e.state === 'suspected') {
-          g.open.set(e.id, { i: i === undefined ? -9 : i, due: Boolean(e.due), cls: e.errorClass, since: e.timeMs });
-          if (strict && e.errorClass === 'skipped_passage' && e.due && !g.held && i !== undefined && i >= g.cur) hold(g.far.length ? g.far[g.far.length - 1].ref : null, g.far.length ? g.far[g.far.length - 1].i : undefined);
-          else if (!strict || !g.held) { if (g.far.length && issue(false)) hold(g.far[g.far.length - 1].ref, g.far[g.far.length - 1].i); }
-        } else { g.open.delete(e.id); if (e.state === 'confirmed' && g.held && e.errorClass === 'skipped_passage') g.held.sure = true; }
-      };
-      g.follow = () => { const i = g.held && g.held.i; if (i === undefined || i === null) return false; step(i); return true; };
-      return g;
+        /* repeats: from the best path back to the start of any recent word */
+        const top = list.reduce((x, y) => (y.c < x.c && !y.a ? y : x), { c: 1e9 });
+        if (top.c < 1e9) {
+          const from = top.k < 0 ? top.w - 1 : top.w;
+          for (let w = lo(); w <= Math.min(from, N - 1); w += 1) words[w].forEach((_, k) => put(map, { c: top.c + (w === from && top.k >= 0 ? T.again : T.back), w, k, j: 0, e: 0, m: 0, n: 0, a: 0, h: node(top.h, { back: w, at: f.tokens }) }));
+          put(map, { c: top.c + T.away, w: top.k < 0 ? top.w : top.w, k: -1, j: 0, e: 0, m: 0, n: 0, a: 1, h: top.h, since: f.tokens });
+        }
+        return map;
+      }
+      function hear(tok) {
+        /* a click or a breath as the microphone opens can sound like a letter or two: start again after it */
+        if (f.cur < pre && tok.start !== undefined) { if (before !== null && tok.start - before > 0.8 && f.tokens - base <= 4 && paths[0].c / Math.max(1, f.tokens - base) >= 0.2) begin(); before = tok.start; }
+        const next = new Map(), s = Math.max(0.35, Math.min(1, (tok.conf ?? 1) * 1.15)), c = tok.p;
+        let away = null;
+        paths.forEach((p) => {
+          if (p.a) {
+            put(next, { ...p, c: p.c + T.awayTok * s, a: p.a + 1 });
+            /* the way back: the next word, or any recent word start */
+            if (!away || p.c < away.c) away = p;
+            return;
+          }
+          if (p.k < 0) { put(next, { ...p, c: p.c + T.ins * s }); return; }
+          const form = words[p.w][p.k];
+          if (p.j < form.length) { const q = cost(form[p.j], c), d = q * s, x = tok.conf >= 0.9 && q >= 0.6 ? (VOWEL.has(form[p.j]) && VOWEL.has(c) ? { v: (p.v || 0) + 1 } : VOWEL.has(form[p.j]) || VOWEL.has(c) || q < 1 ? { s: (p.s || 0) + 1 } : { x: (p.x || 0) + 1 }) : null; put(next, { ...p, ...x, c: p.c + d, j: p.j + 1, e: p.e + d, m: p.m + (d < 0.3 ? 1 : 0), n: p.n + 1 }); }
+          const same = p.j && fold(form[p.j - 1]) === fold(c) ? 0.25 : T.ins * s;
+          put(next, { ...p, c: p.c + same, e: p.e + same, n: p.n + 1 });
+        });
+        if (away) for (let w = lo(); w <= Math.min(N - 1, Math.max(f.cur + 1, pre)); w += 1) words[w].forEach((form, k) => { const d = cost(form[0], c) * s; put(next, { c: away.c + T.ret + d, w, k, j: 1, e: d, m: d < 0.3 ? 1 : 0, n: 1, a: 0, h: node(away.h, { ret: w, away: away.a, at: f.tokens }) }); });
+        /* the engine went deaf for a moment: the reciter may be some words further on */
+        if (tok.gap >= T.deaf) { const b = paths.find((x) => !x.a); if (b) for (let w = b.w + 1; w <= Math.min(N - 1, b.w + 7); w += 1) words[w].forEach((form, k) => { const d = cost(form[0], c) * s; let hh = b.h; for (let u = b.k >= 0 && b.j < 2 || b.k < 0 ? b.w : b.w + 1; u < w; u += 1) hh = node(hh, { w: u, skip: true, at: f.tokens }); put(next, { c: b.c + 0.8 + (w - b.w) * 0.12 + d, w, k, j: 1, e: d, m: d < 0.3 ? 1 : 0, n: 1, a: 0, h: hh }); }); }
+        let best = 1e9; next.forEach((p) => { if (p.c < best) best = p.c; });
+        next.forEach((p, k) => { if (p.c > best + 5.5) next.delete(k); });
+        f.tokens += 1; f.lastAt = tok.t;
+        if (tok.gap >= T.deaf) deaf.push(f.tokens);
+        const all = [...spread(next).values()].sort((a, b) => a.c - b.c);
+        paths = all.slice(0, 400);
+        judge();
+      }
+      const goodWord = (h) => h.e !== undefined && h.e / Math.max(2.5, h.L) < T.bad && h.m > 0;
+      const back = () => { if (f.held) { f.held = null; say('back'); } };
+      const hold = () => { if (!f.held && f.cur < N - 1) { f.held = { at: f.tokens }; say('hold', {}); } };
+      /* before the first word: nothing said so far fits the opening or the passage */
+      const lost = (p) => p.c / Math.max(1, f.tokens - base) >= 0.42;
+      function judge() {
+        let p = paths[0];
+        f.best = p;
+        if (f.cur < pre && f.tokens - base >= 18 && lost(p)) { hold(); return; }
+        /* many sounds without a new word, and they fit nothing well: not a repeat, something else is being said */
+        if (f.cur >= pre && !f.held && f.tokens - mark.n >= T.drift && (p.c - mark.c) / (f.tokens - mark.n) >= T.driftCost) { hold(); return; }
+        const seen = f.max; /* a verdict is only for words not passed before; repeating is free */
+        if (p.a) { const alt = paths.find((x) => !x.a); if (p.a >= (f.cur < pre ? T.awayMin * 2 : T.awayMin) && (!alt || alt.c - p.c > 0.8)) hold(); return; }
+        if (p.k >= 0 && p.j === words[p.w][p.k].length) p = { ...p, k: -1, w: p.w + 1, m: 0, h: node(p.h, { w: p.w, e: p.e, m: p.m, L: p.j, n: p.n, x: p.x, v: p.v, s: p.s, z: p.z, at: f.tokens }) };
+        /* words of the path, newest first, not looked at yet */
+        const list = []; let h = p.h;
+        while (h && h.len > floor && list.length < 60) { list.push(h); h = h.prev; }
+        list.reverse();
+        /* how much has been heard right after each word: a verdict waits for it */
+        let sure = p.k >= 0 ? p.m : 0; const after = new Array(list.length);
+        for (let q = list.length - 1; q >= 0; q -= 1) { after[q] = sure; if (list[q].e !== undefined && goodWord(list[q])) sure += list[q].m; }
+        for (let q = 0; q < list.length; q += 1) {
+          const x = list[q];
+          if (x.back !== undefined || x.ret !== undefined) continue;
+          if (x.w < pre) continue;
+          if (x.skip) { if (after[q] >= 4 && x.w > seen) mistake(x.w, 'omitted_word', x.at); continue; }
+          /* one clearly different letter, or vowel, in a word that is otherwise right */
+          const slip = goodWord(x) && x.w > seen && ((x.x || 0) >= T.letters || (x.v || 0) >= T.vowels || (x.x || x.z) && x.e / Math.max(2.5, x.L) >= 0.33);
+          if (slip && after[q] >= 3) mistake(x.w, (x.x || x.z) ? 'wrong_letter' : 'wrong_vowel', x.at);
+          if (slip && after[q] < 3) continue;
+          if (goodWord(x)) {
+            if (x.w > f.cur) { const need = x.w > f.cur + 1 ? 4 : 0; if (after[q] >= need && (x.m >= 2 || after[q] >= 2)) { back(); f.cur = x.w; f.max = Math.max(f.max, x.w); mark = { n: f.tokens, c: p.c }; say('step', { i: x.w }); } }
+            else if (q === list.length - 1) { if (after[q] >= 3 || x.m >= 4) back(); if (!f.held) say('near', { i: x.w }); }
+          } else if (after[q] >= 4 && x.w > seen) { mistake(x.w, 'wrong_word', x.at); if (x.w > f.cur) { back(); f.cur = x.w; mark = { n: f.tokens, c: p.c }; say('step', { i: x.w }); } }
+        }
+        /* extra words between two right ones */
+        for (let q = 1; q < list.length; q += 1) if (list[q].ret > pre + 1 && list[q].away >= T.awayMin && after[q] >= 4) mistake(list[q].ret, 'added_word', list[q].at);
+      }
+      function mistake(i, kind, at) { const k = i + kind[0]; if (told.has(k)) return; if (deaf.some((d) => d >= at - 1 && d <= at + 3)) { told.set(k, 0); say('unsure', { i }); return; } told.set(k, f.tokens); say('wrong', { i, kind }); }
+      /* silence after something that does not fit: no need to wait for the next word */
+      function pause() {
+        const p = paths[0];
+        if (!p || f.cur >= N - 1) return;
+        const first = f.cur < pre;
+        if (first && f.tokens - base >= 10 && lost(p)) { hold(); return; }
+        if (p.a) { if (p.a >= (first ? 10 : 4)) hold(); return; }
+        let e = 0, n = 0, h = p.h; /* what was heard since the last right word */
+        if (p.k >= 0) { e = p.e; n = p.n; }
+        while (h && !(h.e !== undefined && (goodWord(h) || h.w <= f.cur))) { if (h.e !== undefined) { e += h.e; n += h.n; } else if (h.skip) e += 1.5; h = h.prev; }
+        if (p.w <= f.cur && p.k >= 0 && !e) return;
+        if (e >= 0.85 && n >= (first ? 10 : T.pauseMin) && e / n >= T.stop) hold();
+      }
+      const begin = () => { base = f.tokens; paths = [...spread(new Map(starts.map((w) => [w, { c: 0, w, k: -1, j: 0, e: 0, m: 0, n: 0, h: null, a: 0 }]))).values()]; };
+      begin();
+      /* the reciter chose to go on from word i */
+      f.go = (i) => { f.held = null; f.cur = f.max = i; base = f.tokens; mark = { n: f.tokens, c: 0 }; paths = [...spread(new Map([[0, { c: 0, w: i + 1, k: -1, j: 0, e: 0, m: 0, n: 0, h: null, a: 0 }]])).values()]; };
+      f.hear = hear; f.pause = pause;
+      return f;
     }
 
     /* ---- reciting ---- */
@@ -7820,7 +7921,6 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
         el.append(n);
       }
       card.classList.add('is-reciting'); dock.classList.add('is-reciting');
-      R.guide = createGuide(R.words.length, onGuide, store.strict);
       card.classList.toggle('hide-words', store.hide);
       reciteDock(); countMistakes();
       $('quranMicLabel').textContent = L('إنهاء', 'Finish');
@@ -7869,6 +7969,7 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
       if (kind === 'near') { if (!R.closing) point(d.i); return; }
       if (kind === 'step') {
         const { i } = d, was = R.cur, far = i - was > 12, w = R.words[i];
+        if (R.slip && i > R.slip.i) R.slip = null;
         if (far) reveal(i); else for (let k = was + 1; k <= i; k += 1) reveal(k);
         point(i);
         if (R.boxes && w.p !== cur && (was < 0 || far || R.words[was].p !== w.p)) goPage(w.p, true);
@@ -7886,48 +7987,74 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
         clearTimeout(R.holdTimer); card.classList.remove('is-held'); R.badUntil = 0; setStatus('');
         return;
       }
-      /* hold: a moment's grace, because the engine sometimes finds its own way back */
-      clearTimeout(R.holdTimer);
-      const r = R;
-      const tell = () => {
-        if (r !== R || !R.guide.held) return;
-        const h = R.guide.held, to = placeName(h.ref);
-        if (!h.told) { h.told = { i: R.cur, j: R.cur, state: 'confirmed', cls: 'moved', to }; R.errs.set(`away-${R.errs.size}-${R.sent}`, h.told); countMistakes(); card.classList.add('is-held'); point(R.cur); alarm(); if (R.boxes && R.words[R.cur].p !== cur) goPage(R.words[R.cur].p, true); bringIn(R.words[R.cur].el); }
-        if (h.ref) h.told.to = to;
-        setStatus(h.ref ? L(`خطأ: هذه من ${to}. ارجع إلى ما بعد «${R.words[R.cur].t}»`, `Mistake: that is ${to}. Go back to what follows “${R.words[R.cur].t}”`) : L(`خطأ: ارجع إلى ما بعد «${R.words[R.cur].t}»`, `Mistake: go back to what follows “${R.words[R.cur].t}”`), true, h.i !== undefined && h.i > R.cur ? L('إن كنت تريد المتابعة من هناك فاضغط هنا', 'To carry on from there instead, tap here') : '');
-        R.holdTimer = setTimeout(tell, 1200);
-      };
-      R.holdTimer = setTimeout(tell, R.closing ? 0 : 450);
-    }
-    statusEl.addEventListener('click', () => { if (R && !R.closing && statusEl.classList.contains('can-tap')) R.guide.follow(); });
-    /* The engine has settled on the other place. Start it afresh at the ayah being held, so it hears the return at once */
-    function rewind() {
-      const h = R.guide.held;
-      if (!h || h.rewound || R.closing) return;
-      h.rewound = true; h.sure = true;
-      R.guide.open.clear(); R.guide.far = []; R.floor = R.cur; R.take = (R.take || 0) + 1;
-      R.errs.forEach((x, k) => { if (x.state !== 'confirmed') { paint(x, false); R.errs.delete(k); } });
-      worker.postMessage({ type: 'rewind', run: R.run, take: R.take, passage: { surah: R.s, fromAyah: R.words[Math.min(R.cur + 1, R.words.length - 1)].a, toAyah: R.to }, pronunciation: store.pron });
-    }
-    function onPosition(e) {
-      if (R.closing && e.state !== 'locked') return;
-      if (e.state !== 'locked' || !e.observed[0]) {
-        if (e.state === 'lost' && R.heard && !R.guide.held) setStatus(L('لم أتعرّف على الموضع، أعد من أول الآية', 'I lost the place. Go back to the start of the ayah'));
+      if (kind === 'unsure') { R.unsure.add(`f${d.i}`); return; }
+      if (kind === 'wrong') {
+        const { i } = d, h = R.slip;
+        if (R.words[i] === undefined || R.errs.has(`f${i}`)) return;
+        /* it was already announced when the reciter paused after it: name it now, without a second beep */
+        const again = h && i === h.i + 1; if (again) { R.errs.delete(h.key); R.slip = null; }
+        R.errs.set(`f${i}`, { i, j: i, state: 'confirmed', cls: d.kind, note: false });
+        R.errs.forEach((x) => paint(x, true)); countMistakes();
+        if (!R.closing && !again) { setStatus(`${labelOf(d.kind)}: ${R.words[i].t}`, true); R.badUntil = Date.now() + 3500; alarm(); }
         return;
       }
-      const { word: w, span } = e.observed[0], find = (x) => (x.surah === R.s ? R.at.get(`${x.ayah}:${x.word}`) : undefined), i = find(w);
-      clearTimeout(R.endTimer);
-      if (i === undefined && R.cur >= R.words.length - 2 && ((w.surah === R.s && w.ayah > R.to) || w.surah === R.s + 1)) { if (!R.closing) finish(); return; }
-      R.guide.position(i, w, find(span.start));
-      if (i === R.words.length - 1 && R && R.cur === i && !R.closing) { clearTimeout(R.endTimer); R.endTimer = setTimeout(() => { if (R && R.cur === R.words.length - 1) finish(); }, 3500); }
+      /* hold: what was said is not the next words */
+      if (R.closing) return;
+      const h = R.follow.held, at = Math.max(0, R.cur), begun = R.cur >= 0;
+      if (h.ref && R.ref) h.ref = R.ref;
+      /* still the same slip if no new word was right since the last one */
+      const same = R.slip && R.slip.i === R.cur && R.errs.get(R.slip.key), key = same ? R.slip.key : `away-${R.errs.size}-${R.sent}`;
+      const x = same || { i: at, j: at, state: 'confirmed', cls: 'moved', to: '' };
+      h.err = x; R.errs.set(key, x); R.slip = { i: R.cur, key }; countMistakes();
+      if (begun) { card.classList.add('is-held'); point(R.cur); }
+      if (R.boxes && R.words[at].p !== cur) goPage(R.words[at].p, true);
+      bringIn(R.words[at].el); if (!same || Date.now() - R.alarmAt > 5000) alarm(); tellHeld();
+    }
+    function tellHeld() {
+      const h = R && R.follow && R.follow.held;
+      if (!h || !h.err || R.closing) return;
+      /* where the words came from, when the engine recognised the place */
+      const ref = h.ref, i = ref && ref.surah === R.s ? R.at.get(`${ref.ayah}:${ref.word}`) : undefined, far = ref && !(i !== undefined && Math.abs(i - R.cur) <= 2), w = R.cur >= 0 ? R.words[R.cur].t : '';
+      h.i = far && i > R.cur ? i : undefined; if (far) h.err.to = placeName(ref);
+      const go = w ? L(`ارجع إلى ما بعد «${w}»`, `Go back to what follows “${w}”`) : L(`ابدأ من «${R.words[0].t}»`, `Start from “${R.words[0].t}”`);
+      setStatus(far ? L(`خطأ: هذه من ${placeName(ref)}. ${go}`, `Mistake: that is ${placeName(ref)}. ${go}`) : L(`خطأ. ${go}`, `Mistake. ${go}`), true, h.i !== undefined ? L('إن كنت تريد المتابعة من هناك فاضغط هنا', 'To carry on from there instead, tap here') : '');
+      if (!store.strict && h.i !== undefined && (h.seen = (h.seen || 0) + 1) >= 3) goOn();
+    }
+    function goOn() {
+      const h = R.follow.held; if (!h || h.i === undefined) return;
+      const i = h.i; R.follow.go(i); onGuide('back'); onGuide('step', { i });
+    }
+    statusEl.addEventListener('click', () => { if (R && !R.closing && R.follow && statusEl.classList.contains('can-tap')) goOn(); });
+    /* The opening may be said or left out: isti'adhah, then the basmala */
+    const OPENING = [['ءaعūذu'], ['بiلāهi'], ['مiنa'], ['شaيطāنi'], ['ʀaجīم', 'ʀaجīمi'], ['بiسمi'], ['لāهi'], ['ʀaحمāنi'], ['ʀaحīم', 'ʀaحīمi']];
+    function startFollow(m) {
+      if (m.words.length !== R.words.length) { onWorker({ type: 'error', stage: 'start', run: R.run }); return; }
+      const pre = OPENING.length, fine = store.sens === 'fine';
+      R.follow = createFollower([...OPENING, ...m.words], (kind, d = {}) => { if (d.i === undefined) onGuide(kind, d); else if (d.i >= pre) onGuide(kind, { ...d, i: d.i - pre }); }, { pre, starts: [0, 5, pre], tune: fine ? { letters: 1, vowels: 1, bad: 0.34 } : {} });
+      R.lastSound = 0;
+    }
+    function onHeard(m) {
+      const f = R.follow;
+      if (!f) return;
+      for (const [p, start, end, conf, gap] of m.toks) { clearTimeout(R.endTimer); f.hear({ p, conf, gap, start: start * 0.04 }); R.lastSound = end * 40; if (!R) return; }
+      /* a pause right after something that does not fit: say so now */
+      if (R.lastSound && !R.closing && m.ms - R.lastSound > 1300) f.pause();
+      if (R.cur === R.words.length - 1 && !R.closing && m.toks.length) { clearTimeout(R.endTimer); R.endTimer = setTimeout(() => { if (R && R.cur === R.words.length - 1) finish(); }, 3500); }
+    }
+    /* the engine's own idea of the place is only used to name where stray words came from */
+    function onPosition(e) {
+      if (e.state !== 'locked' || !e.observed[0]) return;
+      R.ref = e.observed[0].word;
+      const h = R.follow && R.follow.held;
+      if (h && e.timeMs / 1000 > (h.since || 0)) { h.ref = R.ref; tellHeld(); }
     }
     const NOTE_LABEL = {
       short_vowel: () => L('راجع الحركة', 'Check the vowel'), long_vowel: () => L('راجع حرف المد', 'Check the long vowel'), vowel_length: () => L('راجع طول المد', 'Check the vowel length'),
       missing_shadda: () => L('راجع الشدة', 'Check the shadda'), madd_natural: () => L('راجع المد الطبيعي', 'Check the natural madd'), tafkheem: () => L('راجع التفخيم والترقيق', 'Check heavy and light letters'),
       ghunna: () => L('راجع الغنة', 'Check the ghunna'), qalqalah: () => L('راجع القلقلة', 'Check the qalqalah')
     };
-    const MEM = { wrong_word: () => L('كلمة مختلفة', 'Different word'), omitted_word: () => L('كلمة ناقصة', 'Missed word'), added_word: () => L('زيادة عند هذا الموضع', 'Extra words here'), skipped_passage: () => L('موضع لم يُقرأ', 'Skipped part') };
-    const labelOf = (c, x) => c === 'moved' ? L(`انتقلت بعدها إلى ${x.to}`, `Then you moved to ${x.to}`) : (MEM[c] || NOTE_LABEL[c] || (() => L('راجع نطق الحرف', 'Check the letter')))();
+    const MEM = { wrong_word: () => L('كلمة مختلفة', 'Different word'), omitted_word: () => L('كلمة ناقصة', 'Missed word'), wrong_letter: () => L('حرف مختلف', 'Different letter'), wrong_vowel: () => L('حركة مختلفة', 'Different vowel'), added_word: () => L('زيادة عند هذا الموضع', 'Extra words here'), skipped_passage: () => L('موضع لم يُقرأ', 'Skipped part') };
+    const labelOf = (c, x) => c === 'moved' ? (x && x.to ? L(`انتقلت بعدها إلى ${x.to}`, `Then you moved to ${x.to}`) : L('قلت بعدها غير الصواب', 'What came next was wrong')) : (MEM[c] || NOTE_LABEL[c] || (() => L('راجع نطق الحرف', 'Check the letter')))();
     function paint(x, on) {
       if (x.cls === 'moved') return; /* the word before the slip was right */
       for (let k = x.i; k <= x.j; k += 1) {
@@ -7936,33 +8063,13 @@ else setDock(store.bar.map((k) => TOOLS[k]).filter(Boolean).map((f) => f()));
         if (on) el.classList.add(x.state !== 'confirmed' ? 'owed' : (x.note ? 'note' : 'err'));
       }
     }
-    function onChecker(raw) {
-      const at = raw.location.surah === R.s ? R.at.get(`${raw.location.ayah}:${raw.location.word}`) : undefined, e = { ...raw, id: `${R.take || 0}-${raw.id}` };
-      R.guide.checker(raw, at);
-      if (raw.errorClass === 'skipped_passage' && store.strict) {
-        /* the place is being held, so nothing was skipped yet: the hold itself is the mistake */
-        if (R.guide.held && (raw.due || raw.state === 'confirmed')) rewind();
-        return;
-      }
-      if (at !== undefined && R.floor !== undefined && at <= R.floor) return;
-      if (R.guide.held && !R.errs.has(e.id)) return;
+    /* the engine's pronunciation notes; mistakes in the words themselves come from the follower */
+    function onChecker(e) {
+      if (MEM[e.errorClass]) return;
       const old = R.errs.get(e.id);
       if (old) { paint(old, false); R.errs.delete(e.id); }
-      if (e.state === 'uncertain' && MEM[e.errorClass]) R.unsure.add(e.id);
-      const live = e.state === 'confirmed' || (e.state === 'suspected' && e.due);
-      if (live && e.location.surah === R.s) {
-        const i = R.at.get(`${e.location.ayah}:${e.location.word}`);
-        if (i === undefined || i > R.max + 1) return;
-        let j = i;
-        if (e.errorClass === 'skipped_passage') j = Math.min(i + (e.words || 1) - 1, R.words.length - 1);
-        const x = { i, j, state: e.state, cls: e.errorClass, note: !MEM[e.errorClass] };
-        R.errs.set(e.id, x);
-        if (e.state === 'confirmed' && !x.note && !R.closing) {
-          setStatus(`${labelOf(x.cls)}: ${R.words[i].t}${j > i ? ' …' : ''}`, true);
-          R.badUntil = Date.now() + 3500;
-          alarm();
-        }
-      }
+      const i = e.location.surah === R.s ? R.at.get(`${e.location.ayah}:${e.location.word}`) : undefined;
+      if (e.state === 'confirmed' && i !== undefined && i <= R.max + 1 && !R.errs.has(`f${i}`)) R.errs.set(e.id, { i, j: i, state: e.state, cls: e.errorClass, note: true });
       R.errs.forEach((x) => paint(x, true)); /* marks that share a word stay visible */
       countMistakes();
     }
