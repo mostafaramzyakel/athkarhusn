@@ -2097,6 +2097,45 @@
     @media (prefers-reduced-motion: reduce) { .seek-wave i { animation: none; height: 28px; } }
     .is-seeking .qd-btn { opacity: 0.32; pointer-events: none; }
     [data-native] :is(.install-guide, .install-label) { display: none !important; }
+  
+    /* ===== Surah frames and ayah numbers ===== */
+    .q-band { position: relative; margin: 0 0 12px; } .q-band svg { display: block; width: 100%; height: auto; } .q-band .q-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: none; background: none; font-size: clamp(1.05rem, 5vw, 1.9rem); line-height: 1; color: #15110D; }
+    :is([data-theme="dark"], [data-theme="amoled"]) .q-band .q-name { color: var(--ink); }
+    .qn.qf { font-size: 1.05em; line-height: 1; color: #80592E; white-space: nowrap; } :is([data-theme="dark"], [data-theme="amoled"]) .qn.qf { color: #DDBE86; }
+    .q-frames { overflow: hidden; border: 1px solid var(--border); border-radius: 24px; background: var(--card); } .q-frames button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 16px; border: none; background: none; color: var(--ink); font-family: inherit; font-size: 0.95rem; font-weight: 700; text-align: start; cursor: pointer; } .q-frames button + button { border-top: 1px solid var(--border); }
+    .q-frames i { flex: none; width: 150px; } .q-frames svg { display: block; } .q-frames i svg { width: 100%; height: auto; } .q-frames span { flex: 1; } .q-frames em { flex: none; width: 26px; color: var(--sage); }
+
+    /* ===== Learning ===== */
+    :root { --t1: #1F8A4C; --t2: #0E8F8F; --t3: #2563C9; --t4: #C2410C; --t5: #B4122B; --t6: #8A8A82; --t7: #7A3FB0; --t8: #A8740A; } :is([data-theme="dark"], [data-theme="amoled"]) { --t1: #6FD79B; --t2: #63D3D3; --t3: #86B4FF; --t4: #FFA36B; --t5: #FF8A97; --t6: #9A9F98; --t7: #C9A2F2; --t8: #EBC062; }
+    ::highlight(tj1) { color: var(--t1); } .tjw1, .tj-tag.g1 { color: var(--t1); }
+    ::highlight(tj2) { color: var(--t2); } .tjw2, .tj-tag.g2 { color: var(--t2); }
+    ::highlight(tj3) { color: var(--t3); } .tjw3, .tj-tag.g3 { color: var(--t3); }
+    ::highlight(tj4) { color: var(--t4); } .tjw4, .tj-tag.g4 { color: var(--t4); }
+    ::highlight(tj5) { color: var(--t5); } .tjw5, .tj-tag.g5 { color: var(--t5); }
+    ::highlight(tj6) { color: var(--t6); } .tjw6, .tj-tag.g6 { color: var(--t6); }
+    ::highlight(tj7) { color: var(--t7); } .tjw7, .tj-tag.g7 { color: var(--t7); }
+    ::highlight(tj8) { color: var(--t8); } .tjw8, .tj-tag.g8 { color: var(--t8); }
+    .le-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin: 0 -6px; padding: 2px 6px 22px; } .le-body > * { flex-shrink: 0; } .le-body p, .le-body h4 { margin: 0; }
+    .le-top { display: grid; gap: 11px; padding: 16px; border-radius: 24px; background: var(--sage-tint); text-align: center; } .le-bar { height: 9px; border-radius: 5px; background: var(--ring-track); overflow: hidden; } .le-bar i { display: block; height: 100%; border-radius: 5px; background: var(--sage-btn); }
+    .le-part { margin-top: 6px !important; color: var(--gold-text); font-size: 0.95rem; }
+    .le-row { display: flex; align-items: center; gap: 13px; width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); color: var(--ink); font-family: inherit; text-align: start; cursor: pointer; } .le-row i { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: var(--gold-tint); color: var(--gold-text); font: 700 1.05rem/1.3 'Amiri', serif; white-space: nowrap; overflow: hidden; } .le-row span { flex: 1; min-width: 0; } .le-row :is(b, small) { display: block; } .le-row small { font-size: 0.77rem; color: var(--muted); } .le-row em { flex: none; font-style: normal; color: var(--muted); font-size: 1.2rem; } .le-row.done i { background: var(--sage-btn); color: var(--sage-btn-ink); } .le-row.done em { color: var(--sage); font-weight: 700; }
+    .le-note { font-size: 0.8rem; line-height: 1.8; color: var(--muted); text-align: center; }
+    .le-text p { font-size: 1.02rem; line-height: 1.95; } .le-tip { padding: 11px 14px; border-radius: 16px; background: var(--gold-tint); font-size: 0.9rem; line-height: 1.8; }
+    .le-letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; direction: rtl; } .le-letters b { display: flex; align-items: center; justify-content: center; min-width: 44px; height: 48px; padding-bottom: 4px; border-radius: 14px; background: var(--sage-btn); color: var(--sage-btn-ink); font: 700 1.4rem/1 'Amiri', serif; }
+    .le-points { display: grid; gap: 8px; } .le-points > div { display: flex; align-items: center; gap: 13px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); } .le-points b { flex: none; min-width: 66px; text-align: center; font: 700 1.25rem/1.8 'Amiri', serif; color: var(--sage); } .le-points span { font-size: 0.92rem; line-height: 1.7; }
+    .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; } .le-more { min-height: 38px; padding: 0 14px; border: none; border-radius: 19px; background: var(--sage-tint); color: var(--sage); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .le-exs { display: grid; gap: 9px; } .tj-ex { padding: 11px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
+    .tj-tag { font-size: 0.78rem; font-weight: 700; } .tj-text { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.7rem; line-height: 2.25; color: var(--ink); } .tj-text.big { padding: 8px 0 14px; font-size: 2.1rem; } #rulesBody > .tj-text { padding: 4px 10px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); font-size: 1.5rem; }
+    .tj-ex .tj-text { padding-bottom: 14px; } .le-points.big b { font: 2.1rem/1.9 'Amiri Quran', 'Amiri', serif; }
+    .tjw { text-decoration: underline 2px; text-underline-offset: 0.4em; }
+    .tj-acts { display: flex; align-items: center; gap: 7px; } .tj-acts small { flex: 1; color: var(--muted); font-size: 0.78rem; } .tj-acts button { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 13px; border: none; border-radius: 20px; background: var(--sage-tint); color: var(--sage); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; } .tj-acts svg { width: 16px; height: 16px; }
+    .le-end .btn, .qz .btn { width: 100%; }
+    .abc { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } .abc button { height: 50px; padding: 0 0 5px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--ink); font: 700 1.4rem/1 'Amiri', serif; cursor: pointer; } .abc [aria-pressed="true"] { background: var(--sage-btn); color: var(--sage-btn-ink); border-color: var(--sage-btn); }
+    .abc-one { display: grid; grid-template-columns: 92px 1fr; gap: 12px 16px; align-items: center; padding: 14px; border-radius: 24px; background: var(--gold-tint); } .abc-one .tj-ex { grid-column: 1 / -1; } .abc-big { display: flex; align-items: center; justify-content: center; height: 108px; border-radius: 20px; background: var(--card); font: 700 3.6rem/1 'Amiri', serif; padding-bottom: 14px; box-sizing: border-box; } .abc-one p { font-size: 0.9rem; line-height: 1.7; } .abc-forms { font-family: 'Amiri', serif; font-size: 1.35rem !important; letter-spacing: 0; word-spacing: 0.4em; }
+    .qz { display: grid; gap: 13px; } .qz h4 { text-align: center; font-size: 1.08rem; line-height: 1.7; } .qz-dots { display: flex; justify-content: center; gap: 7px; } .qz-dots i { width: 26px; height: 7px; border-radius: 4px; background: var(--ring-track); } .qz-dots .on { background: var(--sage-btn); } .qz-dots .now { background: var(--gold); }
+    .qz-opts { display: grid; gap: 9px; } .qz-opts.big { grid-template-columns: repeat(4, 1fr); } .qz-opts.big button { font: 700 1.6rem/1 'Amiri', serif; padding: 0 0 6px; min-height: 64px; } .qz-opts button { min-height: 54px; padding: 9px 14px; border: 1.5px solid var(--border-strong); border-radius: 18px; background: var(--card); color: var(--ink); font-family: inherit; font-size: 0.97rem; font-weight: 700; line-height: 1.6; cursor: pointer; } .qz-opts .good { border-color: var(--sage); background: var(--sage-tint); color: var(--sage); } .qz-opts .bad { border-color: #C23A20; color: #B23A25; } :is([data-theme="dark"], [data-theme="amoled"]) .qz-opts .bad { color: #FF9C88; }
+    .qz-next { display: grid; gap: 10px; text-align: center; } .qz-end { display: grid; gap: 8px; justify-items: center; padding: 22px 0; } .qz-end .stars svg { width: 36px; height: 36px; }
+    .tj-list { display: grid; gap: 7px; } .tj-list button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 14px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--ink); font-family: inherit; text-align: start; cursor: pointer; } .tj-list .tj-tag { flex: 0 0 96px; font-size: 0.84rem; } .tj-list span { flex: 1; min-width: 0; font: 1.12rem/2 'Amiri Quran', 'Amiri', serif; text-align: right; } .tj-list em { flex: none; font-style: normal; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -2771,6 +2810,7 @@
         <button type="button" data-ayah-act="listen-more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><span data-en="Repeat">تكرار</span></button>
         <button type="button" data-ayah-act="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span id="ayahMarkText">علامة</span></button>
         <button type="button" data-ayah-act="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H3V3h12v2"/></svg><span data-en="Copy">نسخ الآية</span></button>
+        <button type="button" data-ayah-act="rules"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.3 2.6 7.7 2.6 11 0v-5M21.5 9v5.5"/></svg><span data-en="Tajweed">التجويد</span></button>
         <button type="button" data-ayah-act="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span data-en="Share">مشاركة</span></button>
       </div>
     </div>
@@ -2808,6 +2848,8 @@
         <div class="aa-row hidden" id="viewFont"><span data-en="Text size">حجم الخط</span><span class="aa-steps"><button class="mini-tool-btn" id="viewFontDec" type="button" aria-label="تصغير الخط" data-en-aria-label="Smaller text">A−</button><span class="aa-scale" id="viewScale"></span><button class="mini-tool-btn" id="viewFontInc" type="button" aria-label="تكبير الخط" data-en-aria-label="Larger text">A+</button></span></div>
       </section>
       <section class="q-opt" id="viewPaper"><h4 data-en="Paper">لون الورق</h4><div class="q-papers"><button type="button" data-paper-pick="auto"><i class="pp-auto"></i><span data-en="Auto">تلقائي</span></button><button type="button" data-paper-pick="white"><i class="pp-white"></i><span data-en="White">أبيض</span></button><button type="button" data-paper-pick="cream"><i class="pp-cream"></i><span data-en="Cream">كريمي</span></button><button type="button" data-paper-pick="sand"><i class="pp-sand"></i><span data-en="Sand">رملي</span></button><button type="button" data-paper-pick="dark"><i class="pp-dark"></i><span data-en="Dark">داكن</span></button><button type="button" data-paper-pick="black"><i class="pp-black"></i><span data-en="Black">أسود</span></button></div></section>
+      <section class="q-opt" id="viewFrame"><h4 data-en="Surah frame">زخرفة السور</h4><div class="q-frames"></div></section>
+      <section class="q-opt" id="viewTj"><label class="pref-row"><div><div class="pref-title" data-en="Tajweed colours">ألوان التجويد</div><div class="pref-sub" data-en="In the large text view">في عرض النص الكبير</div></div><input type="checkbox" id="tjSwitch"></label></section>
       <section class="q-opt"><h4 data-en="Screen">الشاشة</h4>
         <label class="pref-row" id="optFull"><div><div class="pref-title" data-en="Hide the phone’s bar">إخفاء شريط الهاتف</div><div class="pref-sub" data-en="The clock and notifications while reading">الساعة والإشعارات أثناء القراءة</div></div><input type="checkbox" data-q-opt="full"></label>
         <label class="pref-row" id="optPin"><div><div class="pref-title" data-en="Keep the buttons visible">إبقاء الأزرار ظاهرة</div><div class="pref-sub" data-en="Instead of tapping the page to show them">بدلاً من إظهارها بالضغط على الصفحة</div></div><input type="checkbox" data-q-opt="pin"></label>
@@ -2859,6 +2901,24 @@
       <div class="q-field"><span class="setting-label" data-en="Juz">الجزء</span><div class="juz-grid" id="pagerJuz"></div></div>
       <p class="pager-info" id="pagerInfo"></p>
       <button type="button" class="btn btn-primary" id="pagerGo" data-en="Go">اذهب</button>
+    </div>
+  </div>
+  <div class="overlay" id="learnOverlay" role="dialog" aria-modal="true" aria-labelledby="learnHeading">
+    <div class="sheet recs-sheet">
+      <div class="sheet-head"><h3 id="learnHeading" data-en="Learn to read and tajweed">تعلّم القراءة والتجويد</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
+      <div id="learnBody" class="le-body"></div>
+    </div>
+  </div>
+  <div class="overlay" id="rulesOverlay" role="dialog" aria-modal="true" aria-labelledby="rulesHeading">
+    <div class="sheet recs-sheet">
+      <div class="sheet-head"><h3 id="rulesHeading" data-en="Tajweed">أحكام التجويد</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
+      <div id="rulesBody" class="le-body"></div>
+    </div>
+  </div>
+  <div class="overlay" id="lessonOverlay" role="dialog" aria-modal="true" aria-labelledby="lessonHeading">
+    <div class="sheet recs-sheet">
+      <div class="sheet-head"><h3 id="lessonHeading">الدرس</h3><button class="icon-btn" type="button" data-close-sheet aria-label="إغلاق" data-en-aria-label="Close">✕</button></div>
+      <div id="lessonBody" class="le-body"></div>
     </div>
   </div>
   <div class="overlay" id="recsOverlay" role="dialog" aria-modal="true" aria-labelledby="recsHeading">
@@ -6831,7 +6891,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     const Q_KEY = 'hisn_quran_v1';
     const $ = (id) => document.getElementById(id);
     const card = $('quranCard'), dock = $('quranDock'), pane = $('quranPane'), statusEl = $('quranStatus');
-    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'wide', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, sens: 'normal', bar: ['hide', 'tafsir', 'mark', 'night'], tips: 0, back: 0, ui: 0, mem: null, rec: true };
+    const store = { surah: 1, ayah: 1, marks: [], seg: 'surah', hide: true, hideMode: 'all', pron: false, results: {}, engine: false, view: 'wide', qari: 'minshawi', rep: 1, loops: 1, saved: false, paper: 'auto', full: true, pin: false, awake: true, beep: true, buzz: true, strict: true, sens: 'normal', bar: ['hide', 'tafsir', 'mark', 'night'], tips: 0, back: 0, ui: 0, mem: null, rec: true, frame: 'paper', learn: {} };
     try { Object.assign(store, JSON.parse(localStorage.getItem(Q_KEY) || '{}')); } catch {}
     if (window.hisnNative) store.engine = store.saved = true; /* everything is inside the app: nothing to download */
     if (store.mark) { store.marks = [{ s: store.mark.s, a: store.mark.a }]; delete store.mark; } /* saved by the earlier version */
@@ -6989,6 +7049,9 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       const rt = (l) => { rb.querySelector('small').textContent = l && l.length ? `${L('آخرها', 'Latest')}: ${rangeText(l[0])} · ${num(rate(l[0]).pct)}%` : L('صوتك مع أخطائه وتقييمه، محفوظ على جهازك', 'Your voice, mistakes and rating, kept on your device'); };
       rt(); if (window.indexedDB) allSessions().then(rt, () => {});
       rb.addEventListener('click', openRecs); box.appendChild(rb);
+      const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'map-link'; lb.id = 'learnLink';
+      lb.innerHTML = `<i class="rec-ico">${svg('<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.3 2.6 7.7 2.6 11 0v-5M21.5 9v5.5"/>')}</i><span><b>${L('تعلّم القراءة والتجويد', 'Learn to read and tajweed')}</b><small></small></span>`;
+      lb.addEventListener('click', openLearn); box.insertBefore(lb, mb); syncLearnLink();
       /* surahs people open often; Al-Kahf comes first on Fridays */
       const often = document.createElement('div'), friday = new Date().getDay() === 5;
       often.className = 'qh-often'; often.setAttribute('role', 'group'); often.setAttribute('aria-label', L('سور يكثر فتحها', 'Often opened surahs'));
@@ -7037,13 +7100,16 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
         btn.textContent = saving ? L('إيقاف', 'Stop') : L('تنزيل', 'Download');
         bar.classList.toggle('hidden', !saving);
         if (saving) { bar.firstElementChild.style.width = `${(saving.done / PACKS) * 100}%`; sub.textContent = L(`${num(Math.min(604, saving.done * PACK))} من ${num(604)} صفحة`, `${num(Math.min(604, saving.done * PACK))} of ${num(604)} pages`); }
-        else sub.textContent = note || L('نحو 44 ميجابايت مرة واحدة. الصفحات التي تفتحها تُحفظ وحدها.', 'About 44 MB, once. Pages you open are kept anyway.');
+        else sub.textContent = note || L('نحو 46 ميجابايت مرة واحدة. الصفحات التي تفتحها تُحفظ وحدها.', 'About 46 MB, once. Pages you open are kept anyway.');
       };
       if (saving) saving.sync = sync;
       btn.addEventListener('click', () => { if (saving) { saving.stop = true; return; } savePages(sync); });
       sync();
       return c;
     }
+    /* the ayah number fonts go with the offline pages, also for a mushaf that was saved before they existed */
+    const keepNumbers = async () => { for (const n of new Set([...AYAH_AT.values()].map((x) => x[0]))) await cachedGet(`/quran/ayah-v1/${n}.woff2`); };
+    setTimeout(() => { if (store.saved && navigator.onLine) keepNumbers().catch(() => {}); }, 9000);
     async function savePages(sync) {
       const job = saving = { done: 0, stop: false, sync };
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -7051,6 +7117,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       let next = 1, failed = false;
       const one = async () => { while (next <= PACKS && !job.stop && !failed) { const p = next++; try { await cachedGet(packUrl(p)); const c = await caches.open(Q_CACHE); if (!(await c.match(packUrl(p)))) throw new Error('not kept'); job.done += 1; job.sync(); } catch { failed = true; } } };
       await Promise.all([1, 2, 3].map(one));
+      if (job.done === PACKS) await keepNumbers().catch(() => {});
       saving = null;
       if (job.done === PACKS) { store.saved = true; persist(); showToast(L('حُفظ المصحف كاملاً على هاتفك', 'The whole mushaf is saved on your phone')); if (homePane === 'quran') renderPane(); }
       else job.sync(failed ? L('توقّف التنزيل. تأكد من الاتصال والمساحة، ثم أكمل من حيث توقفت.', 'The download stopped. Check your connection and free space, then carry on from there.') : '');
@@ -7170,7 +7237,92 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (fix.length) throw new Error('marks missing');
       return { base, of };
     }
-    /* the ayah number sits in a small ring of petals */
+    /* ---- the surah heading: our own drawing. Two flower panels and a pointed frame for the name, 1000 x 112.
+       One quarter is drawn, the rest is its mirror ---- */
+    const FRAMES = {
+      paper: null, /* follows the paper */
+      garden: { tile: '#3F9A63', deep: '#2B7A4B', vine: '#FFFDF6', petal: '#F6A8CF', petal2: '#CDEBD6', dot: '#D8287F', in: '#F1F8F0', edge: '#143A25' },
+      lapis: { tile: '#2F5FA8', deep: '#1F4684', vine: '#FFFDF4', petal: '#F1C765', petal2: '#CFE0F7', dot: '#D9822B', in: '#F0F5FC', edge: '#14294D' },
+      ruby: { tile: '#A9443F', deep: '#83302E', vine: '#FFF9F0', petal: '#F3D08A', petal2: '#F6D9D2', dot: '#D9A53A', in: '#FDF4F0', edge: '#451614' }
+    };
+    const PAPER_FRAME = {
+      warm: { tile: '#E3CFB6', deep: '#CDB292', vine: '#FFFBF3', petal: '#F3E6D6', petal2: '#E6D2BB', dot: '#A67C4E', in: '#F5EADF', edge: '#80592E' },
+      white: { tile: '#E6D6C2', deep: '#D0B99D', vine: '#FFFFFF', petal: '#F6ECE0', petal2: '#EAD9C5', dot: '#A67C4E', in: '#FAF4EC', edge: '#80592E' },
+      cream: { tile: '#DCC79C', deep: '#C6AC78', vine: '#FFFAEA', petal: '#F1E4C4', petal2: '#E3CFA4', dot: '#94703A', in: '#F6ECD2', edge: '#6F5122' },
+      sand: { tile: '#C4AF86', deep: '#AE9669', vine: '#F6EEDB', petal: '#E3D5B4', petal2: '#D2BF97', dot: '#7E6033', in: '#DDCFAF', edge: '#5A4320' },
+      dark: { tile: '#3D372A', deep: '#2C281F', vine: '#CDB07C', petal: '#8F7748', petal2: '#5E5238', dot: '#E0BE80', in: '#1C211D', edge: '#0A0D0B' },
+      black: { tile: '#2E2A21', deep: '#1E1B15', vine: '#C2A06A', petal: '#836C40', petal2: '#524731', dot: '#E0BE80', in: '#0B0B0A', edge: '#000000' }
+    };
+    const frameNow = (paper = card.dataset.paper) => FRAMES[store.frame] || PAPER_FRAME[paper] || PAPER_FRAME.warm;
+    const nightNow = () => /dark|amoled/.test(document.documentElement.dataset.theme || document.body.dataset.theme || '');
+    /* the coloured frames have a light middle on every paper, so the name in them is always dark */
+    const nameInk = () => (FRAMES[store.frame] ? '#15110D' : inkNow()[0]);
+    /* shapes: [path, fill, line colour, line width] */
+    function bandShapes(c) {
+      const out = [], put = (d, fill, line, w) => out.push([d, fill, line, w]), n = (v) => +v.toFixed(2);
+      const box = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+      put(box(2, 2, 996, 108, 9), c.vine, c.edge, 1.7);
+      put(box(7.5, 7.5, 985, 97, 5), c.tile, c.edge, 1.5);
+      /* every part is given for the left panel, above the middle line, and mirrored: x -> 1000-x, y -> 112-y */
+      const map = (d, sx, sy) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${n(sx ? 1000 - x : +x)} ${n(sy ? 112 - y : +y)}`);
+      const four = (d, ...s) => [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b]) => put(map(d, a, b), ...s)), two = (d, ...s) => [0, 1].forEach((a) => put(map(d, a, 0), ...s));
+      /* darker lozenge behind the flower */
+      two('M62 56Q104 44 122 17Q146 10 170 17Q190 44 232 56Q190 68 170 95Q146 102 122 95Q104 68 62 56Z', c.deep, c.edge, 1.1);
+      /* stems: a wide dark line with a lighter one on top reads as an outlined vine */
+      const stems = ['M236 56C214 56 206 44 200 32C194 19 208 11 219 17C229 23 226 36 216 35C210 34 209 28 213 26', 'M56 56C78 56 86 44 92 32C98 19 84 11 73 17C63 23 66 36 76 35C82 34 83 28 79 26', 'M200 32C214 46 232 40 244 26C250 18 262 17 268 21', 'M92 32C78 46 58 42 46 28C40 20 28 17 18 22'];
+      stems.forEach((d) => four(d, null, c.edge, 7)); stems.forEach((d) => four(d, null, c.vine, 4.2));
+      /* leaves: base, tip, width, bend */
+      const leaf = (x, y, q, z, w, k = 0) => { const dx = q - x, dy = z - y, L1 = Math.hypot(dx, dy), nx = -dy / L1, ny = dx / L1, m = (t, s) => `${n(x + dx * t + nx * s)} ${n(y + dy * t + ny * s)}`; return `M${n(x)} ${n(y)}C${m(0.18, w + k)} ${m(0.62, w + k)} ${n(q)} ${n(z)}C${m(0.66, -w * 0.45 + k)} ${m(0.22, -w + k)} ${n(x)} ${n(y)}Z`; };
+      [[213, 27, 222, 24, 3.4], [79, 27, 70, 24, -3.4]].forEach((a) => four(leaf(...a), c.dot, c.edge, 1));
+      [[244, 27, 236, 13, 5, -1], [252, 21, 262, 32, 4.5, 1], [232, 38, 246, 44, 4.5, 1], [46, 28, 54, 13, -5, 1], [38, 22, 28, 34, -4.5, -1], [58, 40, 44, 46, -4.5, -1], [20, 21, 14, 40, -4.2, 0]].forEach((a) => four(leaf(...a), c.vine, c.edge, 1.1));
+      [[282, 34, 306, 17, 5.5, 1], [199, 33, 186, 22, -5, 0], [93, 33, 106, 22, 5, 0]].forEach((a) => four(leaf(...a), c.petal2, c.edge, 1.1));
+      two('M18 56Q30 47 42 56Q30 65 18 56Z', c.dot, c.edge, 1.1);
+      /* the flower: eight wide petals, eight narrow ones between them */
+      const fx = 146, fy = 56, pol = (r, t) => `${n(fx + Math.cos(t) * r)} ${n(fy + Math.sin(t) * r)}`, P = Math.PI;
+      for (let i = 0; i < 8; i += 1) { const t = (i * P) / 4 + P / 8; two(`M${pol(8, t)}C${pol(20, t - 0.42)} ${pol(33, t - 0.36)} ${pol(36.5, t)}C${pol(33, t + 0.36)} ${pol(20, t + 0.42)} ${pol(8, t)}Z`, c.petal, c.edge, 1.2); }
+      for (let i = 0; i < 8; i += 1) { const t = (i * P) / 4; two(`M${pol(6, t)}C${pol(16, t - 0.4)} ${pol(24, t - 0.24)} ${pol(31, t)}C${pol(24, t + 0.24)} ${pol(16, t + 0.4)} ${pol(6, t)}Z`, c.petal2, c.edge, 1.1); }
+      two(`M${pol(7, 0)}${[1, 2, 3, 4].map((i) => `Q${pol(9.9, i * P / 2 - P / 4)} ${pol(7, i * P / 2)}`).join('')}Z`, c.dot, c.edge, 1.1);
+      /* the frame of the name: a pointed arch on each side with three lobes */
+      const side = (g) => { const y = 7.5 + g, a = 268 + g * 1.5; return { tip: `${a} 56`, up: [`${a + 14} 53`, `${a + 17} 45`, `${a + 27} 42`, `${a + 31} 32`, `${a + 42} 30`, `${a + 50} 28`, `${a + 52} 16`, `${a + 66} ${y}`] }; };
+      const arch = (g) => { const s = side(g), u = s.up, f = (p, sx, sy) => map(p, sx, sy), l = (sx, sy) => u.map((p) => f(p, sx, sy)); const A = l(0, 0), B = l(1, 0), C = l(1, 1), D = l(0, 1);
+        const go = (q) => `Q${q[0]} ${q[1]}Q${q[2]} ${q[3]}Q${q[4]} ${q[5]}Q${q[6]} ${q[7]}`; /* from the tip outwards */
+        const back = (q) => `Q${q[6]} ${q[5]}Q${q[4]} ${q[3]}Q${q[2]} ${q[1]}Q${q[0]} `;
+        return `M${s.tip}${go(A)}L${B[7]}${back(B)}${f(s.tip, 1, 0)}${go(C)}L${D[7]}${back(D)}${s.tip}Z`; };
+      put(arch(0), c.vine, c.edge, 1.6); put(arch(5), c.in, c.edge, 1.2);
+      two('M258 56Q265 49 272 56Q265 63 258 56Z', c.dot, c.edge, 1.1);
+      return out;
+    }
+    const bandSvg = (c, view = '0 0 1000 112') => `<svg viewBox="${view}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${bandShapes(c).map(([d, f, l, w]) => `<path d="${d}" fill="${f || 'none'}" stroke="${l}" stroke-width="${w}"/>`).join('')}</svg>`;
+    function drawBand(g, x, y, w, h, c) {
+      g.save(); g.globalCompositeOperation = 'destination-over'; g.translate(x, y); g.scale(w / 1000, h / 112); g.lineJoin = g.lineCap = 'round';
+      bandShapes(c).reverse().forEach(([d, f, l, k]) => { const p = new Path2D(d); g.lineWidth = k; g.strokeStyle = l; g.stroke(p); if (f) { g.fillStyle = f; g.fill(p); } });
+      g.restore();
+    }
+    /* ---- ayah numbers: the ring and number are one letter of the page fonts of the Madinah mushaf ----
+       A few of those fonts, unchanged, hold every number from 1 to 286. Each is fetched when a page needs it */
+    const AYAH_AT = new Map(), ayahFont = new Map();
+    '585:1,67 2,71 3,76 4,81 5,85 6,89 7,94 8,99 9,102 10,106 11,110 12,114 13,118 14,121 15,124 16,127 17,132 18,137 19,142 20,146 21,150 22,155 23,161 24,166 25,171 26,176 27,180 28,183 29,186 30,189 31,192 32,196 33,200 34,206 35,209 36,212 37,219 38,223 39,226 40,231;325:41,127;533:42,69 43,76 44,82 45,87 46,93 47,98 48,101 49,106 50,110 51,115 52,121 53,126 54,136 55,141 56,151 57,156 58,160 59,165 60,171 61,176 62,180 63,185 64,187 65,192 66,196 67,201 68,206 69,211;370:70,128 71,135 72,142 73,148 74,153 75,160 76,166 77,170 78,177 79,182 80,187 81,192 82,197 83,206 84,213;371:85,71 86,77 87,84 88,89 89,96 90,103 91,107 92,111 93,118 94,126 95,131 96,135 97,140 98,147 99,152 100,157 101,162 102,166 103,174 104,183 105,189 106,194 107,202 108,207 109,211 110,223 111,227 112,234;450:113,126 114,132 115,138 116,143 117,147 118,151 119,156 120,161 121,166 122,171 123,176 124,182 125,188 126,194;451:127,68 128,73 129,78 130,83 131,88 132,93 133,98 134,103 135,108 136,112 137,117 138,121 139,126 140,132 141,137 142,142 143,148 144,155 145,161 146,167 147,174 148,179 149,185 150,192 151,198 152,203 153,208;452:154,69 155,72 156,77 157,83 158,94 159,99 160,104 161,108 162,113 163,119 164,126 165,130 166,134 167,138 168,145 169,150 170,155 171,161 172,165 173,170 174,175 175,179 176,182 177,189 178,194 179,198 180,205 181,209 182,214;74:183,97 184,126;375:185,70 186,76 187,86 188,96 189,102 190,113 191,122 192,128 193,133 194,138 195,144 196,148 197,153 198,163 199,169 200,176 201,182 202,190 203,196 204,201 205,204 206,209 207,215;376:208,71 209,79 210,84 211,89 212,95 213,100 214,110 215,114 216,121 217,129 218,134 219,139 220,143 221,148 222,155 223,161 224,166 225,170 226,178 227,184;36:228,142 229,189 230,220;37:231,110 232,144 233,210;38:234,90 235,138 236,164 237,196 238,200;39:239,73 240,89 241,117 242,124 243,132 244,162 245,172 246,189;40:247,119 248,163 249,194;41:250,125 251,141 252,169 253,179;42:254,118 255,140 256,191 257,216;43:258,89 259,133 260,201;44:261,104 262,129 263,154 264,167 265,206;45:266,92 267,128 268,158 269,172 270,189;46:271,80 272,101 273,131 274,162 275,180;47:276,110 277,122 278,142 279,156 280,174 281,189 282,205;48:283,193;49:284,98 285,127 286,155'.split(';').forEach((x) => { const [f, l] = x.split(':'), name = `Elgharib-QCF4-H${f.padStart(3, '0')}`; l.split(' ').forEach((p) => { const [a, k] = p.split(','); AYAH_AT.set(+a, [name, String.fromCharCode(0xfc00 + +k)]); }); });
+    function needAyah(list) {
+      const names = [...new Set(list.map((a) => AYAH_AT.get(a)[0]))];
+      return Promise.all(names.map((n) => {
+        if (!ayahFont.has(n)) ayahFont.set(n, (async () => { const f = new FontFace(n, await (await cachedGet(`/quran/ayah-v1/${n}.woff2`)).arrayBuffer()); await f.load(); document.fonts.add(f); return true; })().catch(() => { ayahFont.delete(n); return false; }));
+        return ayahFont.get(n).then((ok) => { if (ok) ayahFont.get(n).ready = true; return ok; });
+      }));
+    }
+    const hasAyah = (a) => { const x = AYAH_AT.get(a), p = x && ayahFont.get(x[0]); return Boolean(p && p.ready); };
+    /* the numbers that stand on a page, in reading order */
+    function numbersOn(p) { let [s, a] = Q.pages[p - 1]; const out = []; M[p - 1].forEach((r) => { for (const c of r[1]) if (c === 'e') { out.push(a); a += 1; if (a > Q.s[s - 1][3].length) { s += 1; a = 1; } } }); return out; }
+    const isDark = () => ['dark', 'black'].includes(card.dataset.paper);
+    function drawAyah(g, x, y, a, h = 63) {
+      const [name, ch] = AYAH_AT.get(a), c = frameNow();
+      g.save(); g.font = `100px "${name}"`; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = 'ltr';
+      const m = g.measureText(ch), top = -m.actualBoundingBoxAscent, tall = m.actualBoundingBoxDescent - top, left = -m.actualBoundingBoxLeft, wide = m.actualBoundingBoxRight - left, k = h / tall;
+      g.translate(x, y); g.scale(k, k);
+      g.fillStyle = isDark() ? '#2A261D' : c.in; g.beginPath(); g.ellipse(0, 0, wide * 0.44, tall * 0.4, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = isDark() ? '#DDBE86' : c.edge; g.fillText(ch, -left - wide / 2, -top - tall / 2);
+      g.restore();
+    }
+    /* the ayah number in a small ring of petals, until the font above has arrived */
     function rosette(g, x, y, tile, edge) {
       g.save(); g.globalCompositeOperation = 'destination-over'; g.translate(x, y); g.strokeStyle = edge; g.fillStyle = tile; g.lineJoin = 'round';
       const ring = (r, d, n) => { g.beginPath(); for (let i = 0; i <= 96; i += 1) { const t = (i / 96) * Math.PI * 2, q = r + d * Math.abs(Math.cos((n / 2) * t)); g[i ? 'lineTo' : 'moveTo'](Math.sin(t) * q, -Math.cos(t) * q * 1.1); } g.closePath(); };
@@ -7191,32 +7343,61 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     }
     const inkNow = () => INK[card.dataset.paper] || INK.warm;
     /* pages 1 and 2, and any page that could not be split: only the colours change */
-    async function paintWhole(blob) {
-      const px = await pagePixels(blob, 0, 0, 1080, 1563), c = document.createElement('canvas'), out = new ImageData(1080, 1563), [ink, tile] = inkNow().map(rgb);
-      for (let i = 0; i < px.length; i += 4) if (px[i] < 252 || px[i + 1] < 252) recolour(px, i, out.data, i, ink, tile);
-      c.width = 1080; c.height = 1563; c.getContext('2d').putImageData(out, 0, 0);
+    async function paintWhole(blob, p) {
+      const px = await pagePixels(blob, 0, 0, 1080, 1563), c = document.createElement('canvas'), out = new ImageData(1080, 1563), [ink, tile] = inkNow().map(rgb), head = rgb(nameInk()), nums = numbersOn(p), own = nums.every(hasAyah);
+      const { box } = islands(px, 1080, 1563), all = [...box.values()], big = all.reduce((a, b) => ((b[2] - b[0]) * (b[3] - b[1]) > (a[2] - a[0]) * (a[3] - a[1]) ? b : a)), firstRow = M[p - 1][0][0];
+      const framed = p < 3 && big[2] - big[0] > 500; let ny0 = 1e9, ny1 = 0; const inkRow = new Uint16Array(1563);
+      for (let y = 0, i = 0; y < 1563; y += 1) for (let x = 0; x < 1080; x += 1, i += 4) {
+        if (px[i] >= 252 && px[i + 1] >= 252) continue;
+        if (!framed) { recolour(px, i, out.data, i, ink, tile); continue; }
+        const r = px[i], v = Math.max(0, Math.min(1, (px[i + 1] - r - 3) / 36)), a = Math.min(1, (1 - v - (r - v * 192) / 255) * 1.13);
+        if (a < 0.1) continue;
+        out.data[i] = ink[0]; out.data[i + 1] = ink[1]; out.data[i + 2] = ink[2]; out.data[i + 3] = a * 255;
+        if (a > 0.5 && y > big[1] && y < firstRow - 70 && x > 300 && x < 780) inkRow[y] += 1;
+      }
+      /* the name is the first block of writing; the basmala under it starts after a clear gap */
+      if (framed) { ny0 = inkRow.findIndex((n) => n > 0); if (ny0 >= 0) { ny1 = ny0; for (let y = ny0, gap = 0; y < firstRow - 70 && gap < 14; y += 1) if (inkRow[y]) { ny1 = y; gap = 0; } else gap += 1; } }
+      c.width = 1080; c.height = 1563; const g = c.getContext('2d'); let k = 0;
+      g.putImageData(out, 0, 0);
+      if (own) M[p - 1].forEach(([y, code, xs]) => { for (let i = 0; i < code.length; i += 1) if (code[i] === 'e') {
+        const a = nums[k], x = (xs[i] + xs[i + 1]) / 2, b = all.find((q) => q[2] - q[0] > 28 && q[2] - q[0] < 62 && q[3] - q[1] > 38 && q[3] - q[1] < 78 && Math.abs((q[0] + q[2]) / 2 - x) < 24 && Math.abs((q[1] + q[3]) / 2 - y) < 60);
+        k += 1; if (b) { g.clearRect(b[0] - 1, b[1] - 1, b[2] - b[0] + 3, b[3] - b[1] + 3); drawAyah(g, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, a, 54); }
+      } });
+      if (framed && ny1 > 0) {
+        const nd = g.getImageData(0, ny0 - 2, 1080, ny1 - ny0 + 5), q = nd.data; for (let i = 0; i < q.length; i += 4) if (q[i + 3]) { q[i] = head[0]; q[i + 1] = head[1]; q[i + 2] = head[2]; } g.putImageData(nd, 0, ny0 - 2);
+        const f = frameNow(), x = big[0] - 8, w = big[2] - big[0] + 16, h = w * 0.112, y = (ny0 + ny1) / 2 - h / 2, end = big[3] + 4;
+        drawBand(g, x, y, w, h, f); drawBand(g, x, end - h, w, h, f);
+        const lines = [[4, f.edge, 1.6], [9, f.edge, 1.2]];
+        g.save(); g.globalCompositeOperation = 'destination-over'; lines.forEach(([d, l, t]) => { g.strokeStyle = l; g.lineWidth = t; g.strokeRect(x + d, y + 20, w - 2 * d, end - y - 40); }); g.strokeStyle = f.vine; g.lineWidth = 7; g.strokeRect(x + 6.5, y + 20, w - 13, end - y - 40); g.restore();
+      }
       return c;
     }
     function splitPage(px, p) {
-      const { lab, box } = islands(px, TW, TH), { base, of } = sortIslands(box, p), colours = inkNow(), [ink, tile] = colours.map(rgb);
+      const { lab, box } = islands(px, TW, TH), { base, of } = sortIslands(box, p), colours = inkNow(), [ink, tile] = colours.map(rgb), head = rgb(nameInk());
       const lines = base.map((b) => ({ b, y0: 1e9, y1: -1 }));
       box.forEach((b, l) => { const n = lines[of.get(l)]; n.y0 = Math.min(n.y0, b[1]); n.y1 = Math.max(n.y1, b[3]); });
+      /* the printed heading of a surah: only the written name is kept, our own frame goes behind it */
+      const heads = new Map(), BH = Math.round(TW * 0.112);
+      box.forEach((b, l) => { if (b[2] - b[0] > 480 && b[3] - b[1] > 45) { const k = of.get(l), cy = (b[1] + b[3]) / 2; heads.set(k, cy); lines[k].y0 = Math.min(lines[k].y0, Math.floor(cy - BH / 2)); lines[k].y1 = Math.max(lines[k].y1, Math.ceil(cy + BH / 2)); } });
       lines.forEach((n) => { if (n.y1 >= 0) { n.y0 -= 5; n.y1 += 5; n.h = n.y1 - n.y0 + 1; n.d = new ImageData(TW, n.h); } });
-      const ends = [], ringed = new Set();
-      M[p - 1].forEach(([y, code, xs]) => { const x0 = p % 2 ? 69 : 203; for (let i = 0; i < code.length; i += 1) if (code[i] === 'e') ends.push([(xs[i] + xs[i + 1]) / 2 - x0, rowLine(y)]); });
+      const ends = [], ringed = new Set(), nums = numbersOn(p), own = nums.every(hasAyah);
+      M[p - 1].forEach(([y, code, xs]) => { const x0 = p % 2 ? 69 : 203; for (let i = 0; i < code.length; i += 1) if (code[i] === 'e') ends.push([(xs[i] + xs[i + 1]) / 2 - x0, rowLine(y), nums[ends.length]]); });
       const rings = [];
-      box.forEach((b, l) => { const w = b[2] - b[0], h = b[3] - b[1], cx = (b[0] + b[2]) / 2; if (w > 28 && w < 62 && h > 38 && h < 78) { const e = ends.find((x) => x[1] === of.get(l) && Math.abs(x[0] - cx) < 24); if (e) { ringed.add(l); rings.push([cx, (b[1] + b[3]) / 2, e[1]]); } } });
+      box.forEach((b, l) => { const w = b[2] - b[0], h = b[3] - b[1], cx = (b[0] + b[2]) / 2; if (w > 28 && w < 62 && h > 38 && h < 78) { const e = ends.find((x) => x[1] === of.get(l) && Math.abs(x[0] - cx) < 24); if (e) { ringed.add(l); rings.push([cx, (b[1] + b[3]) / 2, e[1], e[2]]); } } });
       for (let i = 0, y = 0; y < TH; y += 1) for (let x = 0; x < TW; x += 1, i += 1) {
         const l = lab[i];
         if (!l) continue;
         const n = lines[of.get(l)], o = ((y - n.y0) * TW + x) * 4, d = n.d.data;
+        if (heads.has(of.get(l))) { const q = i * 4, r = px[q], v = Math.max(0, Math.min(1, (px[q + 1] - r - 3) / 36)), a = Math.min(1, (1 - v - (r - v * 192) / 255) * 1.13); if (a > 0.1) { d[o] = head[0]; d[o + 1] = head[1]; d[o + 2] = head[2]; d[o + 3] = a * 255; } continue; }
+        if (own && ringed.has(l)) continue;
         if (ringed.has(l)) { const r = px[i * 4], a = Math.max(0, Math.min(1, (192 - r) / 160)); if (a > 0.03 && y > 0) { const near = px[i * 4 + 1] < 215; if (near) { d[o] = ink[0]; d[o + 1] = ink[1]; d[o + 2] = ink[2]; d[o + 3] = a * 255; } } } else recolour(px, i * 4, d, o, ink, tile);
       }
       return lines.map((n, k) => {
         if (n.y1 < 0) return null;
         const c = document.createElement('canvas'); c.width = TW; c.height = n.h;
         const g = c.getContext('2d'); g.putImageData(n.d, 0, 0);
-        rings.forEach((r) => { if (r[2] === k) rosette(g, r[0] + 0.5, r[1] - n.y0 + 0.5, colours[1], colours[2]); });
+        rings.forEach((r) => { if (r[2] !== k) return; if (own) drawAyah(g, r[0] + 0.5, r[1] - n.y0 + 0.5, r[3]); else rosette(g, r[0] + 0.5, r[1] - n.y0 + 0.5, colours[1], colours[2]); });
+        if (heads.has(k)) drawBand(g, 0, heads.get(k) - n.y0 - BH / 2, TW, BH, frameNow());
         c.style.height = `calc(var(--k) * ${n.h}px)`; c.style.top = `calc(var(--p) / 2 + var(--k) * ${(14.5 - (n.b - n.y0)).toFixed(2)}px)`;
         return c;
       });
@@ -7292,6 +7473,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       turn = turn.catch(() => {}).then(() => new Promise((ok) => setTimeout(ok, 160))).then(job);
       return turn;
     }
+    /* the page never waits long for the number font */
+    const soonAyah = (p) => Promise.race([needAyah(numbersOn(p)), new Promise((ok) => setTimeout(ok, 1800))]);
     function repaint() { if (!track || store.view !== 'wide') return; [...track.children].forEach((x) => { x.textContent = ''; }); showPage(cur); }
     function buildPage(p) {
       const slide = slideOf(p);
@@ -7320,7 +7503,8 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       img.onerror = missing;
       if (tint) loadPage(p).then((blob) => wideTurn(p, async () => {
         if (!slide.contains(stage)) return;
-        if (!wide) { const c = await paintWhole(blob); if (slide.contains(stage)) { stage.prepend(c); slide.classList.remove('is-loading'); } return; }
+        if (!wide) { await soonAyah(p); const c = await paintWhole(blob, p); if (slide.contains(stage)) { stage.prepend(c); slide.classList.remove('is-loading'); } return; }
+        await soonAyah(p);
         const px = await pagePixels(blob, p % 2 ? 69 : 203, 133, TW, TH);
         if (!slide.contains(stage)) return;
         let list;
@@ -7381,6 +7565,17 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
       if (b.top < v.top + 24 || b.bottom > v.bottom - 50) slide.scrollBy({ top: b.top - (v.top + v.height * 0.35), behavior: 'smooth' });
     }
     function flash(k) { boxesOf(k).forEach((x) => { x.classList.add('flash'); setTimeout(() => x.classList.remove('flash'), 1600); }); }
+    const FRAME_NAME = { paper: ['لون الورق', 'Paper'], garden: ['بستان', 'Garden'], lapis: ['لازورد', 'Lapis'], ruby: ['ياقوت', 'Ruby'] };
+    function syncFrames() {
+      const box = document.querySelector('.q-frames'); box.innerHTML = '';
+      Object.keys(FRAMES).forEach((k) => {
+        const b = document.createElement('button'), on = (store.frame || 'paper') === k; b.type = 'button'; b.setAttribute('aria-pressed', on);
+        b.innerHTML = `<i>${bandSvg(FRAMES[k] || frameNowOf('paper'), isEn() ? '0 0 330 112' : '670 0 330 112')}</i><span>${L(...FRAME_NAME[k])}</span><em aria-hidden="true">${on ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 7"/></svg>' : ''}</em>`;
+        b.addEventListener('click', () => { store.frame = k; persist(); syncFrames(); if (store.view === 'text') { shown = ''; window.hisnRenderSurah(true); } else repaint(); }); box.appendChild(b);
+      });
+    }
+    $('tjSwitch').addEventListener('change', (e) => { store.tj = e.target.checked; persist(); paintSurah(); if (store.tj && store.view !== 'text') showToast(L('تظهر الألوان في عرض «نص كبير»', 'The colours show in the Large text view')); });
+    const frameNowOf = () => PAPER_FRAME[card.dataset.paper] || PAPER_FRAME.warm;
     function setView(v) { if (R) return; if (v === 'text' && H) setHide(false); store.view = v; persist(); jumpTo = store.ayah; shown = ''; window.hisnRenderSurah(true); syncViews(); }
     function renderPages(force) {
       const key = `page|${prefs.lang}|${extrasPrefs.arNums}|${store.view}`;
@@ -7458,7 +7653,7 @@ els.langEnBtn.addEventListener('click', async () => { state.notifLang = 'en'; sa
     }
     document.addEventListener('visibilitychange', () => syncLamp());
     function syncViews() {
-      const text = store.view === 'text';
+      const text = store.view === 'text'; syncFrames(); $('tjSwitch').checked = Boolean(store.tj); $('viewTj').classList.toggle('hidden', !canPaint);
       document.querySelectorAll('[data-view]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === store.view)); b.disabled = !M && b.dataset.view !== 'text'; });
       document.querySelectorAll('[data-paper-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paperPick === store.paper)));
       document.querySelectorAll('[data-q-opt]').forEach((c) => { c.checked = Boolean(store[c.dataset.qOpt]); });
@@ -7726,7 +7921,7 @@ $('hdMode').addEventListener('click', () => { if (!H) return; const m = ['all', 
       const key = `${s}|${prefs.lang}|${extrasPrefs.arNums}`;
       if (shown !== key || force) {
         shown = key;
-        let html = `<h2 class="q-name">سورة ${Q.s[s - 1][0]}</h2>${s !== 1 && s !== 9 ? `<p class="q-bism">${Q.s[0][3][0]}</p>` : ''}`;
+        let html = `<div class="q-band">${bandSvg(frameNow(nightNow() ? 'dark' : 'warm'))}<h2 class="q-name" style="color:${!FRAMES[store.frame] && nightNow() ? '#E8ECE6' : '#15110D'}">سورة ${Q.s[s - 1][0]}</h2></div>${s !== 1 && s !== 9 ? `<p class="q-bism">${Q.s[0][3][0]}</p>` : ''}`;
         let pg = 0;
         const foot = (p, a) => `</p><div class="q-foot" dir="${isEn() ? 'ltr' : 'rtl'}">${L(`صفحة ${num(p)} · الجزء ${num(juzOf(s, a))}`, `Page ${num(p)} · Juz ${num(juzOf(s, a))}`)}</div>`;
         list.forEach((t, i) => {
@@ -7735,6 +7930,8 @@ $('hdMode').addEventListener('click', () => { if (!H) return; const m = ['all', 
           html += `<span class="qa" data-a="${i + 1}">${t} <span class="qn">﴿${arD(i + 1)}﴾</span></span> `;
         });
         card.innerHTML = `${html}${foot(pg, list.length)}<div class="q-ends" dir="${isEn() ? 'ltr' : 'rtl'}"></div>`;
+        paintSurah();
+        needAyah(list.map((_, i) => i + 1)).then(() => { card.querySelectorAll('.qa > .qn').forEach((e) => { const a = +e.parentNode.dataset.a; if (!hasAyah(a)) return; const [f, ch] = AYAH_AT.get(a); e.setAttribute('role', 'img'); e.setAttribute('aria-label', arD(a)); e.classList.add('qf'); e.style.fontFamily = `"${f}"`; e.textContent = ch; }); });
         [[s - 1, L('السابقة', 'Previous')], [s + 1, L('التالية', 'Next')]].forEach(([x, t]) => {
           if (x < 1 || x > 114) return;
           const b = document.createElement('button');
@@ -7862,6 +8059,7 @@ $('hdMode').addEventListener('click', () => { if (!H) return; const m = ['all', 
     const copy = (text, done) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => showToast(done), () => showToast(L('تعذّر النسخ', 'Could not copy')));
     document.querySelectorAll('[data-ayah-act]').forEach((b) => b.addEventListener('click', () => {
       const act = b.dataset.ayahAct, [s, a] = picked, plain = `﴿${Q.s[s - 1][3][a - 1]}﴾ [${Q.s[s - 1][0]}: ${arD(a)}]`;
+      if (act === 'rules') { $('ayahOverlay').classList.remove('open'); openRules(s, a); return; }
       if (act === 'copy') { copy(plain, L('نُسخت الآية', 'Ayah copied')); return; }
       if (act === 'share') {
         $('ayahOverlay').classList.remove('open');
@@ -7921,7 +8119,7 @@ $('hdMode').addEventListener('click', () => { if (!H) return; const m = ['all', 
     $('qdQari').addEventListener('click', () => openListen());
     $('apSub').addEventListener('click', () => { if (reading() && !R && !H) openListen(); });
     $('qdGo').addEventListener('click', () => { if (!Q || R) return; const p = herePage(), first = inPages() && pageOf(store.surah, store.ayah) !== p ? Q.pages[p - 1] : [store.surah, store.ayah]; play(ayahList(first, [115, 1]), store.rep); });
-    const SHEETS = ['indexOverlay', 'reciteOverlay', 'ayahOverlay', 'reportOverlay', 'pagerOverlay', 'listenOverlay', 'viewOverlay', 'tafsirOverlay', 'recsOverlay', 'mistakeOverlay'];
+    const SHEETS = ['indexOverlay', 'reciteOverlay', 'ayahOverlay', 'reportOverlay', 'pagerOverlay', 'listenOverlay', 'viewOverlay', 'tafsirOverlay', 'recsOverlay', 'mistakeOverlay', 'learnOverlay', 'rulesOverlay', 'lessonOverlay'];
     SHEETS.forEach((id) => {
       const ov = $(id);
       ov.addEventListener('click', (e) => { if ((e.target === ov && Date.now() > eatClick) || e.target.closest('[data-close-sheet]')) ov.classList.remove('open'); });
@@ -8739,6 +8937,285 @@ $('hdMode').addEventListener('click', () => { if (!H) return; const m = ['all', 
       audioOf(x.id).catch(() => null).then((b) => { if (shownS !== x) return; shownBlob = b; x.wait = false; drawReport(); });
     }
     const openRecs = () => { $('recsOverlay').classList.add('open'); $('recsBody').scrollTop = 0; drawRecs(); };
+    /* ---- tajweed rules, found from the signs of the mushaf itself (Hafs) ----
+       Returns [first letter, end, rule, following letter] with positions in the text of the ayah */
+    const tajweed = (() => {
+      const MARK = /[\u064B-\u0655\u0670\u06D6-\u06ED\u0640]/, STOP = /[\u06D6-\u06DB\u06E9\u06DE]/, HAMZA = 'ءأإؤئ', NAME = /^(أب|[وفبتأء])?ٱ?للهم?$/, TANWIN = /[\u064B-\u064D]/, VOWEL = /[\u064B-\u0650]/;
+      const OPENERS = /^(الٓمٓ|الٓمٓصٓ|الٓر|الٓمٓر|كٓهيعٓصٓ|طه|طسٓمٓ|طسٓ|يسٓ|صٓ|حمٓ|عٓسٓقٓ|قٓ|نٓ)/;
+      function letters(t) {
+        const out = []; let w = 0;
+        for (let i = 0; i < t.length;) {
+          const c = t[i];
+          if (c === ' ') { w += 1; i += 1; continue; }
+          if (c === '۞' || c === '۩') { i += 1; continue; }
+          let j = i + 1; while (j < t.length && MARK.test(t[j]) && t[j] !== '\u0670' && !(t[j] === '\u0640' && /[\u0670\u0654\u06E7\u06E8]/.test(t[j + 1] || ''))) j += 1;
+          /* a dagger alif, and a hamza on a line of its own, are letters */
+          let base = c; const m = t.slice(i + 1, j);
+          if (c === '\u0640') { base = t[i + 1] === '\u0654' ? 'ء' : t[i + 1] === '\u0670' ? '\u0670' : c; if (base === '\u0670') { j = i + 2; while (j < t.length && MARK.test(t[j]) && t[j] !== '\u0670' && t[j] !== '\u0640') j += 1; } }
+          out.push({ c: base, m: base === '\u0670' && c === '\u0640' ? t.slice(i + 2, j) : m, i, j, w }); i = j;
+        }
+        return out;
+      }
+      const has = (l, x) => Boolean(l) && l.m.includes(x), open = (l) => l && !VOWEL.test(l.m) && !has(l, '\u0651');
+      function find(t) {
+        const L1 = letters(t), out = [], put = (a, b, rule, next = '') => out.push([L1[a].i, L1[b].j, rule, next]), n = L1.length, muq = OPENERS.test(t.split(' ')[0]) || /^عٓسٓقٓ/.test(t);
+        if (!n) return out;
+        /* the next letter that is really said */
+        const after = (k, tan) => { let q = k + 1; if (tan && L1[q] && L1[q].w === L1[k].w && 'اى'.includes(L1[q].c) && !VOWEL.test(L1[q].m)) q += 1; while (L1[q] && (has(L1[q], '\u06DF') || (L1[q].c === '\u0640' && !L1[q].m))) q += 1; return q; };
+        for (let k = 0; k < n; k += 1) {
+          const l = L1[k], nx = L1[k + 1], pv = L1[k - 1], op = muq && l.w === 0;
+          if (op) { if (has(l, '\u0653')) put(k, k, 'madd6'); continue; }
+          const tan = TANWIN.test(l.m), noon = l.c === 'ن' && open(l) && !has(l, '\u06DF');
+          if (tan || noon) {
+            const q = after(k, tan), z = L1[q];
+            if (z && !(noon && has(l, '\u06DC')) && z.c !== 'ٱ') {
+              const c = 'أإؤئءآ'.includes(z.c) ? 'ء' : z.c, same = z.w === l.w;
+              const rule = 'ءهعحغخ'.includes(c) ? 'izhar' : c === 'ب' ? 'iqlab' : 'ينمو'.includes(c) || c === 'ى' ? (same ? 'izhar_word' : 'idgham_ghunnah') : 'لر'.includes(c) ? (same ? '' : 'idgham_plain') : 'اٰ'.includes(c) ? (z.c === 'ا' ? 'izhar' : '') : 'ikhfa';
+              if (rule) put(k, k, rule, c);
+            }
+          }
+          if (l.c === 'م' && open(l) && (has(l, '\u0652') || !l.m.replace(STOP, ''))) { const z = L1[k + 1]; if (z && z.c !== 'ٱ' && !has(z, '\u06DF')) put(k, k, z.c === 'ب' ? 'ikhfa_shafawi' : z.c === 'م' ? 'idgham_shafawi' : 'izhar_shafawi', z.c); }
+          if ('نم'.includes(l.c) && has(l, '\u0651')) put(k, k, 'ghunnah');
+          if ('قطبجد'.includes(l.c)) { if (has(l, '\u0652')) put(k, k, k === n - 1 ? 'qalqalah_big' : 'qalqalah'); else if (k === n - 1) put(k, k, 'qalqalah_big'); }
+          if (l.c === 'ل' && pv && pv.c === 'ٱ' && nx && nx.w === l.w) { const allah = nx.c === 'ل' && has(nx, '\u0651') && L1[k + 2] && L1[k + 2].c === 'ه'; if (!allah) { if (has(l, '\u0652')) put(k, k, 'lam_qamari', nx.c); else if (!l.m && has(nx, '\u0651')) put(k, k, 'lam_shamsi', nx.c); } }
+          if (l.c === 'ل' && has(l, '\u0651') && nx && nx.c === 'ه' && NAME.test(t.split(' ')[l.w].replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, ''))) { let q = k - 1; while (L1[q] && (L1[q].c === 'ل' && L1[q].w === l.w && !VOWEL.test(L1[q].m) || L1[q].c === 'ٱ' || 'اىوي'.includes(L1[q].c) && !VOWEL.test(L1[q].m))) q -= 1; put(k, k, L1[q] && /[\u0650\u064D]/.test(L1[q].m) ? 'lam_light' : L1[q] && TANWIN.test(L1[q].m) ? 'lam_light' : 'lam_heavy'); }
+          if (l.c === 'ٱ') put(k, k, 'wasl');
+          /* the long vowels */
+          const long = l.c === '\u0670' || (l.c === 'ا' && !VOWEL.test(l.m)) || (l.c === 'ى' || l.c === 'ي' || l.c === 'و') && !VOWEL.test(l.m) && !has(l, '\u0651');
+          if (has(l, '\u0653')) {
+            let q = k + 1; while (L1[q] && (has(L1[q], '\u06DF') || (L1[q].c === 'ا' && !L1[q].m && L1[q].w === l.w))) q += 1;
+            const z = L1[q], word = t.split(' ')[l.w];
+            if (z && (HAMZA.includes(z.c) || z.c === 'ٱ' && false)) put(k, k, z.w !== l.w || (/^۞?(وَ|فَ|أَ)?(يَـٰٓ|هَـٰٓ)/.test(word) && l.c === '\u0670' && k < 3 + L1.findIndex((y) => y.w === l.w)) ? 'munfasil' : 'muttasil');
+            else if (z && z.w === l.w) put(k, k, 'madd6');
+          } else if (long && pv && pv.w === l.w && k >= n - 3) {
+            const last = L1[n - 1]; let q = k + 1; while (L1[q] && has(L1[q], '\u06DF')) q += 1;
+            const v = (pv.m.match(/[\u064E-\u0650]/) || [''])[0], soft = 'ويى'.includes(l.c) && v === '\u064E' && has(l, '\u0652');
+            if (L1[q] === last && last.w === l.w && last !== l && !/\u064B/.test(last.m)) { if (soft) put(k, k, 'leen'); else if (!has(l, '\u0652') && (l.c === '\u0670' || l.c === 'ا' || v === (l.c === 'و' ? '\u064F' : '\u0650'))) put(k, k, 'arid'); }
+          }
+        }
+        return out;
+      }
+      return { find, letters };
+    })();
+    /* ===== Learning to read, and tajweed (Hafs, as taught by way of ash-Shatibiyyah) ===== */
+    const RULES = { /* name, name in English, colour group, lesson */
+      izhar: ['إظهار حلقي', 'Izhar', 7, 'izhar'], izhar_word: ['إظهار مطلق', 'Izhar in one word', 7, 'izhar'], idgham_ghunnah: ['إدغام بغنة', 'Idgham with ghunnah', 1, 'idgham'], idgham_plain: ['إدغام بغير غنة', 'Idgham without ghunnah', 6, 'idgham'],
+      iqlab: ['إقلاب', 'Iqlab', 2, 'iqlab'], ikhfa: ['إخفاء حقيقي', 'Ikhfa', 1, 'ikhfa'], ikhfa_shafawi: ['إخفاء شفوي', 'Ikhfa shafawi', 2, 'meem'], idgham_shafawi: ['إدغام شفوي', 'Idgham shafawi', 1, 'meem'], izhar_shafawi: ['إظهار شفوي', 'Izhar shafawi', 7, 'meem'],
+      ghunnah: ['غنة مشددة', 'Ghunnah', 1, 'ghunnah'], qalqalah: ['قلقلة صغرى', 'Small qalqalah', 3, 'qalqalah'], qalqalah_big: ['قلقلة كبرى', 'Big qalqalah', 3, 'qalqalah'],
+      muttasil: ['مد متصل', 'Joined madd', 4, 'hamzamadd'], munfasil: ['مد منفصل', 'Separate madd', 4, 'hamzamadd'], madd6: ['مد لازم', 'Necessary madd', 5, 'lazim'], arid: ['مد عارض للسكون', 'Madd before a stop', 8, 'arid'], leen: ['مد لين', 'Leen madd', 8, 'arid'],
+      lam_shamsi: ['لام شمسية', 'Sun lam', 6, 'lam'], lam_qamari: ['لام قمرية', 'Moon lam', 7, 'lam'], lam_heavy: ['لام مفخمة', 'Heavy lam', 3, 'name'], lam_light: ['لام مرققة', 'Light lam', 7, 'name'], wasl: ['همزة وصل', 'Joining hamza', 6, 'wasl']
+    };
+    const ruleName = (r) => L(RULES[r][0], RULES[r][1]);
+    /* signs that need no rule: found letter by letter */
+    const SIGN = {
+      fatha: (l) => l.m.includes('\u064E'), kasra: (l) => l.m.includes('\u0650'), damma: (l) => l.m.includes('\u064F'), tan_fath: (l) => l.m.includes('\u064B'), tan_kasr: (l) => l.m.includes('\u064D'), tan_damm: (l) => l.m.includes('\u064C'),
+      sukun: (l) => l.m.includes('\u0652'), shadda: (l) => l.m.includes('\u0651'), heavy: (l) => 'خصضغطقظ'.includes(l.c),
+      ra_heavy: (l) => l.c === 'ر' && /[\u064E\u064F]/.test(l.m), ra_light: (l) => l.c === 'ر' && l.m.includes('\u0650'),
+      natural: (l, k, a) => { const p = a[k - 1], n = a[k + 1]; if (!p || p.w !== l.w || !n || n.w !== l.w || !a[k + 2] || /[\u064B-\u0653\u06DF]/.test(l.m) || /[\u0651\u0652]/.test(n.m) || n.c === 'ٱ') return false; const v = (p.m.match(/[\u064E-\u0650]/) || [''])[0]; return (l.c === 'ا' || l.c === '\u0670') && v === '\u064E' || l.c === 'و' && v === '\u064F' || 'يى'.includes(l.c) && v === '\u0650'; },
+      stop_m: (l) => l.m.includes('\u06D8'), stop_sala: (l) => l.m.includes('\u06D6'), stop_qala: (l) => l.m.includes('\u06D7'), stop_j: (l) => l.m.includes('\u06DA'), stop_two: (l) => l.m.includes('\u06DB'), saktah: (l) => l.m.includes('\u06DC')
+    };
+    const spots = (t, r) => { if (SIGN[r]) { const a = tajweed.letters(t); const last = /^(fatha|kasra|damma|tan_|ra_)/.test(r) ? a.length - 1 : -1; return a.filter((l, k) => (last < 0 || k < last && !(k === last - 1 && r === 'tan_fath')) && SIGN[r](l, k, a)).map((l) => [l.i, l.j, r, '']); } return tajweed.find(t).filter((x) => x[2] === r); };
+
+    const ABC = [['ا', 'ألف', 'Alif', 'jawf'], ['ب', 'باء', 'Ba', 'lips'], ['ت', 'تاء', 'Ta', 'tip1'], ['ث', 'ثاء', 'Tha', 'tip3'], ['ج', 'جيم', 'Jim', 'mid'], ['ح', 'حاء', 'Ḥa', 'throat2'], ['خ', 'خاء', 'Kha', 'throat3'], ['د', 'دال', 'Dal', 'tip1'], ['ذ', 'ذال', 'Dhal', 'tip3'], ['ر', 'راء', 'Ra', 'ra'], ['ز', 'زاي', 'Zay', 'tip2'], ['س', 'سين', 'Sin', 'tip2'], ['ش', 'شين', 'Shin', 'mid'], ['ص', 'صاد', 'Ṣad', 'tip2'], ['ض', 'ضاد', 'Ḍad', 'side'], ['ط', 'طاء', 'Ṭa', 'tip1'], ['ظ', 'ظاء', 'Ẓa', 'tip3'], ['ع', 'عين', 'ʿAyn', 'throat2'], ['غ', 'غين', 'Ghayn', 'throat3'], ['ف', 'فاء', 'Fa', 'fa'], ['ق', 'قاف', 'Qaf', 'back1'], ['ك', 'كاف', 'Kaf', 'back2'], ['ل', 'لام', 'Lam', 'lam'], ['م', 'ميم', 'Mim', 'lips'], ['ن', 'نون', 'Nun', 'nun'], ['ه', 'هاء', 'Ha', 'throat1'], ['و', 'واو', 'Waw', 'lips'], ['ي', 'ياء', 'Ya', 'mid'], ['ء', 'همزة', 'Hamza', 'throat1']];
+    const PLACE = {
+      jawf: ['الجوف: فراغ الحلق والفم', 'The open space of the throat and mouth'], throat1: ['أقصى الحلق، مما يلي الصدر', 'The deepest part of the throat'], throat2: ['وسط الحلق', 'The middle of the throat'], throat3: ['أدنى الحلق، مما يلي الفم', 'The top of the throat, nearest the mouth'],
+      back1: ['أقصى اللسان مع ما فوقه من الحنك اللين', 'The very back of the tongue with the soft palate'], back2: ['أقصى اللسان، أسفل مخرج القاف قليلاً نحو الفم', 'The back of the tongue, slightly in front of Qaf'], mid: ['وسط اللسان مع ما فوقه من الحنك الأعلى', 'The middle of the tongue with the roof of the mouth'],
+      side: ['إحدى حافتي اللسان أو كلتاهما مع الأضراس العليا', 'One or both sides of the tongue with the upper molars'], lam: ['أدنى حافتي اللسان إلى طرفه مع لثة الأسنان العليا', 'The front edges of the tongue to its tip, with the upper gums'], nun: ['طرف اللسان مع لثة الثنيتين العليين، تحت مخرج اللام قليلاً', 'The tip of the tongue with the gums of the upper front teeth, just below Lam'], ra: ['طرف اللسان مع شيء من ظهره، قريباً من مخرج النون', 'The tip of the tongue with a little of its top, near Nun'],
+      tip1: ['طرف اللسان مع أصول الثنايا العليا', 'The tip of the tongue with the roots of the upper front teeth'], tip2: ['طرف اللسان فوق الثنايا السفلى، مع بقاء فرجة يسيرة', 'The tip of the tongue just above the lower front teeth, leaving a small gap'], tip3: ['طرف اللسان مع أطراف الثنايا العليا', 'The tip of the tongue with the edges of the upper front teeth'],
+      fa: ['باطن الشفة السفلى مع أطراف الثنايا العليا', 'The inside of the lower lip with the edges of the upper front teeth'], lips: ['الشفتان: تنطبقان في الباء والميم، وتنضمّان مع فرجة في الواو', 'Both lips: closed for Ba and Mim, rounded and slightly open for Waw']
+    };
+    /* id, titles, text, points [[label, text]…], letters, examples [rules], quiz */
+    const P = (ar, en) => ({ ar, en }), LESSONS = [
+      { part: P('أساس القراءة', 'Reading basics') },
+      { id: 'abc', t: P('الحروف ومخارجها', 'The letters and where they come from'), i: 'ا ب', p: P('العربية تُقرأ من اليمين إلى اليسار، ولكل حرف مخرج يخرج منه صوته. اضغط على الحرف لتعرف اسمه ومخرجه، وتسمعه في آية.', 'Arabic is read from right to left, and every letter has its own point of sound. Tap a letter to see its name and place, and to hear it in an ayah.'), abc: true, q: 'abc' },
+      { id: 'harakat', t: P('الحركات الثلاث', 'The three short vowels'), i: 'بَ بِ بُ', p: P('الحركة صوت قصير يُنطق مع الحرف، ومقدارها ثابت لا يُمطّ.', 'A short vowel is said with its letter. It has a fixed length and is never stretched.'), l: [['بَ', P('فتحة: يُفتح الفم', 'Fatha: “a”, the mouth opens')], ['بِ', P('كسرة: يُخفض الفك السفلي', 'Kasra: “i”, the lower jaw drops')], ['بُ', P('ضمة: تُضم الشفتان', 'Damma: “u”, the lips round')]], x: ['fatha', 'kasra', 'damma'], q: 'sign' },
+      { id: 'tanwin', t: P('التنوين', 'Tanwin'), i: 'بً بٍ بٌ', p: P('نون ساكنة زائدة تُنطق في آخر الاسم عند الوصل ولا تُكتب نوناً، ورمزها تكرار الحركة. وعند الوقف تسقط، إلا تنوين الفتح فيُوقف عليه بالألف، ما لم يكن على تاء مربوطة.', 'An extra “n” sound at the end of a noun when you read on. It is written by doubling the vowel. When you stop it drops; double fatha becomes a long “a”, unless it is on a round ta (ة).'), l: [['بً', P('تنوين فتح: بَنْ', 'Double fatha: “ban”')], ['بٍ', P('تنوين كسر: بِنْ', 'Double kasra: “bin”')], ['بٌ', P('تنوين ضم: بُنْ', 'Double damma: “bun”')]], x: ['tan_fath', 'tan_kasr', 'tan_damm'], q: 'sign' },
+      { id: 'sukun', t: P('السكون والشدة', 'Sukun and shadda'), i: 'بْ بّ', p: P('الحرف الساكن يُنطق بلا حركة. والحرف المشدد حرفان: الأول ساكن والثاني متحرك، فأعطه حقه ولا تخفّفه.', 'A letter with sukun has no vowel. A letter with shadda is two letters: the first silent, the second with a vowel. Give it its full weight.'), l: [['بْ', P('سكون', 'Sukun: no vowel')], ['بّ', P('شدة: حرف مضاعف', 'Shadda: a doubled letter')]], x: ['sukun', 'shadda'], q: 'sign' },
+      { id: 'natural', t: P('حروف المد', 'The long vowels'), i: 'ا و ي', p: P('ثلاثة حروف يمتد بها الصوت: الألف وقبلها فتحة، والواو الساكنة وقبلها ضمة، والياء الساكنة وقبلها كسرة. فإن لم يأت بعدها همز ولا سكون فهو المد الطبيعي، ومقداره حركتان.', 'Three letters stretch the sound: alif after fatha, silent waw after damma, silent ya after kasra. With no hamza or sukun after them this is the natural madd: two counts.'), n: P('الحركتان زمن قبض الإصبع وبسطه بتوسط.', 'Two counts is about the time to close and open a finger at a calm pace.'), x: ['natural'], q: ['natural', 'muttasil', 'munfasil', 'madd6'] },
+      { id: 'lam', t: P('اللام الشمسية والقمرية', 'Sun and moon lam'), i: 'ال', p: P('لام «ال» تُنطق واضحة مع الحروف القمرية، ولا تُنطق مع الشمسية بل يُشدد الحرف الذي بعدها.', 'The lam of “al-” is said clearly before moon letters. Before sun letters it is silent and the next letter is doubled.'), l: [['قمرية', P('ابغ حجك وخف عقيمه: ا ب غ ح ج ك و خ ف ع ق ي م هـ', 'Moon: ا ب غ ح ج ك و خ ف ع ق ي م هـ')], ['شمسية', P('ت ث د ذ ر ز س ش ص ض ط ظ ل ن', 'Sun: ت ث د ذ ر ز س ش ص ض ط ظ ل ن')]], x: ['lam_qamari', 'lam_shamsi'], q: ['lam_qamari', 'lam_shamsi'] },
+      { id: 'wasl', t: P('همزة الوصل', 'The joining hamza'), i: 'ٱ', p: P('همزة تُنطق إذا بدأت بالكلمة، وتسقط إذا وصلتها بما قبلها. وعلامتها في المصحف ٱ.', 'A hamza you say when you begin with the word and drop when you join it to the word before. The mushaf writes it ٱ.'), l: [['ٱلْـ', P('في «ال»: تبدأ بالفتح', 'In “al-”: begin with “a”')], ['فعل', P('في الفعل: تبدأ بالضم إن كان ثالثه مضموماً ضماً أصلياً، وإلا فبالكسر', 'In verbs: begin with “u” if the third letter has an original damma, otherwise “i”')], ['اسم', P('في الأسماء مثل ٱسْم وٱبْن: تبدأ بالكسر', 'In nouns such as ism and ibn: begin with “i”')]], x: ['wasl'], q: 'wasl' },
+      { part: P('أحكام النون والميم', 'Nun and mim') },
+      { id: 'izhar', t: P('الإظهار', 'Izhar: clear'), i: 'نْ', p: P('إذا جاء بعد النون الساكنة أو التنوين حرف من حروف الحلق الستة، تُنطق النون واضحة من غير غنة زائدة.', 'When silent nun or tanwin is followed by one of the six throat letters, the nun is said clearly with no extra ghunnah.'), c: 'ء ه ع ح غ خ', n: P('وفي أربع كلمات تجتمع النون والواو أو الياء في كلمة واحدة فتُظهر أيضاً: الدنيا، بنيان، صنوان، قنوان.', 'In four words nun meets waw or ya inside one word and also stays clear: dunya, bunyan, sinwan, qinwan.'), x: ['izhar', 'izhar_word'], q: ['izhar', 'idgham_ghunnah', 'iqlab', 'ikhfa'] },
+      { id: 'idgham', t: P('الإدغام', 'Idgham: merging'), i: 'نّ', p: P('إذا جاء بعد النون الساكنة أو التنوين في كلمة أخرى حرف من «يرملون»، دخلت النون في الحرف الذي بعدها وصارا حرفاً مشدداً.', 'When silent nun or tanwin meets one of ي ر م ل و ن at the start of the next word, the nun merges into that letter.'), l: [['ي ن م و', P('بغنة مقدار حركتين', 'With ghunnah, two counts')], ['ل ر', P('بغير غنة', 'Without ghunnah')]], x: ['idgham_ghunnah', 'idgham_plain'], q: ['idgham_ghunnah', 'idgham_plain', 'izhar', 'ikhfa'] },
+      { id: 'iqlab', t: P('الإقلاب', 'Iqlab: changing'), i: 'نۢ', p: P('إذا جاءت الباء بعد النون الساكنة أو التنوين، قُلبت النون ميماً مخفاة مع غنة مقدار حركتين. وعلامتها في المصحف ميم صغيرة.', 'When ba follows silent nun or tanwin, the nun turns into a light mim with ghunnah for two counts. The mushaf marks it with a small mim.'), c: 'ب', x: ['iqlab'], q: ['iqlab', 'ikhfa', 'izhar', 'idgham_plain'] },
+      { id: 'ikhfa', t: P('الإخفاء', 'Ikhfa: hiding'), i: 'ں', p: P('مع بقية الحروف، وهي خمسة عشر، تُنطق النون بين الإظهار والإدغام من غير تشديد، مع غنة مقدار حركتين، ويتهيأ الفم لمخرج الحرف التالي.', 'Before the remaining fifteen letters the nun is said between clear and merged, with no doubling and two counts of ghunnah, while the mouth prepares for the next letter.'), c: 'ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك', x: ['ikhfa'], q: ['ikhfa', 'izhar', 'iqlab', 'idgham_ghunnah'] },
+      { id: 'meem', t: P('الميم الساكنة', 'Silent mim'), i: 'مْ', p: P('للميم الساكنة ثلاثة أحكام بحسب الحرف الذي بعدها.', 'Silent mim has three cases, depending on the next letter.'), l: [['ب', P('إخفاء شفوي مع غنة', 'Ikhfa shafawi, with ghunnah')], ['م', P('إدغام شفوي مع غنة', 'Idgham shafawi, with ghunnah')], ['غيرهما', P('إظهار شفوي، ويُعتنى به عند الواو والفاء', 'Any other letter: said clearly, with extra care before waw and fa')]], x: ['ikhfa_shafawi', 'idgham_shafawi', 'izhar_shafawi'], q: ['ikhfa_shafawi', 'idgham_shafawi', 'izhar_shafawi'] },
+      { id: 'ghunnah', t: P('النون والميم المشددتان', 'Doubled nun and mim'), i: 'نّ مّ', p: P('الغنة صوت يخرج من الخيشوم. وكل نون أو ميم مشددة تُغنّ مقدار حركتين.', 'Ghunnah is a sound that comes through the nose. Every nun or mim with shadda holds it for two counts.'), n: P('اختبر نفسك: إذا أغلقت أنفك انقطع صوت الغنة.', 'Check yourself: if you close your nose, the ghunnah stops.'), x: ['ghunnah'], q: ['ghunnah', 'izhar_shafawi', 'ikhfa', 'qalqalah'] },
+      { part: P('صفات الحروف', 'How letters sound') },
+      { id: 'qalqalah', t: P('القلقلة', 'Qalqalah: the echo'), i: 'قْ', p: P('خمسة حروف إذا سكنت اهتزّ مخرجها فسُمعت لها نبرة قوية، من غير أن تصير حركة.', 'Five letters give a light bounce when they have no vowel. It must not turn into a vowel.'), c: 'ق ط ب ج د', l: [['صغرى', P('في وسط الكلام', 'Small: in the middle')], ['كبرى', P('عند الوقف على آخر الكلمة، وهي أوضح', 'Big: when you stop on it, more clearly')]], x: ['qalqalah', 'qalqalah_big'], q: ['qalqalah', 'qalqalah_big', 'ghunnah', 'ikhfa'] },
+      { id: 'heavy', t: P('الحروف المفخمة', 'Heavy letters'), i: 'خ ص', p: P('سبعة حروف يرتفع معها أقصى اللسان فيمتلئ الفم بصداها، وهي مفخمة دائماً. وبقية الحروف مرققة، إلا الألف واللام والراء فلها أحوال، والألف تتبع ما قبلها.', 'With seven letters the back of the tongue rises and the mouth fills with sound: they are always heavy. The rest are light, except alif, lam and ra, which vary. Alif follows the letter before it.'), c: 'خ ص ض غ ط ق ظ', n: P('يجمعها قولك: خُصّ ضغطٍ قِظ.', 'They are gathered in the phrase خُصّ ضغطٍ قِظ.'), x: ['heavy'], q: 'heavy' },
+      { id: 'ra', t: P('الراء', 'The letter ra'), i: 'ر', p: P('تُفخم الراء وتُرقق بحسب حركتها وما قبلها.', 'Ra is heavy or light depending on its vowel and what comes before it.'), l: [['مفخمة', P('إذا فُتحت أو ضُمت، أو سكنت بعد فتح أو ضم', 'Heavy: with fatha or damma, or silent after fatha or damma')], ['مرققة', P('إذا كُسرت، أو سكنت بعد كسر أصلي ولم يأت بعدها حرف مفخم في الكلمة نفسها', 'Light: with kasra, or silent after an original kasra with no heavy letter after it in the same word')]], n: P('مثال الاستثناء: قِرْطَاس ومِرْصَاد، فالراء فيهما مفخمة لأن بعدها حرفاً مفخماً مفتوحاً.', 'The exception: in قِرْطَاس and مِرْصَاد ra is heavy, because a heavy letter with fatha follows.'), x: ['ra_heavy', 'ra_light'], q: 'ra' },
+      { id: 'name', t: P('لام لفظ الجلالة', 'The lam in “Allah”'), i: 'الله', p: P('تُفخم اللام في اسم «الله» إذا سبقها فتح أو ضم، وتُرقق إذا سبقها كسر.', 'The lam in the name “Allah” is heavy after fatha or damma, and light after kasra.'), x: ['lam_heavy', 'lam_light'], q: ['lam_heavy', 'lam_light'] },
+      { part: P('المدود', 'The long madds') },
+      { id: 'hamzamadd', t: P('المد المتصل والمنفصل', 'Madd before hamza'), i: 'آء', p: P('إذا جاءت الهمزة بعد حرف المد زاد المد على حركتين.', 'When hamza follows a long vowel, the madd is longer than two counts.'), l: [['متصل', P('حرف المد والهمزة في كلمة واحدة: ٤ أو ٥ حركات وجوباً', 'Joined: in the same word, 4 or 5 counts, required')], ['منفصل', P('حرف المد في آخر كلمة والهمزة في أول التي تليها: ٤ أو ٥ حركات', 'Separate: at the end of a word with hamza starting the next, 4 or 5 counts')]], n: P('اختر مقداراً واحداً والتزم به في القراءة كلها.', 'Choose one length and keep to it throughout.'), x: ['muttasil', 'munfasil'], q: ['muttasil', 'munfasil', 'madd6', 'natural'] },
+      { id: 'lazim', t: P('المد اللازم', 'The necessary madd'), i: 'آلّ', p: P('إذا جاء بعد حرف المد سكون أصلي أو شدة في الكلمة نفسها، يُمد ست حركات دائماً. ومنه أكثر حروف أوائل السور مثل الٓمٓ.', 'When a true sukun or shadda follows the long vowel in the same word, it is always six counts. Most of the letters that open surahs, such as Alif Lam Mim, are read this way.'), x: ['madd6'], q: ['madd6', 'muttasil', 'munfasil', 'natural'] },
+      { id: 'arid', t: P('المد العارض والمد اللين', 'Madd when you stop'), i: 'ينْ', p: P('إذا وقفت على كلمة وقبل حرفها الأخير حرف مد، فلك أن تمده ٢ أو ٤ أو ٦ حركات. وإن كان الذي قبله واواً أو ياءً ساكنة بعد فتح، فهو مد اللين، وله المقادير نفسها.', 'If you stop on a word with a long vowel before its last letter, you may hold it 2, 4 or 6 counts. If it is a silent waw or ya after fatha, it is the leen madd, with the same choices.'), n: P('هذا عند الوقف فقط. فإذا وصلت عاد العارض إلى حركتين، وذهب مد اللين.', 'Only when you stop. If you read on, the first returns to two counts and the leen is not stretched.'), x: ['arid', 'leen'], q: ['arid', 'muttasil', 'munfasil', 'madd6'] },
+      { part: P('الوقف والأداء', 'Stopping and reciting') },
+      { id: 'signs', t: P('علامات الوقف', 'The stopping signs'), i: 'ۚ', p: P('علامات صغيرة فوق السطر ترشدك إلى مواضع الوقف.', 'Small signs above the line guide you on where to stop.'), l: [['ـۘ', P('وقف لازم', 'You must stop')], ['ـۗ', P('الوقف أولى مع جواز الوصل', 'Stopping is better, but you may go on')], ['ـۚ', P('جائز: الوقف والوصل سواء', 'Either: stopping and going on are equal')], ['ـۖ', P('الوصل أولى مع جواز الوقف', 'Going on is better, but you may stop')], ['ـۛ ـۛ', P('تعانق الوقف: إذا وقفت على أحد الموضعين فلا تقف على الآخر', 'Paired: if you stop at one, do not stop at the other')], ['ـۜ', P('سكتة لطيفة بلا تنفس', 'A brief silence without a breath')]], big: true, x: ['stop_j', 'stop_sala', 'stop_qala', 'stop_m', 'stop_two', 'saktah'], q: 'stops' },
+      { id: 'stop', t: P('كيف تقف على الكلمة', 'How to stop on a word'), i: 'ـهْ', p: P('لا يُوقف على حركة كاملة، بل يتغير آخر الكلمة عند الوقف.', 'You do not stop on a full vowel: the end of the word changes when you stop.'), l: [['حركة', P('الفتحة والضمة والكسرة تصير سكوناً', 'Any short vowel becomes sukun')], ['ـٌ ـٍ', P('تنوين الضم والكسر يصير سكوناً', 'Double damma and double kasra become sukun')], ['ـًا', P('تنوين الفتح يصير ألفاً', 'Double fatha becomes a long “a”')], ['ة', P('التاء المربوطة تصير هاءً ساكنة، ولو كانت منونة بالفتح', 'Round ta becomes a silent “h”, even with double fatha')]], n: P('إن انقطع نفسك في موضع لا يتم به المعنى فقف، ثم ارجع كلمة أو أكثر وابدأ بما يستقيم معه المعنى.', 'If you run out of breath where the meaning is incomplete, stop, then go back a word or more and restart where it makes sense.'), q: 'stop' },
+      { id: 'adab', t: P('الاستعاذة والبسملة والترتيل', 'Beginning, and a calm pace'), i: '﷽', p: P('قال الله تعالى: ﴿وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا﴾. والترتيل قراءة متأنية تُعطي كل حرف حقه مع تدبر المعنى.', 'Allah says in al-Muzzammil 73:4 to recite the Quran with tartil: calmly, giving each letter its due and thinking about the meaning.'), l: [['١', P('ابدأ بالاستعاذة عند بداية القراءة', 'Begin your reading with the isti’adha')], ['٢', P('اقرأ البسملة في أول كل سورة إلا سورة التوبة', 'Say the basmala at the start of every surah except at-Tawbah')], ['٣', P('إن بدأت من وسط السورة فأنت مخيّر في البسملة بعد الاستعاذة', 'If you begin in the middle of a surah, the basmala after the isti’adha is your choice')], ['٤', P('استمع إلى قارئ متقن وقلّده، واقرأ على معلّم', 'Listen to a skilled reciter and copy him, and read to a teacher')]], q: 'adab' }
+    ];
+    const LES = LESSONS.filter((x) => x.id), lessonOf = (id) => LES.find((x) => x.id === id), tr = (o) => (isEn() ? o.en : o.ar);
+
+    /* ---- examples: real ayahs, short ones first, from surahs that most people know ---- */
+    const sample = new Map();
+    function samples(rule) {
+      if (sample.has(rule)) return sample.get(rule);
+      const out = [], order = [1, ...Array.from({ length: 37 }, (_, i) => 114 - i), ...Array.from({ length: 75 }, (_, i) => 77 - i)];
+      for (const s of order) {
+        if (s === 77 && out.length >= 14 || out.length >= 60) break;
+        Q.s[s - 1][3].forEach((t, i) => { if (t.length > 230 && out.length > 5) return; const seen = new Set(); spots(t, rule).forEach((x) => { const w = t.slice(0, x[0]).split(' ').length - 1; if (seen.has(w)) return; seen.add(w); out.push({ s, a: i + 1, w, x, len: t.length }); }); });
+      }
+      sample.set(rule, out); return out;
+    }
+    /* a few words around the place */
+    function piece(e) {
+      const t = Q.s[e.s - 1][3][e.a - 1], w = t.split(' '), from = Math.max(0, e.w - (e.w === w.length - 1 ? 2 : 1)), to = Math.min(w.length - 1, e.w + 1), off = w.slice(0, from).join(' ').length + (from ? 1 : 0);
+      return { text: w.slice(from, to + 1).join(' '), at: [e.x[0] - off, e.x[1] - off] };
+    }
+    const canPaint = Boolean(window.CSS && CSS.highlights && window.Highlight), PAINT = {};
+    if (canPaint) for (let i = 1; i <= 8; i += 1) { PAINT[i] = new Highlight(); CSS.highlights.set(`tj${i}`, PAINT[i]); }
+    /* colours letters inside running text without breaking the joins between them */
+    function paintLetters(el, ranges) {
+      const n = el.firstChild; if (!n) return;
+      if (canPaint) { ranges.forEach(([a, b, g]) => { const r = new Range(); r.setStart(n, a); r.setEnd(n, b); r.root = el; PAINT[g].add(r); }); return; }
+      const t = n.data, words = new Map(); ranges.forEach(([a, , g]) => words.set(t.slice(0, a).split(' ').length - 1, g));
+      el.innerHTML = t.split(' ').map((w, i) => (words.has(i) ? `<span class="tjw tjw${words.get(i)}">${w}</span>` : w)).join(' ');
+    }
+    const wipePaint = () => { if (canPaint) Object.values(PAINT).forEach((h) => h.forEach((r) => { if (!r.startContainer.isConnected || r.collapsed) h.delete(r); })); };
+    const quranP = (text, cls = 'tj-text') => { const p = document.createElement('p'); p.className = cls; p.lang = 'ar'; p.dir = 'rtl'; p.textContent = text; return p; };
+
+    function exampleCard(e, group, label = '') {
+      const d = document.createElement('div'), g = piece(e), p = quranP(g.text); d.className = 'tj-ex';
+      if (label) { const b = document.createElement('b'); b.className = `tj-tag g${group}`; b.textContent = label; d.appendChild(b); }
+      d.appendChild(p); paintLetters(p, [[...g.at, group]]);
+      const r = document.createElement('div'); r.className = 'tj-acts';
+      r.innerHTML = `<small>${surahName(e.s)} · ${num(e.a)}</small><button type="button" data-x="hear">${svg('<path d="M7 4.5v15l12-7.5z"/>')}${L('اسمعها', 'Hear it')}</button><button type="button" data-x="try">${ICO.mic}${L('جرّبها', 'Try it')}</button>`;
+      r.addEventListener('click', (ev) => { const b = ev.target.closest('[data-x]'); if (!b) return; if (b.dataset.x === 'hear') { store.surah = e.s; listen(e.s, e.a, e.a); return; } ['lessonOverlay', 'learnOverlay', 'rulesOverlay'].forEach((x) => $(x).classList.remove('open')); if (reading()) stopAll(); openSurah(e.s, e.a); reciteFrom(e.a, e.a); });
+      d.appendChild(r); return d;
+    }
+    const pickSome = (l, n) => { const c = l.slice(), out = []; while (c.length && out.length < n) out.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]); return out; };
+    const mixed = (l) => pickSome(l, l.length);
+    const groupOf = (r) => (RULES[r] ? RULES[r][2] : /kasr|light|sala|natural/.test(r) ? 3 : /damm|qala|two/.test(r) ? 4 : 1);
+    const SIGN_NAME = { fatha: ['فتحة', 'Fatha'], kasra: ['كسرة', 'Kasra'], damma: ['ضمة', 'Damma'], tan_fath: ['تنوين فتح', 'Double fatha'], tan_kasr: ['تنوين كسر', 'Double kasra'], tan_damm: ['تنوين ضم', 'Double damma'], sukun: ['سكون', 'Sukun'], shadda: ['شدة', 'Shadda'], heavy: ['حرف مفخم', 'Heavy letter'], ra_heavy: ['راء مفخمة', 'Heavy ra'], ra_light: ['راء مرققة', 'Light ra'], natural: ['مد طبيعي', 'Natural madd'], stop_m: ['وقف لازم', 'You must stop'], stop_sala: ['الوصل أولى', 'Going on is better'], stop_qala: ['الوقف أولى', 'Stopping is better'], stop_j: ['وقف جائز', 'Either is fine'], stop_two: ['تعانق الوقف', 'Paired signs'], saktah: ['سكتة', 'A brief silence'] };
+    const anyName = (r) => (RULES[r] ? ruleName(r) : L(...SIGN_NAME[r]));
+
+    /* ---- the list of lessons ---- */
+    const doneCount = () => LES.filter((x) => (store.learn || {})[x.id] >= 4).length;
+    function drawLearn() {
+      const body = $('learnBody'), done = doneCount(), next = LES.find((x) => !((store.learn || {})[x.id] >= 4)) || LES[0]; let k = 0, html = '';
+      html = `<div class="le-top"><div class="le-bar"><i style="width:${(done / LES.length) * 100}%"></i></div><p>${done ? L(`أتممت ${num(done)} من ${num(LES.length)} درساً`, `${done} of ${LES.length} lessons done`) : L('دروس قصيرة بأمثلة من القرآن، تسمعها وتجرّبها بصوتك.', 'Short lessons with examples from the Quran, to hear and to try with your own voice.')}</p><button type="button" class="btn btn-primary" data-lesson="${next.id}">${done ? L('تابع', 'Continue') : L('ابدأ', 'Start')}: ${tr(next.t)}</button></div>`;
+      LESSONS.forEach((x) => {
+        if (x.part) { html += `<h4 class="le-part">${tr(x.part)}</h4>`; return; }
+        k += 1; const best = (store.learn || {})[x.id];
+        html += `<button type="button" class="le-row${best >= 4 ? ' done' : ''}" data-lesson="${x.id}"><i lang="ar" dir="rtl">${x.i}</i><span><b>${num(k)}. ${tr(x.t)}</b><small>${best >= 4 ? L('أتممته', 'Done') : best !== undefined ? L(`أفضل نتيجة: ${num(best)} من ${num(5)}`, `Best: ${best} of 5`) : L('لم تبدأه بعد', 'Not started')}</small></span><em aria-hidden="true">${best >= 4 ? '✓' : isEn() ? '›' : '‹'}</em></button>`;
+      });
+      body.innerHTML = `${html}<p class="le-note">${L('على رواية حفص عن عاصم من طريق الشاطبية. هذه الدروس تعينك على البداية، ويبقى الأخذ عن معلّم متقن هو الأصل.', 'For the reading of Hafs from Asim, by way of ash-Shatibiyyah. These lessons help you begin; learning from a qualified teacher remains the way to master it.')}</p>`;
+    }
+    const openLearn = () => { drawLearn(); $('learnOverlay').classList.add('open'); };
+    $('learnBody').addEventListener('click', (e) => { const b = e.target.closest('[data-lesson]'); if (b) openLesson(b.dataset.lesson); });
+    let lessonNow = null;
+    function openLesson(id) {
+      const x = lessonNow = lessonOf(id), body = $('lessonBody');
+      $('lessonHeading').textContent = tr(x.t); body.innerHTML = '';
+      const add = (html, cls = '') => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; body.appendChild(d); return d; };
+      add(`<p>${tr(x.p)}</p>`, 'le-text');
+      if (x.c) add(x.c.split(' ').map((c) => `<b>${c}</b>`).join(''), 'le-letters');
+      if (x.l) add(x.l.map(([a, b]) => `<div><b lang="ar" dir="rtl">${a}</b><span>${tr(b)}</span></div>`).join(''), `le-points${x.big ? ' big' : ''}`);
+      if (x.n) add(`<p>${tr(x.n)}</p>`, 'le-tip');
+      if (x.abc) drawAbc(body);
+      if (x.x) {
+        const h = add(`<h4>${L('أمثلة من القرآن', 'Examples from the Quran')}</h4><button type="button" class="le-more">${L('أمثلة أخرى', 'More examples')}</button>`, 'le-head'), box = add('', 'le-exs');
+        const fill = (first) => { box.innerHTML = ''; wipePaint(); const each = x.x.length > 3 ? 1 : x.x.length > 1 ? 2 : 4; x.x.forEach((r) => { const all = samples(r); (first ? all.slice().sort((a, b) => a.len - b.len).filter((e, i, l) => (r !== 'madd6' || e.a > 1) && l.findIndex((o) => piece(o).text === piece(e).text) === i).slice(0, 12).filter((_, i) => i % 3 === 0).slice(0, each) : pickSome(all, each)).forEach((e) => box.appendChild(exampleCard(e, groupOf(r), anyName(r)))); }); };
+        h.querySelector('button').addEventListener('click', () => fill(false)); fill(true);
+      }
+      const go = add(`<button type="button" class="btn btn-primary">${L('اختبر نفسك', 'Test yourself')}</button>`, 'le-end'); go.firstChild.addEventListener('click', () => quiz(x));
+      $('lessonOverlay').classList.add('open'); body.scrollTop = 0;
+    }
+    function drawAbc(body) {
+      const g = document.createElement('div'), d = document.createElement('div'); g.className = 'abc'; g.dir = 'rtl'; d.className = 'abc-one';
+      const show = (k) => {
+        const [c, ar, en, pl] = ABC[k]; g.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+        const heavy = 'خصضغطقظ'.includes(c), join = !'اأدذرزوء'.includes(c);
+        d.innerHTML = `<div class="abc-big" lang="ar">${c}</div><div><h4>${L(ar, en)}</h4><p>${L(...PLACE[pl])}</p><p class="abc-forms" lang="ar" dir="rtl">${c === 'ء' ? 'ء أ ؤ ئ' : join ? `${c}ـ ـ${c}ـ ـ${c}` : `${c} ـ${c}`}</p>${heavy ? `<small class="tj-tag g3">${L('مفخم دائماً', 'Always heavy')}</small>` : 'قطبجد'.includes(c) ? `<small class="tj-tag g3">${L('حرف قلقلة', 'Qalqalah letter')}</small>` : ''}</div>`;
+        const want = (l) => (c === 'ء' ? 'ءأإؤئ'.includes(l.c) : c === 'ا' ? l.c === 'ا' && !/[\u064B-\u0652\u06DF]/.test(l.m) : c === 'ي' ? l.c === 'ي' && /[\u064E-\u0651]/.test(l.m) : c === 'و' ? l.c === 'و' && /[\u064E-\u0651]/.test(l.m) : l.c === c && l.m.replace(/[\u06D6-\u06ED]/g, ''));
+        for (let s = 114; s > 0; s -= 1) { const i = Q.s[s - 1][3].findIndex((t) => t.length < 90 && tajweed.letters(t).some(want)); if (i >= 0) { const t = Q.s[s - 1][3][i], l = tajweed.letters(t).find(want); d.appendChild(exampleCard({ s, a: i + 1, w: l.w, x: [l.i, l.j] }, 1)); break; } }
+      };
+      g.innerHTML = ABC.map(([c]) => `<button type="button" lang="ar">${c}</button>`).join(''); [...g.children].forEach((b, i) => b.addEventListener('click', () => { show(i); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+      body.append(g, d); show(0);
+    }
+
+    /* ---- five questions ---- */
+    const ASK5 = {
+      stop: [[P('كيف تقف على كلمة «رَحْمَةً»؟', 'How do you stop on رَحْمَةً?'), P('رَحْمَهْ', 'raḥmah'), P('رَحْمَتَا', 'raḥmatā'), P('رَحْمَتَنْ', 'raḥmatan')], [P('كيف تقف على كلمة «عَلِيمًا»؟', 'How do you stop on عَلِيمًا?'), P('عَلِيمَا', 'ʿalīmā'), P('عَلِيمْ', 'ʿalīm'), P('عَلِيمَنْ', 'ʿalīman')], [P('كيف تقف على كلمة «نَسْتَعِينُ»؟', 'How do you stop on نَسْتَعِينُ?'), P('نَسْتَعِينْ', 'nastaʿīn'), P('نَسْتَعِينُ', 'nastaʿīnu'), P('نَسْتَعِينُو', 'nastaʿīnū')], [P('ماذا يصير تنوين الضم عند الوقف؟', 'What does double damma become when you stop?'), P('سكوناً', 'Sukun'), P('واواً', 'A waw'), P('ألفاً', 'An alif')], [P('انقطع نفسك قبل تمام المعنى. ماذا تفعل؟', 'You run out of breath before the meaning is complete. What do you do?'), P('أقف ثم أرجع وأبدأ بما يستقيم معناه', 'Stop, go back, and restart where it makes sense'), P('أتابع من الكلمة التالية مباشرة', 'Go on from the next word'), P('أبدأ السورة من أولها', 'Start the surah again')]],
+      adab: [[P('أي سورة لا تُقرأ البسملة في أولها؟', 'Which surah does not begin with the basmala?'), P('التوبة', 'At-Tawbah'), P('النمل', 'An-Naml'), P('الأنفال', 'Al-Anfal')], [P('بماذا تبدأ قراءتك؟', 'What do you begin your reading with?'), P('بالاستعاذة', 'The isti’adha'), P('بالتكبير', 'The takbir'), P('بالحمد', 'Al-hamd')], [P('ما الترتيل؟', 'What is tartil?'), P('قراءة متأنية تعطي كل حرف حقه', 'Calm reading that gives each letter its due'), P('قراءة سريعة', 'Fast reading'), P('القراءة بصوت مرتفع', 'Reading loudly')], [P('بدأت من وسط السورة. ما حكم البسملة بعد الاستعاذة؟', 'You begin in the middle of a surah. What about the basmala after the isti’adha?'), P('أنت مخيّر', 'It is your choice'), P('واجبة', 'Required'), P('ممنوعة', 'Not allowed')], [P('ما أفضل طريق لإتقان التجويد؟', 'What is the best way to master tajweed?'), P('القراءة على معلّم متقن', 'Reading to a qualified teacher'), P('حفظ أسماء الأحكام فقط', 'Only memorising the names of the rules'), P('القراءة الصامتة', 'Reading silently')]],
+      wasl: [[P('متى تُنطق همزة الوصل؟', 'When is the joining hamza said?'), P('عند البدء بالكلمة', 'When you begin with the word'), P('عند وصلها بما قبلها', 'When you join it to the word before'), P('دائماً', 'Always')], [P('كيف تبدأ بكلمة «ٱلْحَمْدُ»؟', 'How do you begin ٱلْحَمْدُ?'), P('أَلْحمد (بالفتح)', 'al-ḥamd'), P('إِلْحمد (بالكسر)', 'il-ḥamd'), P('أُلْحمد (بالضم)', 'ul-ḥamd')], [P('كيف تبدأ بكلمة «ٱهْدِنَا»؟', 'How do you begin ٱهْدِنَا?'), P('إِهْدنا (بالكسر)', 'ihdinā'), P('أَهْدنا (بالفتح)', 'ahdinā'), P('أُهْدنا (بالضم)', 'uhdinā')], [P('كيف تبدأ بكلمة «ٱدْخُلُوا»؟', 'How do you begin ٱدْخُلُوا?'), P('أُدْخلوا (بالضم)', 'udkhulū'), P('إِدْخلوا (بالكسر)', 'idkhulū'), P('أَدْخلوا (بالفتح)', 'adkhulū')], [P('كيف تُكتب همزة الوصل في المصحف؟', 'How does the mushaf write the joining hamza?'), P('ٱ', 'ٱ'), P('أ', 'أ'), P('ء', 'ء')]]
+    };
+    function questions(x) {
+      const pool = Array.isArray(x.q) ? x.q : { sign: x.x, stops: ['stop_j', 'stop_sala', 'stop_qala', 'stop_m'], ra: ['ra_heavy', 'ra_light'] }[x.q];
+      if (ASK5[x.q]) return mixed(ASK5[x.q]).map(([q, good, ...bad]) => ({ q: tr(q), good: tr(good), opts: mixed([good, ...bad].map(tr)) }));
+      if (x.q === 'abc') return pickSome(ABC.slice(1), 5).map(([c, ar, en, pl]) => { const o = pickSome(Object.keys(PLACE).filter((k) => k !== pl && !(c === 'و' && k === 'jawf')), 2); return { q: L(`من أين يخرج حرف «${c}»؟`, `Where does ${c} (${en}) come from?`), good: L(...PLACE[pl]), opts: mixed([pl, ...o].map((k) => L(...PLACE[k]))) }; });
+      if (x.q === 'heavy') return Array.from({ length: 5 }, () => { const good = pickSome([...'خصضغطقظ'], 1)[0], bad = pickSome([...'بتثجحدذزسشعفكمنهي'], 3); return { q: L('أي هذه الحروف مفخم دائماً؟', 'Which of these letters is always heavy?'), good, opts: mixed([good, ...bad]), big: true }; });
+      const mine = x.x.filter((r) => pool.includes(r)), out = [];
+      for (let i = 0, guard = 0; out.length < 5 && guard < 80; guard += 1) {
+        const r = mine[i % mine.length], e = pickSome(samples(r), 1)[0]; if (!e) { i += 1; continue; }
+        const t = Q.s[e.s - 1][3][e.a - 1]; if (out.some((o) => o.e && o.e.s === e.s && o.e.a === e.a) || pool.some((k) => k !== r && spots(t, k).some((y) => y[0] === e.x[0]))) continue;
+        i += 1;
+        out.push({ e, q: x.q === 'stops' ? L('ما معنى علامة الوقف الملوّنة؟', 'What does the coloured stopping sign mean?') : x.q === 'sign' ? L('ما العلامة على الحرف الملوّن؟', 'What sign is on the coloured letter?') : L('ما حكم الحرف الملوّن؟', 'Which rule applies to the coloured letter?'), good: anyName(r), opts: mixed(pool.map(anyName)) });
+      }
+      return out;
+    }
+    function quiz(x) {
+      const body = $('lessonBody'), list = questions(x); let i = 0, right = 0;
+      const step = () => {
+        body.innerHTML = ''; wipePaint(); body.scrollTop = 0;
+        const d = document.createElement('div'); d.className = 'qz'; body.appendChild(d);
+        if (i >= list.length) {
+          const pass = right >= 4; store.learn = store.learn || {}; const was = store.learn[x.id]; store.learn[x.id] = Math.max(was || 0, right); persist();
+          const nx = LES[LES.indexOf(x) + 1];
+          d.innerHTML = `<div class="qz-end">${starsHtml(right)}<h4>${pass ? L('أحسنت! أتممت هذا الدرس', 'Well done! Lesson complete') : L('قاربت، راجع الدرس وأعد المحاولة', 'Nearly there. Review the lesson and try again')}</h4><p>${L(`${num(right)} من ${num(list.length)}`, `${right} of ${list.length}`)}</p></div><button type="button" class="btn btn-primary" data-z="${pass && nx ? 'next' : 'again'}">${pass && nx ? `${L('الدرس التالي', 'Next lesson')}: ${tr(nx.t)}` : L('أعد الاختبار', 'Try the test again')}</button><button type="button" class="btn btn-secondary" data-z="back">${L('العودة إلى الدرس', 'Back to the lesson')}</button>`;
+          if (pass && !(was >= 4)) vibe('done'); drawLearn(); syncLearnLink();
+          d.addEventListener('click', (e) => { const z = e.target.closest('[data-z]'); if (!z) return; if (z.dataset.z === 'next') openLesson(nx.id); else if (z.dataset.z === 'again') quiz(x); else openLesson(x.id); });
+          return;
+        }
+        const q = list[i]; d.innerHTML = `<div class="qz-dots">${list.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'now' : ''}"></i>`).join('')}</div><h4>${q.q}</h4>`;
+        if (q.e) { const g = piece(q.e), p = quranP(g.text, 'tj-text big'); d.appendChild(p); paintLetters(p, [[...g.at, 5]]); }
+        const o = document.createElement('div'); o.className = `qz-opts${q.big ? ' big' : ''}`; d.appendChild(o);
+        q.opts.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; o.appendChild(b); b.addEventListener('click', () => {
+          if (d.querySelector('.qz-next')) return; const ok = t === q.good; if (ok) right += 1; vibe(ok ? 'soft' : 'tap');
+          [...o.children].forEach((c) => { if (c.textContent === q.good) c.classList.add('good'); else if (c === b) c.classList.add('bad'); c.disabled = true; });
+          const n = document.createElement('div'); n.className = 'qz-next'; n.innerHTML = `<p role="status">${ok ? L('إجابة صحيحة', 'Correct') : `${L('الصواب', 'The answer')}: ${q.good}`}${q.e ? ` <small>(${surahName(q.e.s)} ${num(q.e.a)})</small>` : ''}</p><button type="button" class="btn btn-primary">${i === list.length - 1 ? L('النتيجة', 'Result') : L('التالي', 'Next')}</button>`;
+          n.lastChild.addEventListener('click', () => { i += 1; step(); }); d.appendChild(n); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }); });
+      };
+      step();
+    }
+
+    /* ---- the rules in one ayah ---- */
+    const QUIET = new Set(['wasl', 'izhar_shafawi', 'lam_qamari', 'lam_light', 'lam_heavy', 'izhar', 'izhar_word']);
+    function openRules(s, a) {
+      const t = Q.s[s - 1][3][a - 1], all = tajweed.find(t), body = $('rulesBody'), by = new Map(), p = quranP(t);
+      $('rulesHeading').textContent = `${L('أحكام التجويد', 'Tajweed')} · ${surahName(s)} ${num(a)}`; body.innerHTML = ''; wipePaint(); body.appendChild(p);
+      paintLetters(p, all.filter((x) => !QUIET.has(x[2])).map((x) => [x[0], x[1], RULES[x[2]][2]]));
+      const W = t.split(' ');
+      all.forEach((x) => {
+        if (x[2] === 'wasl' || x[2] === 'izhar_shafawi') return;
+        const w = t.slice(0, x[0]).split(' ').length - 1, l = by.get(x[2]) || new Set(), end = t.indexOf(' ', x[1]), rest = t.slice(x[1], end < 0 ? t.length : end);
+        const two = /^(izhar$|idgham|iqlab|ikhfa|munfasil)/.test(x[2]) && !/[ء-غف-هوي\u0671]/.test(rest.replace(/^[اى]/, '').replace(/ا۟/, '')) && W[w + 1];
+        l.add(two ? `${W[w]} ${W[w + 1]}` : W[w]); by.set(x[2], l);
+      });
+      const box = document.createElement('div'); box.className = 'tj-list'; body.appendChild(box);
+      if (!by.size) box.innerHTML = `<p class="search-none">${L('لا توجد في هذه الآية أحكام مما نعرضه.', 'None of the rules shown here occur in this ayah.')}</p>`;
+      [...by].forEach(([r, l]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b class="tj-tag g${RULES[r][2]}">${ruleName(r)}</b><span lang="ar" dir="rtl">${[...l].map((w) => w.replace(/[\u06D6-\u06DB\u06DE\u06E9]/g, '')).join(' · ')}</span><em aria-hidden="true">${isEn() ? '›' : '‹'}</em>`; b.addEventListener('click', () => openLesson(RULES[r][3])); box.appendChild(b); });
+      $('rulesOverlay').classList.add('open'); body.scrollTop = 0;
+    }
+    /* colours in the large text */
+    function paintSurah() {
+      if (canPaint) Object.values(PAINT).forEach((h) => h.forEach((r) => { if (card.contains(r.startContainer) || !r.startContainer.isConnected) h.delete(r); }));
+      if (!store.tj || store.view !== 'text' || !canPaint) return;
+      card.querySelectorAll('.qa').forEach((el) => { const n = el.firstChild, t = Q.s[store.surah - 1][3][+el.dataset.a - 1]; if (!n || n.nodeType !== 3 || !n.data.startsWith(t)) return; paintLetters(el, tajweed.find(t).filter((x) => !QUIET.has(x[2])).map((x) => [x[0], x[1], RULES[x[2]][2]])); });
+    }
+    function syncLearnLink() { const e = document.querySelector('#learnLink small'), d = doneCount(); if (e) e.textContent = d ? L(`أتممت ${num(d)} من ${num(LES.length)} درساً`, `${d} of ${LES.length} lessons done`) : L('من الحروف إلى أحكام التجويد، بأمثلة واختبارات', 'From the letters to tajweed, with examples and tests'); }
     document.addEventListener('visibilitychange', () => { if (document.hidden && R && !R.closing && !R.paused) window.hisnStopReciting(); });
     const _refresh = window.hisnExtrasRefresh;
     window.hisnExtrasRefresh = function () { if (!reading()) { if (window.hisnLeft) window.hisnLeft(); if (R) abort(); if (H) { H = null; $('qdHide').classList.add('hidden'); } clearTimeout(barsTimer); document.body.classList.remove('page-view', 'bars-off', 'head-off', 'q-busy'); document.body.dataset.paper = ''; phoneFull(false); syncLamp(); } else if (Q && inPages()) syncPaper(); _refresh(); };
