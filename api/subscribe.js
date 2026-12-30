@@ -107,6 +107,7 @@ export default async function handler(req, res) {
   const lang = body.lang === 'en' ? 'en' : 'ar';
   const prayerNotifs = Boolean(body.prayerNotifs);
   const iqamaNotifs = Boolean(body.iqamaNotifs);
+  const fridayNotif = body.fridayNotif !== false;
   const iqamaDelays = sanitizeIqamaDelays(body.iqamaDelays);
   const athkarDelays = sanitizeAthkarDelays(body.athkarDelays);
   const location = sanitizeLocation(body.location);
@@ -128,6 +129,7 @@ export default async function handler(req, res) {
       lang,
       prayerNotifs,
       iqamaNotifs,
+      fridayNotif,
       iqamaDelays,
       athkarDelays,
       location,
@@ -139,6 +141,7 @@ export default async function handler(req, res) {
       lang,
       prayerNotifs,
       iqamaNotifs,
+      fridayNotif,
       iqamaDelays,
       athkarDelays,
       location

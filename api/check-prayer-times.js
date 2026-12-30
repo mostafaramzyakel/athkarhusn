@@ -10,6 +10,7 @@ import { setupVapid, sendToRecord } from './_messages.js';
     - أذكار المساء  : Asr  + athkarDelays.evening minutes  (default 15)
     - prayer times  : at each adhan          (if prayerNotifs)
     - iqama         : adhan + iqamaDelays[x] (if iqamaNotifs)
+    - Friday        : 10:00 on Fridays, Surah al-Kahf (unless fridayNotif is off)
   Add ?dry=1 to see what would be sent without sending anything.
 */
 
@@ -18,6 +19,7 @@ const WINDOW_MINS = { athkar: 60, prayer: 30, iqama: 15 };
 const IQAMA_TTL_MINS = 15;         // an iqama reminder is useless after this
 const PRAYER_TTL_MAX_MINS = 180;   // an adhan reminder waits for an offline phone at most 3 hours
 const LOCK_SECS = 200;             // shorter than the 5-min cron, so an interrupted send is retried
+const FRIDAY_MINS = 600;           // 10:00
 const PLACES_AT_ONCE = 12;
 const DEFAULT_LOCATION = { lat: 31.2001, lng: 29.9187, tz: 'Africa/Cairo' };
 const DEFAULT_ATHKAR_DELAYS = { morning: 20, evening: 15 };
@@ -96,6 +98,7 @@ function keepMins(type, at, adhan, sunrise) {
   if (type === 'morning') return until(adhan.dhuhr, 240);
   if (type === 'evening') return until(adhan.maghrib, 90);
   if (type.startsWith('iqama_')) return IQAMA_TTL_MINS;
+  if (type === 'friday') return until(adhan.maghrib, 360);
   const next = { fajr: sunrise ?? adhan.dhuhr, dhuhr: adhan.asr, asr: adhan.maghrib, maghrib: adhan.isha, isha: null }[type];
   return Math.min(PRAYER_TTL_MAX_MINS, until(next, PRAYER_TTL_MAX_MINS));
 }
@@ -150,6 +153,7 @@ export default async function handler(req, res) {
     places.push({ place: gk, date: dateKey, now: label, timings, subscribers: items.length });
     const adhan = Object.fromEntries(PRAYERS.map(({ id, name }) => [id, toMins(timings[name])]));
     const sunrise = toMins(timings.Sunrise);
+    const isFriday = new Date(`${dateKey}T12:00:00Z`).getUTCDay() === 5;
 
     await Promise.all(items.map(async (item) => {
       const ad = item.athkarDelays || {};
@@ -157,6 +161,7 @@ export default async function handler(req, res) {
       const due = [];
       if (adhan.fajr != null) due.push({ type: 'morning', at: adhan.fajr + clampMins(ad.morning, DEFAULT_ATHKAR_DELAYS.morning, 0, 240) });
       if (adhan.asr != null) due.push({ type: 'evening', at: adhan.asr + clampMins(ad.evening, DEFAULT_ATHKAR_DELAYS.evening, 0, 240) });
+      if (isFriday && item.fridayNotif !== false) due.push({ type: 'friday', at: FRIDAY_MINS });
       for (const { id } of PRAYERS) {
         if (adhan[id] == null) continue;
         if (item.prayerNotifs) due.push({ type: id, at: adhan[id] });
@@ -166,7 +171,7 @@ export default async function handler(req, res) {
       for (const { type, at } of due) {
         const target = ((at % 1440) + 1440) % 1440;
         const late = (nowMins - target + 1440) % 1440;
-        const kind = type.startsWith('iqama_') ? 'iqama' : (type === 'morning' || type === 'evening') ? 'athkar' : 'prayer';
+        const kind = type.startsWith('iqama_') ? 'iqama' : (type === 'morning' || type === 'evening' || type === 'friday') ? 'athkar' : 'prayer';
         const left = keepMins(type, at, adhan, sunrise) - late;
         if (late >= WINDOW_MINS[kind] || left <= 0) continue;
         counts.due += 1;

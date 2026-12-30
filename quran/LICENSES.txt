@@ -132,3 +132,8 @@ Ayah number font (quran/ayah-v1)
   unchanged; the files are only stored in the compressed WOFF2 format.
   Free for personal and da'wah use. They may not be sold, renamed or repackaged in paid bundles.
   Full terms: quran/ayah-v1/TERMS-Elgharib-QCF4.txt
+
+Word meanings (quran/words-v1.json)
+  As-Siraj fi Bayan Gharib al-Quran (السراج في بيان غريب القرآن), by Dr. Muhammad al-Khudayri,
+  as published on QuranEnc.com (Encyclopedia of the Translations of the Meanings of the Noble Quran).
+  The wording is unchanged; each entry is only linked to the place of its words in the ayah.

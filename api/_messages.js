@@ -218,8 +218,25 @@ export const MESSAGES = {
       dir: 'ltr',
       lang: 'en'
     }
+  },
+  friday: {
+    ar: {
+      title: 'جمعة مباركة',
+      body: 'اقرأ سورة الكهف، وأكثر من الصلاة على النبي ﷺ',
+      tag: 'friday',
+      url: '/?mode=kahf',
+      dir: 'rtl',
+      lang: 'ar'
+    },
+    en: {
+      title: 'Blessed Friday',
+      body: 'Read Surah Al-Kahf and send salawat upon the Prophet ﷺ',
+      tag: 'friday',
+      url: '/?mode=kahf',
+      dir: 'ltr',
+      lang: 'en'
+    }
   }
-
 };
 
 let vapidReady = false;

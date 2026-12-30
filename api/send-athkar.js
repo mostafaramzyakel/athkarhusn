@@ -69,6 +69,10 @@ export default async function handler(req, res) {
           skipped += 1;
           return;
         }
+        if (type === 'friday' && item.fridayNotif === false) {
+          skipped += 1;
+          return;
+        }
         if (isIqama && !item.iqamaNotifs) {
           skipped += 1;
           return;
